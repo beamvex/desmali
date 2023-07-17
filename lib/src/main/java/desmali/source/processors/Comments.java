@@ -5,7 +5,10 @@ public class Comments implements LineProcessor {
 	@Override
 	public String processLine(String line) {
 		if (line.trim().startsWith("#")) {
-			return line.replaceFirst("#", "//");
+			
+			String newLine = line.replaceFirst("#", "//");
+			
+			return newLine;
 		}
 		return line;
 	}

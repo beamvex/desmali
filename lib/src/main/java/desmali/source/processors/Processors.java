@@ -10,6 +10,7 @@ public class Processors {
 		String result = input;
 		for (Processor proc : processors) {
 			result = proc.process(result);
+			return result;
 		}
 		return input;
 	}
