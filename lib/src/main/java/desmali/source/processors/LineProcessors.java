@@ -6,7 +6,8 @@ public class LineProcessors implements Processor {
 
 	private static LineProcessor processors[] = new LineProcessor[] {
 			new RemoveNOP(),
-			new Comments()
+			new Comments(),
+			new ClassNames()
 	};
 	
 	@Override
