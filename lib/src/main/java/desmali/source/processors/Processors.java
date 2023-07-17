@@ -3,7 +3,7 @@ package desmali.source.processors;
 public class Processors {
 
 	private static Processor processors[] = new Processor[] {
-			new RemoveNOP()
+			new LineProcessors()
 	};
 	
 	public static String process(String input) {

@@ -1,6 +1,6 @@
 package desmali.source.processors;
 
-public class RemoveNOP extends LineProcessor {
+public class RemoveNOP implements LineProcessor {
 
 	@Override
 	public String processLine(String line) {
