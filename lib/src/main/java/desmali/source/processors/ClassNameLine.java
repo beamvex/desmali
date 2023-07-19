@@ -3,6 +3,8 @@ package desmali.source.processors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.apache.commons.lang3.StringUtils;
+
 import desmali.source.processors.cache.ClassNameCache;
 
 public class ClassNameLine implements LineProcessor {
@@ -15,10 +17,22 @@ public class ClassNameLine implements LineProcessor {
 			extractClassDetails(line);
 			return null;
 		}
+		if (line.startsWith(".super")) {
+			extractSuper(line);
+			return null;
+		}
 		if (line.startsWith(".source")) {
 			return null;
 		}
 		return line;
+	}
+
+	private void extractSuper(String line) {
+		// TODO Auto-generated method stub
+		line = line.substring(".super ".length());
+		if (!StringUtils.equals(line, "Object")) {
+			ClassNameCache.CLASS_DETAILS.get().extendsClass = line;
+		}
 	}
 
 	private void extractClassDetails(String line) {
@@ -33,7 +47,8 @@ public class ClassNameLine implements LineProcessor {
 			
 			ClassNameCache.CLASS_DETAILS.get().modifier = matcher.group(1); 
 			ClassNameCache.CLASS_DETAILS.get().packageName = fullClassName.substring(0, fullClassName.lastIndexOf('.'));
-			ClassNameCache.CLASS_DETAILS.get().name = fullClassName.substring(fullClassName.lastIndexOf('.'));
+			ClassNameCache.CLASS_DETAILS.get().name = fullClassName.substring(fullClassName.lastIndexOf('.') + 1);
+			ClassNameCache.CLASS_DETAILS.get().fqName = fullClassName;
 			
 		} else {
 			System.out.println("nope " + line);
