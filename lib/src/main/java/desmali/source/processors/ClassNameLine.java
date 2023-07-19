@@ -9,7 +9,7 @@ import desmali.source.processors.cache.ClassNameCache;
 
 public class ClassNameLine implements LineProcessor {
 	
-	private static Pattern CLASSNAME_PATTERN = Pattern.compile("\\.class ([A-Za-z ]+) ([A-Za-z0-9\\.]+).*");
+	private static Pattern CLASSNAME_PATTERN = Pattern.compile("\\.class ([A-Za-z ]+) ([A-Za-z0-9\\.\\$-]+).*");
 
 	@Override
 	public String processLine(String line) {
@@ -44,6 +44,8 @@ public class ClassNameLine implements LineProcessor {
 		if (matchFound) {
 						
 			String fullClassName = matcher.group(2);
+			
+			System.out.println("classname " + fullClassName + " " + line);
 			
 			ClassNameCache.CLASS_DETAILS.get().modifier = matcher.group(1); 
 			ClassNameCache.CLASS_DETAILS.get().packageName = fullClassName.substring(0, fullClassName.lastIndexOf('.'));

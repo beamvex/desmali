@@ -7,14 +7,18 @@ import desmali.source.processors.cache.ClassNameCache;
 
 public class ClassNames implements LineProcessor {
 
-	private static Pattern CLASSNAME_PATTERN = Pattern.compile(".*(L[A-Za-z0-9/]+;).*");
+	private static Pattern CLASSNAME_PATTERN = Pattern.compile("(.* )(L[A-Za-z0-9/\\$-_]+;)(.*)");
 	
 	@Override
 	public String processLine(String line) {
 		
-		String className;
+		Matcher className;
 		while ((className = extractClassRef(line)) != null) {
-			line = line.replaceFirst(className, fixClassName(className));
+			StringBuilder newLine = new StringBuilder(className.group(1));
+			
+			newLine.append(fixClassName(className.group(2)));
+			newLine.append(className.group(3));
+			line = newLine.toString();
 		}
 		return line;
 	}
@@ -29,12 +33,12 @@ public class ClassNames implements LineProcessor {
 		return clazz;
 	}
 
-	private String extractClassRef(String line) {
+	private Matcher extractClassRef(String line) {
 		Matcher matcher = CLASSNAME_PATTERN.matcher(line);
 	    boolean matchFound = matcher.find();
 		
 		if (matchFound) {
-			return matcher.group(1);
+			return matcher;
 		}
 		return null;
 	}
