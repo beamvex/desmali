@@ -8,7 +8,8 @@ public class LineProcessors implements Processor {
 			new RemoveNOP(),
 			new Comments(),
 			new ClassNames(),
-			new ClassNameLine()
+			new ClassNameLine(),
+			new Fields()
 	};
 	
 	@Override
