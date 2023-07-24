@@ -9,7 +9,9 @@ public class LineProcessors implements Processor {
 			new Comments(),
 			new ClassNames(),
 			new ClassNameLine(),
-			new Fields()
+			new Fields(),
+			new Constructors(),
+			new EndMethod()
 	};
 	
 	@Override

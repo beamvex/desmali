@@ -31,7 +31,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			filename = filename.substring(filename.indexOf(search));
 			filename = filename.substring(filename.indexOf(File.separator) + 1);
 			filename = filename.replaceAll(".smali", ".java");
-			if (filename.contains("BuildConfig.java")) {
+			if (filename.contains("A.java")) {
 				System.out.println(filename);
 
 				File outdir = new File("outdir");
