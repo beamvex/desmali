@@ -2,7 +2,7 @@ package desmali.source.processors;
 
 import org.apache.commons.lang3.StringUtils;
 
-import desmali.source.processors.cache.ClassNameCache;
+import desmali.source.processors.cache.ProcessorCache;
 
 public class PackageAndImports implements Processor {
 
@@ -11,20 +11,20 @@ public class PackageAndImports implements Processor {
 		final String eol = System.getProperty("line.separator");
 		StringBuilder sb = new StringBuilder();
 		
-		sb.append("package ").append(ClassNameCache.CLASS_DETAILS.get().packageName).append(";").append(eol).append(eol);
+		sb.append("package ").append(ProcessorCache.CLASS_DETAILS.get().packageName).append(";").append(eol).append(eol);
 		
-		for (String name : ClassNameCache.CLASSES.get()) {
-			if (!name.startsWith("java.lang.") && !StringUtils.equals(name, ClassNameCache.CLASS_DETAILS.get().fqName)) {
+		for (String name : ProcessorCache.CLASSES.get()) {
+			if (!name.startsWith("java.lang.") && !StringUtils.equals(name, ProcessorCache.CLASS_DETAILS.get().fqName)) {
 				sb.append("import ").append(name).append(";").append(eol);
 			}
 		}
 		
 		sb.append(eol);
 		
-		sb.append(ClassNameCache.CLASS_DETAILS.get().modifier).append(" class ").append(ClassNameCache.CLASS_DETAILS.get().name);
+		sb.append(ProcessorCache.CLASS_DETAILS.get().modifier).append(" class ").append(ProcessorCache.CLASS_DETAILS.get().name);
 		
-		if (!StringUtils.isEmpty(ClassNameCache.CLASS_DETAILS.get().extendsClass)) {
-			sb.append(" extends ").append(ClassNameCache.CLASS_DETAILS.get().extendsClass);
+		if (!StringUtils.isEmpty(ProcessorCache.CLASS_DETAILS.get().extendsClass)) {
+			sb.append(" extends ").append(ProcessorCache.CLASS_DETAILS.get().extendsClass);
 		}
 		
 		sb.append(" {").append(eol);

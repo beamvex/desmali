@@ -4,7 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import desmali.Utils;
-import desmali.source.processors.cache.ClassNameCache;
+import desmali.source.processors.cache.ProcessorCache;
 
 public class Fields implements LineProcessor {
 
@@ -18,7 +18,7 @@ public class Fields implements LineProcessor {
 		
 		if (fieldMatch != null) {
 			
-			StringBuilder sb = new StringBuilder("\t");
+			StringBuilder sb = new StringBuilder("    ");
 			
 			sb.append(fieldMatch.group(2)).append(" ");
 			sb.append(fieldMatch.group(4)).append(" ");
@@ -33,7 +33,7 @@ public class Fields implements LineProcessor {
 		
 			if (fieldMatch != null) {
 				
-				StringBuilder sb = new StringBuilder("\t");
+				StringBuilder sb = new StringBuilder("    ");
 				
 				sb.append(fieldMatch.group(2)).append(" ");
 				sb.append(fieldMatch.group(4)).append(" ");

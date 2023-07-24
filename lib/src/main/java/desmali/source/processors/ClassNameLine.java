@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
 
-import desmali.source.processors.cache.ClassNameCache;
+import desmali.source.processors.cache.ProcessorCache;
 
 public class ClassNameLine implements LineProcessor {
 	
@@ -32,7 +32,7 @@ public class ClassNameLine implements LineProcessor {
 		// TODO Auto-generated method stub
 		line = line.substring(".super ".length());
 		if (!StringUtils.equals(line, "Object")) {
-			ClassNameCache.CLASS_DETAILS.get().extendsClass = line;
+			ProcessorCache.CLASS_DETAILS.get().extendsClass = line;
 		}
 	}
 
@@ -63,10 +63,10 @@ public class ClassNameLine implements LineProcessor {
 	private void extractNameAndPackage(String modifier, String fullClassName) {
 			
 		
-		ClassNameCache.CLASS_DETAILS.get().modifier = modifier; 
-		ClassNameCache.CLASS_DETAILS.get().packageName = fullClassName.substring(0, fullClassName.lastIndexOf('.'));
-		ClassNameCache.CLASS_DETAILS.get().name = fullClassName.substring(fullClassName.lastIndexOf('.') + 1);
-		ClassNameCache.CLASS_DETAILS.get().fqName = fullClassName;
+		ProcessorCache.CLASS_DETAILS.get().modifier = modifier; 
+		ProcessorCache.CLASS_DETAILS.get().packageName = fullClassName.substring(0, fullClassName.lastIndexOf('.'));
+		ProcessorCache.CLASS_DETAILS.get().name = fullClassName.substring(fullClassName.lastIndexOf('.') + 1);
+		ProcessorCache.CLASS_DETAILS.get().fqName = fullClassName;
 	}
 
 }

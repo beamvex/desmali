@@ -3,7 +3,7 @@ package desmali.source.processors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import desmali.source.processors.cache.ClassNameCache;
+import desmali.source.processors.cache.ProcessorCache;
 
 public class ClassNames implements LineProcessor {
 
@@ -27,7 +27,7 @@ public class ClassNames implements LineProcessor {
 		// TODO Auto-generated method stub
 		String clazz = className.substring(1, className.length() - 1).replaceAll("/", ".");
 		
-		ClassNameCache.CLASSES.get().add(clazz);
+		ProcessorCache.CLASSES.get().add(clazz);
 		
 		clazz = clazz.replace("java.lang.", "");
 		return clazz;

@@ -12,6 +12,7 @@ public class LineProcessors implements Processor {
 			new Fields(),
 			new Constructors(),
 			new Methods(),
+			new InMethods(),
 			new EndMethod()
 	};
 	
