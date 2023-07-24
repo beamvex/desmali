@@ -19,7 +19,7 @@ public class Methods implements LineProcessor {
 			
 			ProcessorCache.IN_METHOD.get().inMethod = true;
 			
-			StringBuilder sb = new StringBuilder("    ");
+			StringBuilder sb = new StringBuilder("");
 			
 			sb.append(fieldMatch.group(2)).append(" ");
 			sb.append(fieldMatch.group(5)).append(" ");
