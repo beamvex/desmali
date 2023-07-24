@@ -7,7 +7,7 @@ import desmali.source.processors.cache.ClassNameCache;
 
 public class ClassNames implements LineProcessor {
 
-	private static Pattern CLASSNAME_PATTERN = Pattern.compile("(.* )(L[A-Za-z0-9/\\$-_]+;)(.*)");
+	private static Pattern CLASSNAME_PATTERN = Pattern.compile("(.*[: ]{1})(L[A-Za-z0-9/\\$-_]+;)(.*)");
 	
 	@Override
 	public String processLine(String line) {
