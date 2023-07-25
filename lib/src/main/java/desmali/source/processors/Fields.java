@@ -21,7 +21,7 @@ public class Fields implements LineProcessor {
 			StringBuilder sb = new StringBuilder("    ");
 			
 			sb.append(fieldMatch.group(2)).append(" ");
-			sb.append(fieldMatch.group(4)).append(" ");
+			sb.append(Utils.fixIntrinsicType(fieldMatch.group(4))).append(" ");
 			sb.append(fieldMatch.group(3)).append(" = ");
 			sb.append(fieldMatch.group(5)).append(";");
 			
@@ -36,7 +36,7 @@ public class Fields implements LineProcessor {
 				StringBuilder sb = new StringBuilder("    ");
 				
 				sb.append(fieldMatch.group(2)).append(" ");
-				sb.append(fieldMatch.group(4)).append(" ");
+				sb.append(Utils.fixIntrinsicType(fieldMatch.group(4))).append(" ");
 				sb.append(fieldMatch.group(3)).append(";");
 				
 				return sb.toString();
