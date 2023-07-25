@@ -10,4 +10,6 @@ public class ProcessorCache {
 	
 	public static final ThreadLocal<InMethod> IN_METHOD = new ThreadLocal<InMethod>();
 	
+	public static final ThreadLocal<LastLineBlank> LAST_LINE_BLANK = new ThreadLocal<LastLineBlank>();
+	
 }
