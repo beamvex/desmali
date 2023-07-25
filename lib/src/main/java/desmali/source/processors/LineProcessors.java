@@ -7,6 +7,7 @@ public class LineProcessors implements Processor {
 	private static LineProcessor processors[] = new LineProcessor[] {
 			new RemoveNOP(),
 			new Comments(),
+			new SeparateClasses(),
 			new ClassNames(),
 			new ClassNameLine(),
 			new Fields(),

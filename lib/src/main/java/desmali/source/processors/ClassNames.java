@@ -6,8 +6,8 @@ import java.util.regex.Pattern;
 import desmali.source.processors.cache.ProcessorCache;
 
 public class ClassNames implements LineProcessor {
-
-	private static Pattern CLASSNAME_PATTERN = Pattern.compile("(.*[: \\(\\)]{1})(L[^;]+;)(.*)");
+	
+	private static Pattern CLASSNAME_PATTERN = Pattern.compile("(.*[: \\(\\);,]{1})(L[^;]+;)(.*)");
 	
 	@Override
 	public String processLine(String line) {
