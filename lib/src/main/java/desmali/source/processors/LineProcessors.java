@@ -15,6 +15,7 @@ public class LineProcessors implements Processor {
 	private final static Pattern FIELD_PATTERN = Pattern.compile("(\\.field )(.*) ([^ :]*):(.*) = (.*)");
 	private final static Pattern FIELD_PATTERN2 = Pattern.compile("(\\.field )(.*) ([^ :]*):(.*)");
 	private final static Pattern METHOD_PATTERN = Pattern.compile("(\\.method )(.*) ([^ \\(]*)\\((.*)\\)(.*)");
+	private final static Pattern END_METHOD_PATTERN = Pattern.compile("(\\.end method )(.*)");
 	private final static Pattern CONSTRUCTOR_PATTERN = Pattern.compile("(\\.method )(.*) (constructor <init>)\\(([^\\)]*)\\)V");
 	private final static Pattern CONSTRUCTOR_PATTERN2 = Pattern.compile("(\\.method )static (constructor <clinit>\\(\\)V)");
 	
@@ -34,7 +35,7 @@ public class LineProcessors implements Processor {
 			new RegexMatcher(CONSTRUCTOR_PATTERN2, new StringMatchProcessor("static {"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
 			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5), new StringMatchProcessor("%3$s %6$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
 			new FlagMatcher(ProcessorCache.IN_METHOD, new Indent()),
-			new EndMethod(),
+			new RegexMatcher(END_METHOD_PATTERN,  new StringMatchProcessor("}"), new Indent(), new SetFlag(ProcessorCache.IN_METHOD, false)),	
 			new Returns()
 	};
 	
