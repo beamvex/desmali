@@ -24,6 +24,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 	private static final Set<String> INCLUDED_CLASSES = new HashSet<>() { {
 		add("com" + File.separator + "tgelec");
 		add("s" + File.separator + "h" + File.separator + "e" + File.separator + "l" + File.separator + "l");
+		
 	} };
 	
 	public MyFileVisitor(String s) {

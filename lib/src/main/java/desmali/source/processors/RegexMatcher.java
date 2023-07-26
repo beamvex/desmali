@@ -9,19 +9,11 @@ public class RegexMatcher implements LineProcessor {
 	private final Pattern regExPattern;
 	private final MatchProcessor[] processors;
 
-	public RegexMatcher(final String regex, final MatchProcessor processor) {
-		this(Pattern.compile(regex), processor);
-	}
-
-	public RegexMatcher(final Pattern regex, final MatchProcessor processor) {
-		this(regex, new MatchProcessor[] { processor });
-	}
-
-	public RegexMatcher(final String regex, final MatchProcessor[] processors) {
+	public RegexMatcher(final String regex, final MatchProcessor... processors) {
 		this(Pattern.compile(regex), processors);
 	}
 
-	public RegexMatcher(final Pattern regex, final MatchProcessor[] processors) {
+	public RegexMatcher(final Pattern regex, final MatchProcessor... processors) {
 		regExPattern = regex;
 		this.processors = processors;
 	}
