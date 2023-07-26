@@ -9,8 +9,9 @@ public class StringMatchProcessor implements MatchProcessor {
 	}
 
 	@Override
-	public String process(String[] matches, String returnLine) {
-		return String.format(formatString, (Object[]) matches);
+	public String[] process(final String[] matches) {
+		matches[0] = String.format(formatString, (Object[]) matches);
+		return matches;
 	}
 
 }

@@ -12,7 +12,7 @@ public class RegexMatcher implements LineProcessor {
 	public RegexMatcher(final String regex, final MatchProcessor processor) {
 		this(Pattern.compile(regex), processor);
 	}
-	
+
 	public RegexMatcher(final Pattern regex, final MatchProcessor processor) {
 		this(regex, new MatchProcessor[] { processor });
 	}
@@ -30,18 +30,19 @@ public class RegexMatcher implements LineProcessor {
 	public String processLine(final String line) {
 
 		String[] matches;
-		String returnLine = line;
+		String[] returnLine = new String[] { line };
 
-		while ((matches = Utils.matchToArray(returnLine, regExPattern)) != null) {
+		while ((matches = Utils.matchToArray(returnLine[0], regExPattern)) != null) {
+			returnLine = matches;
 			for (MatchProcessor processor : processors) {
-				returnLine = processor.process(matches, returnLine);
+				returnLine = processor.process(matches);
 				if (returnLine == null) {
-					return returnLine;
+					return null;
 				}
 			}
 		}
 
-		return returnLine;
+		return returnLine[0];
 	}
 
 }
