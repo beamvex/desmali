@@ -1,11 +1,14 @@
 package desmali.source.processors;
 
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class LineProcessors implements Processor {
 
-	private static LineProcessor processors[] = new LineProcessor[] {
-			new RemoveNOP(),
+	private final static Pattern NOP_PATTERN = Pattern.compile("(.*)(nop)(.*)");
+	
+	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
+			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()),
 			new RemoveBlankLines(),
 			new Locals(),
 			new Prologue(),
@@ -29,7 +32,7 @@ public class LineProcessors implements Processor {
 		Scanner scanner = new Scanner(input);
 		while (scanner.hasNextLine()) {
 		  String line = scanner.nextLine();
-		  for (LineProcessor lp : processors) {
+		  for (LineProcessor lp : PROCESSORS) {
 			  line = lp.processLine(line);
 			  if (line == null) {
 				  break;
