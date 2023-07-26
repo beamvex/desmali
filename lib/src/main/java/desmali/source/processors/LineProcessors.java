@@ -30,7 +30,7 @@ public class LineProcessors implements Processor {
 			new RegexMatcher(FIELD_PATTERN2, new Fields(), new StringMatchProcessor("%3$s %5$s %4$s;"), new Indent()),			
 			new Constructors(),
 			new Methods(),
-			new RegexMatcher(METHOD_PATTERN, new StringMatchProcessor("%3$s %6$s %4$s (%5$s){"), new Indent(), new SetFlag(ProcessorCache.IN_METHOD, true)),	
+			new RegexMatcher(METHOD_PATTERN, new StringMatchProcessor("%3$s %6$s %4$s (%5$s){"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
 			new FlagMatcher(ProcessorCache.IN_METHOD, new Indent()),
 			new EndMethod(),
 			new Returns()
