@@ -6,11 +6,12 @@ import java.util.regex.Pattern;
 public class LineProcessors implements Processor {
 
 	private final static Pattern NOP_PATTERN = Pattern.compile("(.*)(nop)(.*)");
+	private final static Pattern LOCALS_PATTERN = Pattern.compile("(.*)(\\.)(locals)(.*)");
 	
 	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
 			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()),
 			new RemoveBlankLines(),
-			new Locals(),
+			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
 			new Prologue(),
 			new Lines(),
 			new Comments(),
