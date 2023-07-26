@@ -18,7 +18,7 @@ public class Constructors implements LineProcessor {
 		
 		if (fieldMatch != null) {
 			
-			ProcessorCache.IN_METHOD.get().inMethod = true;
+			ProcessorCache.IN_METHOD.set(true);
 			
 			StringBuilder sb = new StringBuilder("");
 			
@@ -34,7 +34,7 @@ public class Constructors implements LineProcessor {
 			
 			if (fieldMatch != null) {
 				
-				ProcessorCache.IN_METHOD.get().inMethod = true;
+				ProcessorCache.IN_METHOD.set(true);
 				
 				StringBuilder sb = new StringBuilder("");
 				

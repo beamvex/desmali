@@ -8,12 +8,12 @@ public class RemoveBlankLines implements LineProcessor {
 	public String processLine(String line) {
 		if (line.trim().length() == 0) {
 			
-			if (ProcessorCache.LAST_LINE_BLANK.get().lastLineBlank) {
+			if (ProcessorCache.LAST_LINE_BLANK.get()) {
 				return null;
 			}
-			ProcessorCache.LAST_LINE_BLANK.get().lastLineBlank = true;
+			ProcessorCache.LAST_LINE_BLANK.set(true);
 		} else {
-			ProcessorCache.LAST_LINE_BLANK.get().lastLineBlank = false;
+			ProcessorCache.LAST_LINE_BLANK.set(false);
 		}
 		return line;
 	}

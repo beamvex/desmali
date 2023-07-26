@@ -6,7 +6,7 @@ public class InMethods implements LineProcessor {
 
 	@Override
 	public String processLine(String line) {
-		if (ProcessorCache.IN_METHOD.get().inMethod) {
+		if (ProcessorCache.IN_METHOD.get()) {
 			return "    " + line;
 		}
 		return line;

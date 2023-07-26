@@ -8,8 +8,8 @@ public class ProcessorCache {
 	
 	public static final ThreadLocal<Set<String>> CLASSES = new ThreadLocal<Set<String>>();
 	
-	public static final ThreadLocal<InMethod> IN_METHOD = new ThreadLocal<InMethod>();
+	public static final ThreadLocal<Boolean> IN_METHOD = new ThreadLocal<Boolean>();
 	
-	public static final ThreadLocal<LastLineBlank> LAST_LINE_BLANK = new ThreadLocal<LastLineBlank>();
+	public static final ThreadLocal<Boolean> LAST_LINE_BLANK = new ThreadLocal<Boolean>();
 	
 }

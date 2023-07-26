@@ -7,7 +7,7 @@ public class EndMethod implements LineProcessor {
 	@Override
 	public String processLine(String line) {
 		if (line.trim().equalsIgnoreCase(".end method")) {
-			ProcessorCache.IN_METHOD.get().inMethod = false;
+			ProcessorCache.IN_METHOD.set(false);
 			return "    }";
 		}
 		return line;
