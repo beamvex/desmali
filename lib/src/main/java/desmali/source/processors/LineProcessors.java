@@ -10,6 +10,8 @@ public class LineProcessors implements Processor {
 	private final static Pattern PROLOGUE_PATTERN = Pattern.compile("(.*)(\\.)(prologue)(.*)");
 	private final static Pattern LINES_PATTERN = Pattern.compile("(.*)(\\.)(line) (.*)");
 	private final static Pattern CLASSNAME_PATTERN = Pattern.compile("(.*[: \\(\\);,]{1})(L[^;]+;)(.*)");
+	public final static Pattern FIELD_PATTERN = Pattern.compile("(\\.field )(.*) ([^ :]*):(.*) = (.*)");
+	public final static Pattern FIELD_PATTERN2 = Pattern.compile("(\\.field )(.*) ([^ :]*):(.*)");
 	
 	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
 			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()),
@@ -21,7 +23,8 @@ public class LineProcessors implements Processor {
 			new SeparateClasses(),
 			new RegexMatcher(CLASSNAME_PATTERN, new ClassNames(), new StringMatchProcessor("%2$s%3$s%4$s")),
 			new ClassNameLine(),
-			new Fields(),
+			new RegexMatcher(FIELD_PATTERN, new Fields(), new StringMatchProcessor("    %3$s %5$s %4$s = %6$s;")),
+			new RegexMatcher(FIELD_PATTERN2, new Fields(), new StringMatchProcessor("    %3$s %5$s %4$s;")),			
 			new Constructors(),
 			new Methods(),
 			new InMethods(),

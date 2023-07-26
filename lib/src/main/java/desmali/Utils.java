@@ -34,7 +34,8 @@ public class Utils {
 		if (matcher != null) {
 			List<String> matches = new ArrayList<String>();
 		
-			for (int i = 0; i <= matcher.groupCount(); i++) {
+			int groupCount = matcher.groupCount() + 1;
+			for (int i = 0; i < groupCount ; i++) {
 				matches.add(matcher.group(i));
 			}
 			
