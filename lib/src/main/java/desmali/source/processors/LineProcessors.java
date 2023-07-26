@@ -18,7 +18,8 @@ public class LineProcessors implements Processor {
 			new Constructors(),
 			new Methods(),
 			new InMethods(),
-			new EndMethod()
+			new EndMethod(),
+			new Returns()
 	};
 	
 	@Override
