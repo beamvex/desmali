@@ -3,6 +3,8 @@ package desmali.source.processors;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 
+import desmali.source.processors.cache.ProcessorCache;
+
 public class LineProcessors implements Processor {
 
 	private final static Pattern NOP_PATTERN = Pattern.compile("(.*)(nop)(.*)");
@@ -27,7 +29,7 @@ public class LineProcessors implements Processor {
 			new RegexMatcher(FIELD_PATTERN2, new Fields(), new StringMatchProcessor("%3$s %5$s %4$s;"), new Indent()),			
 			new Constructors(),
 			new Methods(),
-			new InMethods(),
+			new FlagMatcher(ProcessorCache.IN_METHOD, new Indent()),
 			new EndMethod(),
 			new Returns()
 	};
