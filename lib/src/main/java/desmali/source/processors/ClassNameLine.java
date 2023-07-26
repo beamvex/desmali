@@ -32,7 +32,7 @@ public class ClassNameLine implements LineProcessor {
 		// TODO Auto-generated method stub
 		line = line.substring(".super ".length());
 		if (!StringUtils.equals(line, "Object")) {
-			ProcessorCache.CLASS_DETAILS.get().extendsClass = line;
+			ProcessorCache.EXTENDS.set(line);
 		}
 	}
 
@@ -63,10 +63,10 @@ public class ClassNameLine implements LineProcessor {
 	private void extractNameAndPackage(String modifier, String fullClassName) {
 			
 		
-		ProcessorCache.CLASS_DETAILS.get().modifier = modifier; 
-		ProcessorCache.CLASS_DETAILS.get().packageName = fullClassName.substring(0, fullClassName.lastIndexOf('.'));
-		ProcessorCache.CLASS_DETAILS.get().name = fullClassName.substring(fullClassName.lastIndexOf('.') + 1);
-		ProcessorCache.CLASS_DETAILS.get().fqName = fullClassName;
+		ProcessorCache.MODIFIER.set(modifier); 
+		ProcessorCache.PACKAGE_NAME.set(fullClassName.substring(0, fullClassName.lastIndexOf('.')));
+		ProcessorCache.CLASS_NAME.set(fullClassName.substring(fullClassName.lastIndexOf('.') + 1));
+		ProcessorCache.FQ_CLASS_NAME.set(fullClassName);
 	}
 
 }

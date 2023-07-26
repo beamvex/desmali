@@ -11,20 +11,20 @@ public class PackageAndImports implements Processor {
 		final String eol = System.getProperty("line.separator");
 		StringBuilder sb = new StringBuilder();
 		
-		sb.append("package ").append(ProcessorCache.CLASS_DETAILS.get().packageName).append(";").append(eol).append(eol);
+		sb.append("package ").append(ProcessorCache.PACKAGE_NAME.get()).append(";").append(eol).append(eol);
 		
 		for (String name : ProcessorCache.CLASSES.get()) {
-			if (!name.startsWith("java.lang.") && !StringUtils.equals(name, ProcessorCache.CLASS_DETAILS.get().fqName)) {
+			if (!name.startsWith("java.lang.") && !StringUtils.equals(name, ProcessorCache.FQ_CLASS_NAME.get())) {
 				sb.append("import ").append(name).append(";").append(eol);
 			}
 		}
 		
 		sb.append(eol);
 		
-		sb.append(ProcessorCache.CLASS_DETAILS.get().modifier).append(" class ").append(ProcessorCache.CLASS_DETAILS.get().name);
+		sb.append(ProcessorCache.MODIFIER.get()).append(" class ").append(ProcessorCache.CLASS_NAME.get());
 		
-		if (!StringUtils.isEmpty(ProcessorCache.CLASS_DETAILS.get().extendsClass)) {
-			sb.append(" extends ").append(ProcessorCache.CLASS_DETAILS.get().extendsClass);
+		if (!StringUtils.isEmpty(ProcessorCache.EXTENDS.get())) {
+			sb.append(" extends ").append(ProcessorCache.EXTENDS.get());
 		}
 		
 		sb.append(" {").append(eol);
