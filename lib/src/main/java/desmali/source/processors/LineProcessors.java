@@ -8,6 +8,7 @@ import desmali.source.processors.cache.ProcessorCache;
 public class LineProcessors implements Processor {
 
 	private final static Pattern NOP_PATTERN = Pattern.compile("(.*)(nop)(.*)");
+	private final static Pattern COMMENTS_PATTERN = Pattern.compile("#(.*)");
 	private final static Pattern LOCALS_PATTERN = Pattern.compile("(.*)(\\.)(locals) (.*)");
 	private final static Pattern PROLOGUE_PATTERN = Pattern.compile("(.*)(\\.)(prologue)(.*)");
 	private final static Pattern LINES_PATTERN = Pattern.compile("(.*)(\\.)(line) (.*)");
@@ -25,7 +26,8 @@ public class LineProcessors implements Processor {
 			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()), new RemoveBlankLines(),
 			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
 			new RegexMatcher(PROLOGUE_PATTERN, new StringMatchProcessor("%2$s// DEBUG PROLOGUE START")),
-			new RegexMatcher(LINES_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")), new Comments(),
+			new RegexMatcher(LINES_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")), 
+			new RegexMatcher(COMMENTS_PATTERN, new StringMatchProcessor("//%2$s")), 
 			new SeparateClasses(),
 			new RegexMatcher(CLASSNAME_PATTERN, new ClassNames(), new StringMatchProcessor("%2$s%3$s%4$s")),
 			new ClassNameLine(),
