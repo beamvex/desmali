@@ -16,45 +16,49 @@ public class LineProcessors implements Processor {
 	private final static Pattern FIELD_PATTERN2 = Pattern.compile("(\\.field )(.*) ([^ :]*):(.*)");
 	private final static Pattern METHOD_PATTERN = Pattern.compile("(\\.method )(.*) ([^ \\(]*)\\((.*)\\)(.*)");
 	private final static Pattern END_METHOD_PATTERN = Pattern.compile("(\\.end method )(.*)");
-	private final static Pattern CONSTRUCTOR_PATTERN = Pattern.compile("(\\.method )(.*) (constructor <init>)\\(([^\\)]*)\\)V");
-	private final static Pattern CONSTRUCTOR_PATTERN2 = Pattern.compile("(\\.method )static (constructor <clinit>\\(\\)V)");
-	
+	private final static Pattern CONSTRUCTOR_PATTERN = Pattern
+			.compile("(\\.method )(.*) (constructor <init>)\\(([^\\)]*)\\)V");
+	private final static Pattern CONSTRUCTOR_PATTERN2 = Pattern
+			.compile("(\\.method )static (constructor <clinit>\\(\\)V)");
+
 	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
-			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()),
-			new RemoveBlankLines(),
+			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()), new RemoveBlankLines(),
 			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
 			new RegexMatcher(PROLOGUE_PATTERN, new StringMatchProcessor("%2$s// DEBUG PROLOGUE START")),
-			new RegexMatcher(LINES_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
-			new Comments(),
+			new RegexMatcher(LINES_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")), new Comments(),
 			new SeparateClasses(),
 			new RegexMatcher(CLASSNAME_PATTERN, new ClassNames(), new StringMatchProcessor("%2$s%3$s%4$s")),
 			new ClassNameLine(),
-			new RegexMatcher(FIELD_PATTERN, new FixIntrinsicTypes(4), new StringMatchProcessor("%3$s %5$s %4$s = %6$s;"), new Indent()),
-			new RegexMatcher(FIELD_PATTERN2, new FixIntrinsicTypes(4), new StringMatchProcessor("%3$s %5$s %4$s;"), new Indent()),			
-			new RegexMatcher(CONSTRUCTOR_PATTERN, new StringMatchProcessor("%3$s ###COMSTRUCTOR###(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
-			new RegexMatcher(CONSTRUCTOR_PATTERN2, new StringMatchProcessor("static {"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
-			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5), new StringMatchProcessor("%3$s %6$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),	
-			new FlagMatcher(ProcessorCache.IN_METHOD, new Indent()),
-			new RegexMatcher(END_METHOD_PATTERN,  new StringMatchProcessor("}"), new Indent(), new SetFlag(ProcessorCache.IN_METHOD, false)),	
-			new Returns()
-	};
-	
+			new RegexMatcher(FIELD_PATTERN, new FixIntrinsicTypes(4),
+					new StringMatchProcessor("%3$s %5$s %4$s = %6$s;"), new Indent()),
+			new RegexMatcher(FIELD_PATTERN2, new FixIntrinsicTypes(4), new StringMatchProcessor("%3$s %5$s %4$s;"),
+					new Indent()),
+			new RegexMatcher(CONSTRUCTOR_PATTERN, new GetValue(ProcessorCache.CLASS_NAME, 3),
+					new StringMatchProcessor("%3$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),
+			new RegexMatcher(CONSTRUCTOR_PATTERN2, new StringMatchProcessor("static {"),
+					new SetFlag(ProcessorCache.IN_METHOD, true)),
+			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5),
+					new StringMatchProcessor("%3$s %6$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),
+			new FlagMatcher(ProcessorCache.IN_METHOD, new Indent()), new RegexMatcher(END_METHOD_PATTERN,
+					new StringMatchProcessor("}"), new Indent(), new SetFlag(ProcessorCache.IN_METHOD, false)),
+			new Returns() };
+
 	@Override
 	public String process(String input) {
 		final String eol = System.getProperty("line.separator");
 		StringBuilder result = new StringBuilder();
 		Scanner scanner = new Scanner(input);
 		while (scanner.hasNextLine()) {
-		  String line = scanner.nextLine();
-		  for (LineProcessor lp : PROCESSORS) {
-			  line = lp.processLine(line);
-			  if (line == null) {
-				  break;
-			  }
-		  }
-		  if (line != null) {
-			  result.append(line).append(eol);
-		  }
+			String line = scanner.nextLine();
+			for (LineProcessor lp : PROCESSORS) {
+				line = lp.processLine(line);
+				if (line == null) {
+					break;
+				}
+			}
+			if (line != null) {
+				result.append(line).append(eol);
+			}
 		}
 		scanner.close();
 		return result.toString();
