@@ -46,9 +46,9 @@
 
 Processors:
   - Reset:
-  - LineProcessor:
+  - LineProcessors:
     - RegEx:
         match: (.*)(nop)(.*)
         matchProcess:
           - NullMatch:
-  - PackageAndImport: 
+  - PackageAndImports: 

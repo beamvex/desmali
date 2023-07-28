@@ -1,5 +1,6 @@
 package desmali.source.processors;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 
@@ -54,7 +55,11 @@ public class LineProcessors implements Processor {
 					new StringMatchProcessor("%3$s %6$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),
 			new FlagMatcher(ProcessorCache.IN_METHOD, INDENT), new RegexMatcher(END_METHOD_PATTERN,
 					new StringMatchProcessor("}"), INDENT, new SetFlag(ProcessorCache.IN_METHOD, false)) };
-
+  
+	public LineProcessors(ArrayList<Object> lineProcessors) {
+		// TODO Auto-generated constructor stub
+	}
+	
 	@Override
 	public String process(String input) {
 		final String eol = System.getProperty("line.separator");
