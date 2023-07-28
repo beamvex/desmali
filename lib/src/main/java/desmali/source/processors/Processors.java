@@ -4,7 +4,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-import desmali.source.yaml.LoadProcessor;
+import desmali.Utils;
 
 public class Processors {
 	
@@ -18,12 +18,11 @@ public class Processors {
 	
 	public Processors(ArrayList<Object> processors) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
 		
-		LoadProcessor loader = new LoadProcessor();
 		List<Processor> processorList = new ArrayList<Processor>();
 		
 		for (Object processor: processors) {
 			System.out.println(processor);
-			processorList.add(loader.loadProcessor(processor));
+			processorList.add(Utils.loadProcessor(Processor.class, processor));
 		}
 		
 		this.processors = processorList.toArray(new Processor[] {});

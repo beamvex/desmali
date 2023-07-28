@@ -1,11 +1,16 @@
 package desmali;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import desmali.source.processors.Processor;
+import desmali.source.processors.Processors;
 
 public class Utils {
 
@@ -55,6 +60,22 @@ public class Utils {
 		}
 		
 		return type;
+	}
+	
+	@SuppressWarnings("unchecked")
+	public static <T> T loadProcessor(Class<T> clazzType, Object processor) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
+		if (processor instanceof HashMap) {
+			HashMap<String, Object> map = (HashMap<String, Object>) processor;
+			for (Entry<String, Object> entry: map.entrySet()) {
+				System.out.println(entry);
+				Class<?> clazz = Class.forName(Processors.class.getPackageName() + "." + entry.getKey());
+				if (entry.getValue() != null) {
+					return (T) clazz.getConstructor(entry.getValue().getClass()).newInstance(entry.getValue());
+				}
+				return (T) clazz.getConstructor().newInstance();
+			}
+		}
+		return null;
 	}
 	
 }
