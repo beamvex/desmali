@@ -4,16 +4,16 @@ import java.util.regex.Pattern;
 
 import desmali.Utils;
 
-public class RegexMatcher implements LineProcessor {
+public class RegEx implements LineProcessor {
 
 	private final Pattern regExPattern;
 	private final MatchProcessor[] processors;
 
-	public RegexMatcher(final String regex, final MatchProcessor... processors) {
+	public RegEx(final String regex, final MatchProcessor... processors) {
 		this(Pattern.compile(regex), processors);
 	}
 
-	public RegexMatcher(final Pattern regex, final MatchProcessor... processors) {
+	public RegEx(final Pattern regex, final MatchProcessor... processors) {
 		regExPattern = regex;
 		this.processors = processors;
 	}
