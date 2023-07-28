@@ -2,6 +2,7 @@ package desmali.yaml;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -14,7 +15,7 @@ import desmali.source.processors.Processors;
 
 public class LoadConfig {
 
-	public void run() throws StreamReadException, DatabindException, IOException, ClassNotFoundException {
+	public void run() throws StreamReadException, DatabindException, IOException, ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
 		
 		ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
 		
@@ -27,6 +28,7 @@ public class LoadConfig {
 		for (Entry<String, Object> entry: processorsConfig.entrySet()) {
 			System.out.println(entry.getKey());
 			Class<?> clazz = Class.forName(Processors.class.getPackageName() + "." + entry.getKey());
+			Processors.INSTANCE.set((Processors) clazz.getConstructor(entry.getValue().getClass()).newInstance(entry.getValue()));
 		}
 		
 	}
