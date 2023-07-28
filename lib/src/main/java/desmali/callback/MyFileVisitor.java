@@ -59,7 +59,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 				}
 				String input = FileUtils.readFileToString(file.toFile(), StandardCharsets.UTF_8);
 
-				String result = Processors.process(input);
+				String result = ""; //Processors.process(input);
 
 				FileUtils.writeStringToFile(new File(outdir, filename), result, StandardCharsets.UTF_8, false);
 			}

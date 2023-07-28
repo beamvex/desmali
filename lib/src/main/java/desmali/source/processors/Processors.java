@@ -1,14 +1,16 @@
 package desmali.source.processors;
 
 public class Processors {
-
-	private static Processor processors[] = new Processor[] {
-			new Reset(),
-			new LineProcessors(),
-			new PackageAndImports()
-	};
 	
-	public static String process(String input) {
+	public static final ThreadLocal<Processors> INSTANCE = new ThreadLocal<Processors>();
+
+	private final Processor[] processors;
+	
+	public Processors(Processor[] processors) {
+		this.processors = processors;
+	}
+	
+	public String process(String input) {
 		String result = input;
 		for (Processor proc : processors) {
 			result = proc.process(result);

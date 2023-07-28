@@ -1,15 +1,20 @@
 package desmali;
 
 import desmali.fs.walker.TreeWalker;
+import desmali.yaml.LoadConfig;
 
 public class Desmalier {
 
 	public static void main(String[] args) throws Throwable {
 
 		// TODO Auto-generated method stub
-		System.out.println("test this");
+		System.out.println("De-smali v0.0.1 (c) 2023");
 		
-		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + "/../../cathack/", "smali_classes");
+		LoadConfig loader = new LoadConfig();
+		
+		loader.run();
+		
+		//TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + "/../../cathack/", "smali_classes");
 	}
 
 }
