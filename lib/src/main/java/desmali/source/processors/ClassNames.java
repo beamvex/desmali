@@ -10,8 +10,8 @@ public class ClassNames implements MatchProcessor {
 	private String fixClassName(String className) {
 		String clazz = className.substring(1, className.length() - 1).replaceAll("/", ".");
 
-		String packageName = clazz.substring(0, clazz.lastIndexOf('.'));
-		String clazzName = clazz.substring(clazz.lastIndexOf('.') + 1);
+		String packageName = clazz.lastIndexOf(".") > -1 ? clazz.substring(0, clazz.lastIndexOf('.')) : "";
+		String clazzName = clazz.lastIndexOf(".") > -1 ? clazz.substring(clazz.lastIndexOf('.') + 1) : clazz;
 
 		if (!packageName.equals("java.lang")) {
 			Set<String> classes = (Set<String>) ProcessorCache.get(ProcessorCache.CLASSES);

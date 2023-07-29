@@ -3,6 +3,5 @@ Filter: smali_classes
 CleanOutput: true
 OutDir: outdir
 IncludedClasses:
-- com.tgelec.aqsh.application.
-- s.h.e.l.l.
-
+  - com.
+  - s.h.e.l.l.
