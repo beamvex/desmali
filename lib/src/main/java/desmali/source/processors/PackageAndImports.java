@@ -9,24 +9,24 @@ import desmali.source.processors.cache.ProcessorCache;
 public class PackageAndImports implements Processor {
 
 	@Override
-	public String process(String input) {
+	public String process(String className, String input) {
 		final String eol = System.getProperty("line.separator");
 		StringBuilder sb = new StringBuilder();
 
-		sb.append("package ").append(ProcessorCache.get(ProcessorCache.PACKAGE_NAME)).append(";").append(eol)
-				.append(eol);
+		String packageName = className.substring(0, className.lastIndexOf("."));
+		String clazz = className.substring(className.lastIndexOf(".") + 1);
+
+		sb.append("package ").append(packageName).append(";").append(eol).append(eol);
 
 		for (String name : (Set<String>) ProcessorCache.get(ProcessorCache.CLASSES)) {
-			if (!name.startsWith("java.lang.")
-					&& !StringUtils.equals(name, (CharSequence) ProcessorCache.get(ProcessorCache.FQ_CLASS_NAME))) {
+			if (!name.startsWith("java.lang.") && !StringUtils.equals(name, className)) {
 				sb.append("import ").append(name).append(";").append(eol);
 			}
 		}
 
 		sb.append(eol);
 
-		sb.append(ProcessorCache.get(ProcessorCache.MODIFIER)).append(" class ")
-				.append(ProcessorCache.get(ProcessorCache.CLASS_NAME));
+		sb.append(ProcessorCache.get(ProcessorCache.MODIFIER)).append(" class ").append(clazz);
 
 		if (!StringUtils.isEmpty((CharSequence) ProcessorCache.get(ProcessorCache.EXTENDS))) {
 			sb.append(" extends ").append(ProcessorCache.get(ProcessorCache.EXTENDS));

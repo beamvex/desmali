@@ -22,8 +22,8 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 
 	private static final Set<String> INCLUDED_CLASSES = new HashSet<>() {
 		{
-			add("com" + File.separator + "tgelec");
-			add("s" + File.separator + "h" + File.separator + "e" + File.separator + "l" + File.separator + "l");
+			add("com.tgelec.");
+			add("s.h.e.l.l.");
 
 		}
 	};
@@ -51,7 +51,9 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			filename = filename.substring(filename.indexOf(File.separator) + 1);
 			filename = filename.replaceAll(".smali", ".java");
 
-			if (isIncluded(filename)) {
+			String className = filename.replace(File.separator, ".").replace(".java", "");
+
+			if (isIncluded(className)) {
 				System.out.println(filename);
 
 				File outdir = new File("outdir");
@@ -60,7 +62,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 				}
 				String input = FileUtils.readFileToString(file.toFile(), StandardCharsets.UTF_8);
 
-				String result = Processors.INSTANCE.get().process(input);
+				String result = Processors.INSTANCE.get().process(className, input);
 
 				FileUtils.writeStringToFile(new File(outdir, filename), result, StandardCharsets.UTF_8, false);
 			}

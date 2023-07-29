@@ -2,6 +2,6 @@ package desmali.source.processors;
 
 public interface Processor {
 
-	 String process(String input) ;
-	
+	String process(String className, String input);
+
 }
