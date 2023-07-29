@@ -3,7 +3,7 @@ Processors:
 -  Reset: null
 # Process Lines
 -  LineProcessors:
-   -  RemoveBlankLines: null
+
    -  SeparateClasses: null
 # NOP
    -  RegEx:
@@ -97,6 +97,9 @@ Processors:
    -  RegEx:
          match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
          matchProcess:
+         -  GetValue:
+               variable: CLASS_NAME
+               toIndex: 3
          -  StringMatch: '%3$s %4$s(%5$s) {'
          -  SetFlag:
                flag: IN_METHOD
@@ -129,5 +132,6 @@ Processors:
          matchProcess:
          -  StringMatch: '%2$sreturn;'
 
+   -  RemoveBlankLines: null
 
 -  PackageAndImports: null

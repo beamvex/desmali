@@ -8,7 +8,7 @@ public class RemoveBlankLines implements LineProcessor {
 	public String processLine(String line) {
 		if (line.trim().length() == 0) {
 
-			if ((Boolean) ProcessorCache.get(ProcessorCache.LAST_LINE_BLANK)) {
+			if (ProcessorCache.getBoolean(ProcessorCache.LAST_LINE_BLANK)) {
 				return null;
 			}
 			ProcessorCache.put(ProcessorCache.LAST_LINE_BLANK, true);
