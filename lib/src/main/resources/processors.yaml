@@ -245,6 +245,10 @@ Processors:
           * invoke static
           ************************************************************/
       - RegEx:
+          match: ^(.*)invoke-static \{([a-z0-9,]*)\}, ([^->]+)->(.*)\((.*)\)(V)
+          matchProcess:
+            - StringMatch: "%2$s %4$s.%5$s(%3$s);"
+      - RegEx:
           match: ^(.*)invoke-static \{([a-z0-9,]*)\}, ([^->]+)->(.*)\((.*)\)(.*)
           matchProcess:
             - StringMatch: "= %4$s.%5$s(%3$s);"
