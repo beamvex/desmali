@@ -1,19 +1,22 @@
 Processors:
-# Reset Variables
--  Reset: null
-# Process Lines
+-  Reset: |
+      /******************************************
+         This is to reset the variables for each file
+      *******************************************/
 -  LineProcessors:
-
    -  SeparateClasses: null
-# NOP
+
    -  RegEx:
-#
+         comment: |
+            /******************************************
+               This is to remove the NOP lines
+            *******************************************/
          ruleName: Remove NOP
          match: (.*)(nop)(.*)
          matchProcess:
-#
+
          -  NullMatch: null
-# Comments
+
    -  RegEx:
          ruleName: Comments
          match: '#(.*)'
@@ -21,7 +24,7 @@ Processors:
 
          -  StringMatch: //%2$s
          -  Indent: null
-# Source Line
+
    -  RegEx:
          ruleName: Source Lines
          match: \.source (.*)
@@ -31,26 +34,26 @@ Processors:
          -  Indent: null
    -  RegEx:
          match: (.*)(\.)(locals) (.*)
-# Locals
+
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
-# prologue
+
    -  RegEx:
          match: (.*)(\.)(prologue)(.*)
          matchProcess:
          -  StringMatch: '%2$s// DEBUG PROLOGUE START'
-# Lines
+
    -  RegEx:
          match: (.*)(\.)(line) (.*)
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
    -  RegEx:
          match: '(.*[: \(\);,]{1})(L[^;]+;)(.*)'
-# Class names
+
          matchProcess:
          -  ClassNames: null
          -  StringMatch: '%2$s%3$s%4$s'
-# remove class lines
+
    -  RegEx:
 
          match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
@@ -104,7 +107,7 @@ Processors:
          flag: IN_ANNO
          matchProcess:
          -  Indent: null
-               
+
    -  RegEx:
          match: (\.end annotation)(.*)
          matchProcess:
