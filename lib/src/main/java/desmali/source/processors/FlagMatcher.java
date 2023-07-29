@@ -1,15 +1,24 @@
 package desmali.source.processors;
 
-import java.util.regex.Pattern;
+import java.lang.reflect.InvocationTargetException;
+import java.util.LinkedHashMap;
 
 import desmali.Utils;
+import desmali.source.processors.cache.ProcessorCache;
 
 public class FlagMatcher implements LineProcessor {
 
-	private final ThreadLocal<Boolean> flag;
+	private final String flag;
 	private final MatchProcessor[] processors;
 
-	public FlagMatcher(final ThreadLocal<Boolean> flag, final MatchProcessor... processors) {
+	public FlagMatcher(LinkedHashMap<String, Object> params)
+			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
+			InvocationTargetException, NoSuchMethodException, SecurityException {
+		this.flag = (String) params.get("flag");
+		this.processors = Utils.loadProcessors(MatchProcessor.class, params.get("matchProcess"));
+	}
+
+	public FlagMatcher(final String flag, final MatchProcessor... processors) {
 		this.flag = flag;
 		this.processors = processors;
 	}
@@ -19,7 +28,7 @@ public class FlagMatcher implements LineProcessor {
 
 		String[] returnLine = new String[] { line };
 
-		if(flag.get()) {
+		if (ProcessorCache.getBoolean(flag)) {
 			for (MatchProcessor processor : processors) {
 				returnLine = processor.process(returnLine);
 				if (returnLine == null) {

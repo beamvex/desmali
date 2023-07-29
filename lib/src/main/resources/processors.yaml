@@ -64,6 +64,10 @@ Processors:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
          -  StringMatch: '%3$s %6$s %4$s(%5$s) {'
+   -  FlagMatcher:
+         flag: IN_METHOD
+         matchProcess:
+         -  Indent: null
    -  RegEx:
          match: .*(\.end method)(.*)
          matchProcess:

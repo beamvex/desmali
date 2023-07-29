@@ -3,6 +3,8 @@ package desmali.source.processors.cache;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.commons.lang3.BooleanUtils;
+
 public class ProcessorCache {
 
 	private static final ThreadLocal<Map<String, Object>> CACHE = new ThreadLocal<Map<String, Object>>();
@@ -27,6 +29,12 @@ public class ProcessorCache {
 
 	public static void reset() {
 		CACHE.set(new HashMap<String, Object>());
+	}
+
+	public static boolean getBoolean(String name) {
+
+		return BooleanUtils.isTrue((Boolean) get(name));
+
 	}
 
 }
