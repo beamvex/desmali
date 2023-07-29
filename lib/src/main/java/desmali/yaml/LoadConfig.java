@@ -15,6 +15,8 @@ import desmali.source.processors.Processors;
 
 public class LoadConfig {
 
+	public static final ThreadLocal<Map<String, Object>> SETTINGS = new ThreadLocal<Map<String, Object>>();
+
 	public void run() throws StreamReadException, DatabindException, IOException, ClassNotFoundException,
 			InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException,
 			NoSuchMethodException, SecurityException {
@@ -22,6 +24,10 @@ public class LoadConfig {
 		ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
 
 		mapper.findAndRegisterModules();
+
+		SETTINGS.set(mapper.readValue(new File("src/main/resources/settings.yaml"), Map.class));
+
+		System.out.println(mapper.writeValueAsString(SETTINGS.get()));
 
 		Map<String, Object> processorsConfig = mapper.readValue(new File("src/main/resources/processors.yaml"),
 				Map.class);

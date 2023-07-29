@@ -1,3 +1,6 @@
+Source: ../
+CleanOutput: true
+OutDir: outdir
 IncludeClasses:
 - com.tgelec.
 - s.h.e.l.l.
