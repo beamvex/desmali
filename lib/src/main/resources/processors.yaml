@@ -4,6 +4,10 @@ Processors:
          This is to reset the variables for each file
       *******************************************/
 -  LineProcessors:
+   -  Comment: |
+         /******************************************
+            Start of Line Processing Rules
+         *******************************************/
    -  SeparateClasses: null
 
    -  RegEx:
@@ -14,10 +18,14 @@ Processors:
          ruleName: Remove NOP
          match: (.*)(nop)(.*)
          matchProcess:
-
          -  NullMatch: null
 
    -  RegEx:
+         comment: |
+            /******************************************
+               This is to change samali comments into
+               java comments
+            *******************************************/
          ruleName: Comments
          match: '#(.*)'
          matchProcess:
@@ -26,15 +34,23 @@ Processors:
          -  Indent: null
 
    -  RegEx:
+         comment: |
+            /******************************************
+               turn source directive into comment
+            *******************************************/
          ruleName: Source Lines
          match: \.source (.*)
          matchProcess:
-
          -  StringMatch: // source file %2$s
          -  Indent: null
+
+   -  Comment: |
+         /******************************************
+            General rules for common directives
+         *******************************************/
+
    -  RegEx:
          match: (.*)(\.)(locals) (.*)
-
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
 
@@ -47,15 +63,33 @@ Processors:
          match: (.*)(\.)(line) (.*)
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
+
+   -  Comment: |
+         /******************************************
+         *
+         *
+         *
+         *   Convert class names into DOT notation
+         *
+         *
+         *
+         *******************************************/
    -  RegEx:
          match: '(.*[: \(\);,]{1})(L[^;]+;)(.*)'
-
          matchProcess:
          -  ClassNames: null
          -  StringMatch: '%2$s%3$s%4$s'
-
+   -  Comment: |
+         /******************************************
+         *
+         *
+         *
+         *   Match and Process class directive
+         *
+         *
+         *
+         *******************************************/
    -  RegEx:
-
          match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
          matchProcess:
          -  SetValue:
@@ -79,6 +113,8 @@ Processors:
                variable: EXTENDS
                fromIndex: 1
          -  NullMatch: null
+   -  Comment: "/******************************************\n*\n*\n*\n*   Field Directives\n*\n*\n*\n*******************************************/\
+         \         \n"
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*) = (.*)
          matchProcess:
@@ -96,18 +132,20 @@ Processors:
          matchProcess:
          -  Indent: null
          -  NullMatch: null
+   -  Comment: "/******************************************\n*\n*\n*\n*   Annotations\n*\n*\n*\n*******************************************\
+         \         \n"
    -  RegEx:
          match: .*(\.annotation )(.*)
          matchProcess:
          -  StringMatch: /** @%3$s
          -  SetFlag:
                flag: IN_ANNO
+
                value: true
    -  FlagMatcher:
          flag: IN_ANNO
          matchProcess:
          -  Indent: null
-
    -  RegEx:
          match: (\.end annotation)(.*)
          matchProcess:
@@ -116,6 +154,8 @@ Processors:
          -  SetFlag:
                flag: IN_ANNO
                value: false
+   -  Comment: "/******************************************\n*\n*\n*\n*   Constructors\n*\n*\n*\n*******************************************\
+         \               \n"
    -  RegEx:
          match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
          matchProcess:
@@ -134,6 +174,8 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
+   -  Comment: "/******************************************\n*\n*\n*\n*   Methods\n*\n*\n*\n*******************************************\
+         \               \n"
    -  RegEx:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
@@ -146,7 +188,6 @@ Processors:
          flag: IN_METHOD
          matchProcess:
          -  Indent: null
-
    -  RegEx:
          ruleName: End Method
          match: .*(\.end method)(.*)
@@ -156,6 +197,8 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: false
+   -  Comment: "/******************************************\n*\n*\n*\n*   Return directives\n*\n*\n*\n*******************************************\
+         \               \n"
    -  RegEx:
          match: (.*)return-void
          matchProcess:
