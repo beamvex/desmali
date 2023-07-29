@@ -1,7 +1,8 @@
-Source: ../
+SourceDir: "/../../cathack/"
+Filter: smali_classes
 CleanOutput: true
 OutDir: outdir
-IncludeClasses:
-- com.tgelec.
+IncludedClasses:
+- com.tgelec.aqsh.application.
 - s.h.e.l.l.
 

@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 
+import org.apache.commons.lang3.BooleanUtils;
+
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -35,6 +37,20 @@ public class LoadConfig {
 		System.out.println(mapper.writeValueAsString(processorsConfig));
 
 		Processors.INSTANCE.set(Utils.loadProcessor(Processors.class, processorsConfig));
+
+	}
+
+	public static Object get(String name) {
+		return SETTINGS.get().get(name);
+	}
+
+	public static String getString(String name) {
+		return String.valueOf(get(name));
+	}
+
+	public static boolean getBoolean(String name) {
+
+		return BooleanUtils.isTrue((Boolean) get(name));
 
 	}
 

@@ -1,5 +1,9 @@
 package desmali;
 
+import java.io.File;
+
+import org.apache.commons.io.FileUtils;
+
 import desmali.fs.walker.TreeWalker;
 import desmali.yaml.LoadConfig;
 
@@ -8,12 +12,20 @@ public class Desmalier {
 	public static void main(String[] args) throws Throwable {
 
 		System.out.println("De-smali v0.0.1 (c) 2023");
-		
+
 		LoadConfig loader = new LoadConfig();
-		
+
 		loader.run();
-		
-		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + "/../../cathack/", "smali_classes");
+
+		File outdir = new File(LoadConfig.getString("OutDir"));
+		if (!outdir.exists()) {
+			outdir.mkdirs();
+		} else if (LoadConfig.getBoolean("CleanOutput")) {
+			FileUtils.cleanDirectory(outdir);
+		}
+
+		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
+				LoadConfig.getString("Filter"));
 	}
 
 }

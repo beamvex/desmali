@@ -7,26 +7,18 @@ import java.nio.file.FileVisitResult;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import desmali.source.processors.Processors;
+import desmali.yaml.LoadConfig;
 
 //There are multiple methods to override in SimpleFileVisitor
 //We override only the visitFile method.
 public class MyFileVisitor extends SimpleFileVisitor<Path> {
 	private String search;
-
-	private static final Set<String> INCLUDED_CLASSES = new HashSet<>() {
-		{
-			add("com.tgelec.");
-			add("s.h.e.l.l.");
-
-		}
-	};
 
 	public MyFileVisitor(String s) {
 		search = s;
@@ -34,7 +26,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 
 	private boolean isIncluded(String fileName) {
 		// TODO Auto-generated method stub
-		for (String inc : INCLUDED_CLASSES) {
+		for (String inc : (ArrayList<String>) LoadConfig.get("IncludedClasses")) {
 			if (fileName.contains(inc)) {
 				return true;
 			}
@@ -44,6 +36,8 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 
 	@Override
 	public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+
+		File outdir = new File(LoadConfig.getString("OutDir"));
 
 		if (file.toString().contains(search) || StringUtils.isEmpty(search)) {
 			String filename = file.toString();
@@ -56,10 +50,6 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			if (isIncluded(className)) {
 				System.out.println(filename);
 
-				File outdir = new File("outdir");
-				if (!outdir.exists()) {
-					outdir.mkdirs();
-				}
 				String input = FileUtils.readFileToString(file.toFile(), StandardCharsets.UTF_8);
 
 				String result = Processors.INSTANCE.get().process(className, input);
