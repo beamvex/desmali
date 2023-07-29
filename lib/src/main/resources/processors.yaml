@@ -7,26 +7,28 @@ Processors:
    -  SeparateClasses: null
 # NOP
    -  RegEx:
+#
          ruleName: Remove NOP
          match: (.*)(nop)(.*)
          matchProcess:
+#
          -  NullMatch: null
 # Comments
    -  RegEx:
          ruleName: Comments
          match: '#(.*)'
          matchProcess:
+
          -  StringMatch: //%2$s
          -  Indent: null
-
 # Source Line
    -  RegEx:
          ruleName: Source Lines
          match: \.source (.*)
          matchProcess:
+
          -  StringMatch: // source file %2$s
          -  Indent: null
-
    -  RegEx:
          match: (.*)(\.)(locals) (.*)
 # Locals
@@ -50,9 +52,9 @@ Processors:
          -  StringMatch: '%2$s%3$s%4$s'
 # remove class lines
    -  RegEx:
+
          match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
          matchProcess:
-
          -  SetValue:
                variable: MODIFIER
                fromIndex: 1
@@ -63,7 +65,6 @@ Processors:
    -  RegEx:
          match: \.class ([A-Za-z0-9\.\$-_]+).*
          matchProcess:
-
          -  SetValue:
                variable: CLASS_NAME
                fromIndex: 1
@@ -71,12 +72,14 @@ Processors:
    -  RegEx:
          match: \.super ([A-Za-z0-9\.\$-_]+).*
          matchProcess:
+         -  SetValue:
+               variable: EXTENDS
+               fromIndex: 1
          -  NullMatch: null
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*) = (.*)
          matchProcess:
          -  FixIntrinsicTypes: 4
-# fields
          -  StringMatch: '%3$s %5$s %4$s = %6$s;'
          -  Indent: null
    -  RegEx:
@@ -85,7 +88,31 @@ Processors:
          -  FixIntrinsicTypes: 4
          -  StringMatch: '%3$s %5$s %4$s;'
          -  Indent: null
-# Constructor
+   -  RegEx:
+         match: (\.end field)(.*)
+         matchProcess:
+         -  Indent: null
+         -  NullMatch: null
+   -  RegEx:
+         match: .*(\.annotation )(.*)
+         matchProcess:
+         -  StringMatch: /** @%3$s
+         -  SetFlag:
+               flag: IN_ANNO
+               value: true
+   -  FlagMatcher:
+         flag: IN_ANNO
+         matchProcess:
+         -  Indent: null
+               
+   -  RegEx:
+         match: (\.end annotation)(.*)
+         matchProcess:
+         -  StringMatch: '**/'
+         -  Indent: null
+         -  SetFlag:
+               flag: IN_ANNO
+               value: false
    -  RegEx:
          match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
          matchProcess:
@@ -93,12 +120,10 @@ Processors:
                variable: CLASS_NAME
                toIndex: 3
          -  StringMatch: '%3$s %4$s(%5$s) {'
+#
          -  SetFlag:
                flag: IN_METHOD
                value: true
-#
-#               
-# Static Constructor               
    -  RegEx:
          match: (\.method )static (constructor <clinit>\(\)V)
          matchProcess:
@@ -106,9 +131,6 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
-#
-#         
-# Methods
    -  RegEx:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
@@ -117,29 +139,23 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
-         
-
-         
    -  FlagMatcher:
          flag: IN_METHOD
          matchProcess:
          -  Indent: null
-# Indent lines inside method
+
    -  RegEx:
+         ruleName: End Method
          match: .*(\.end method)(.*)
          matchProcess:
          -  StringMatch: '}'
-# end of method
          -  Indent: null
          -  SetFlag:
                flag: IN_METHOD
                value: false
-# Return void
    -  RegEx:
          match: (.*)return-void
          matchProcess:
          -  StringMatch: '%2$sreturn;'
-
    -  RemoveBlankLines: null
-
 -  PackageAndImports: null
