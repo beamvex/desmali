@@ -7,10 +7,14 @@ public class ClassNames implements MatchProcessor {
 	private String fixClassName(String className) {
 		String clazz = className.substring(1, className.length() - 1).replaceAll("/", ".");
 		
-		ProcessorCache.CLASSES.get().add(clazz);
+		String packageName = clazz.substring(0, clazz.lastIndexOf('.'));
+		String clazzName = clazz.substring(clazz.lastIndexOf('.') + 1);
+
+		if (!packageName.equals("java.lang")) {
+			ProcessorCache.CLASSES.get().add(clazz);
+		}
 		
-		clazz = clazz.replace("java.lang.", "");
-		return clazz;
+		return clazzName;
 	}
 
 	@Override

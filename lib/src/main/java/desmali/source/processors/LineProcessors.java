@@ -59,7 +59,7 @@ public class LineProcessors implements Processor {
 			new FlagMatcher(ProcessorCache.IN_METHOD, INDENT), new RegEx(END_METHOD_PATTERN,
 					new StringMatchProcessor("}"), INDENT, new SetFlag(ProcessorCache.IN_METHOD, false)) };
 
-	private final Processor[] lineProcessors;
+	private final LineProcessor[] lineProcessors;
 
 	public LineProcessors(ArrayList<Object> lineProcessors)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
@@ -73,7 +73,7 @@ public class LineProcessors implements Processor {
 			processorList.add(Utils.loadProcessor(LineProcessor.class, processor));
 		}
 
-		this.lineProcessors = processorList.toArray(new Processor[] {});
+		this.lineProcessors = processorList.toArray(new LineProcessor[] {});
 	}
 
 	@Override

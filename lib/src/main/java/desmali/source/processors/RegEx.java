@@ -1,5 +1,6 @@
 package desmali.source.processors;
 
+import java.util.LinkedHashMap;
 import java.util.regex.Pattern;
 
 import desmali.Utils;
@@ -8,6 +9,10 @@ public class RegEx implements LineProcessor {
 
 	private final Pattern regExPattern;
 	private final MatchProcessor[] processors;
+	
+	public RegEx(LinkedHashMap<String, Object> params) {
+		this("");
+	}
 
 	public RegEx(final String regex, final MatchProcessor... processors) {
 		this(Pattern.compile(regex), processors);
