@@ -34,7 +34,7 @@ public class LineProcessors implements Processor {
 	private final static Pattern SUPER_PATTERN = Pattern.compile("\\.super ([A-Za-z0-9\\.\\$-_]+).*");
 
 	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
-			new RegEx(NOP_PATTERN, new NullMatchProcessor()), new RemoveBlankLines(),
+			new RegEx(NOP_PATTERN, new NullMatch()), new RemoveBlankLines(),
 			new RegEx(LOCALS_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
 			new RegEx(PROLOGUE_PATTERN, new StringMatchProcessor("%2$s// DEBUG PROLOGUE START")),
 			new RegEx(LINES_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
@@ -42,10 +42,10 @@ public class LineProcessors implements Processor {
 			new RegEx(RETURN_VOID_PATTERN, new StringMatchProcessor("%2$sreturn;")), new SeparateClasses(),
 			new RegEx(CLASSNAME_PATTERN, new ClassNames(), new StringMatchProcessor("%2$s%3$s%4$s")),
 			new RegEx(CLASSLINE_PATTERN, new SetValue(ProcessorCache.FQ_CLASS_NAME, 2),
-					new SetValue(ProcessorCache.MODIFIER, 1), new ClassNameLine(), new NullMatchProcessor()),
+					new SetValue(ProcessorCache.MODIFIER, 1), new ClassNameLine(), new NullMatch()),
 			new RegEx(CLASSLINE_PATTERN2, new SetValue(ProcessorCache.FQ_CLASS_NAME, 1), new ClassNameLine(),
-					new NullMatchProcessor()),
-			new RegEx(SUPER_PATTERN, new SetValue(ProcessorCache.EXTENDS, 1), new NullMatchProcessor()),
+					new NullMatch()),
+			new RegEx(SUPER_PATTERN, new SetValue(ProcessorCache.EXTENDS, 1), new NullMatch()),
 			new RegEx(FIELD_PATTERN, new FixIntrinsicTypes(4),
 					new StringMatchProcessor("%3$s %5$s %4$s = %6$s;"), INDENT),
 			new RegEx(FIELD_PATTERN2, new FixIntrinsicTypes(4), new StringMatchProcessor("%3$s %5$s %4$s;"),

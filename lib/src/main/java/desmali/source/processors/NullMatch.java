@@ -1,6 +1,6 @@
 package desmali.source.processors;
 
-public class NullMatchProcessor implements MatchProcessor {
+public class NullMatch implements MatchProcessor {
 
 	@Override
 	public String[] process(String[] matches) {

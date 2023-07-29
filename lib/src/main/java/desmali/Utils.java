@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import desmali.source.processors.MatchProcessor;
 import desmali.source.processors.Processor;
 import desmali.source.processors.Processors;
 
@@ -76,6 +77,18 @@ public class Utils {
 			}
 		}
 		return null;
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <T> T[] loadProcessors(Class<T> clazzType, Object processorList) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
+		List<T> processors = new ArrayList<T>();
+		if (processorList instanceof ArrayList) {
+			ArrayList<Object> list = (ArrayList<Object>) processorList;
+			for (Object processor: list) {
+				processors.add(loadProcessor(clazzType, processor));
+			}
+		}
+		return (T[]) processors.toArray();
 	}
 	
 }

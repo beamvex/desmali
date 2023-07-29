@@ -1,5 +1,7 @@
 package desmali.source.processors;
 
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.regex.Pattern;
 
@@ -9,9 +11,10 @@ public class RegEx implements LineProcessor {
 
 	private final Pattern regExPattern;
 	private final MatchProcessor[] processors;
-	
-	public RegEx(LinkedHashMap<String, Object> params) {
-		this("");
+
+	public RegEx(LinkedHashMap<String, Object> params) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
+		this.regExPattern = Pattern.compile((String) params.get("match"));
+		this.processors = Utils.loadProcessors(MatchProcessor.class, params.get("matchProcess"));
 	}
 
 	public RegEx(final String regex, final MatchProcessor... processors) {
