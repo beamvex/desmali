@@ -1,10 +1,10 @@
 package desmali.source.processors;
 
-public class StringMatchProcessor implements MatchProcessor {
+public class StringMatch implements MatchProcessor {
 	
 	private final String formatString;
 	
-	public StringMatchProcessor(String formatString) {
+	public StringMatch(String formatString) {
 		this.formatString = formatString;
 	}
 

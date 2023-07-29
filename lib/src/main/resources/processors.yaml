@@ -14,11 +14,15 @@
 # 			.compile("(\\.method )static (constructor <clinit>\\(\\)V)");
 # 	private final static Pattern RETURN_VOID_PATTERN = Pattern.compile("(.*)return-void");
 
+Processors:
+-  Reset: null
 # 	private final static Pattern CLASSLINE_PATTERN = Pattern.compile("\\.class ([A-Za-z ]+) ([A-Za-z0-9\\.\\$-_]+).*");
-# 	private final static Pattern CLASSLINE_PATTERN2 = Pattern.compile("\\.class ([A-Za-z0-9\\.\\$-_]+).*");
-# 	private final static Pattern SUPER_PATTERN = Pattern.compile("\\.super ([A-Za-z0-9\\.\\$-_]+).*");
 
+# 	private final static Pattern CLASSLINE_PATTERN2 = Pattern.compile("\\.class ([A-Za-z0-9\\.\\$-_]+).*");
 # 	private final static LineProcessor PROCESSORS[] = new LineProcessor[] {
+# 	private final static Pattern SUPER_PATTERN = Pattern.compile("\\.super ([A-Za-z0-9\\.\\$-_]+).*");
+-  LineProcessors:
+   -  RegEx:
 # 			new RegexMatcher(NOP_PATTERN, new NullMatchProcessor()), new RemoveBlankLines(),
 # 			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor("%2$s// %4$s %5$s")),
 # 			new RegexMatcher(PROLOGUE_PATTERN, new StringMatchProcessor("%2$s// DEBUG PROLOGUE START")),
@@ -39,16 +43,18 @@
 # 					new StringMatchProcessor("%3$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),
 # 			new RegexMatcher(CONSTRUCTOR_PATTERN2, new StringMatchProcessor("static {"),
 # 					new SetFlag(ProcessorCache.IN_METHOD, true)),
+
 # 			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5),
 # 					new StringMatchProcessor("%3$s %6$s %4$s(%5$s) {"), new SetFlag(ProcessorCache.IN_METHOD, true)),
+         match: (.*)(nop)(.*)
 # 			new FlagMatcher(ProcessorCache.IN_METHOD, INDENT), new RegexMatcher(END_METHOD_PATTERN,
 # 					new StringMatchProcessor("}"), INDENT, new SetFlag(ProcessorCache.IN_METHOD, false)) };
+         matchProcess:
+         -  NullMatch: null
+   -  RegEx:
+         match: '#(.*)'
+         matchProcess:
+         - StringMatch: "//%2$s"
+         - Indent:
 
-Processors:
-  - Reset:
-  - LineProcessors:
-    - RegEx:
-        match: (.*)(nop)(.*)
-        matchProcess:
-          - NullMatch:
-  - PackageAndImports: 
+-  PackageAndImports: null
