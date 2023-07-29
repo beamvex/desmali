@@ -1,19 +1,32 @@
 package desmali.source.processors.cache;
 
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProcessorCache {
 
-	public static final ThreadLocal<String> CLASS_NAME = new ThreadLocal<String>();
-	public static final ThreadLocal<String> EXTENDS = new ThreadLocal<String>();
-	public static final ThreadLocal<String> MODIFIER = new ThreadLocal<String>();
-	public static final ThreadLocal<String> FQ_CLASS_NAME = new ThreadLocal<String>();
-	public static final ThreadLocal<String> PACKAGE_NAME = new ThreadLocal<String>();
-		
-	public static final ThreadLocal<Set<String>> CLASSES = new ThreadLocal<Set<String>>();
-	
-	public static final ThreadLocal<Boolean> IN_METHOD = new ThreadLocal<Boolean>();
-	
-	public static final ThreadLocal<Boolean> LAST_LINE_BLANK = new ThreadLocal<Boolean>();
-	
+	private static final ThreadLocal<Map<String, Object>> CACHE = new ThreadLocal<Map<String, Object>>();
+
+	public static final String LAST_LINE_BLANK = "LAST_LINE_BLANK";
+	public static final String PACKAGE_NAME = "PACKAGE_NAME";
+	public static final String FQ_CLASS_NAME = "FQ_CLASS_NAME";
+	public static final String CLASS_NAME = "CLASS_NAME";
+
+	public static final String CLASSES = "CLASSES";
+
+	public static final String MODIFIER = "MODIFIER";
+	public static final String EXTENDS = "EXTENDS";
+
+	public static Object get(String name) {
+		return CACHE.get().get(name);
+	}
+
+	public static void put(String name, Object value) {
+		CACHE.get().put(name, value);
+	}
+
+	public static void reset() {
+		CACHE.set(new HashMap<String, Object>());
+	}
+
 }

@@ -1,6 +1,7 @@
 Processors:
 -  Reset: null
 -  LineProcessors:
+   -  RemoveBlankLines: null
    -  RegEx:
 # 			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor()),
 # 			new RegexMatcher(PROLOGUE_PATTERN, new StringMatchProcessor()),
@@ -23,13 +24,13 @@ Processors:
 # 					new SetFlag(ProcessorCache.IN_METHOD, true)),
 
          match: (.*)(nop)(.*)
-# 			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5),
          matchProcess:
-# 					new StringMatchProcessor(), new SetFlag(ProcessorCache.IN_METHOD, true)),
+# 			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5),
          -  NullMatch: null
+# 					new StringMatchProcessor(), new SetFlag(ProcessorCache.IN_METHOD, true)),
+   -  RegEx:
 # 			new FlagMatcher(ProcessorCache.IN_METHOD, INDENT), new RegexMatcher(END_METHOD_PATTERN,
 # 					new StringMatchProcessor("}"), INDENT, new SetFlag(ProcessorCache.IN_METHOD, false)) };
-   -  RegEx:
          match: '#(.*)'
          matchProcess:
          -  StringMatch: //%2$s
