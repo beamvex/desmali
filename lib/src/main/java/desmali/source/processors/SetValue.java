@@ -1,19 +1,25 @@
 package desmali.source.processors;
 
+import java.lang.reflect.InvocationTargetException;
+import java.util.LinkedHashMap;
+
+import desmali.source.processors.cache.ProcessorCache;
+
 public class SetValue implements MatchProcessor {
 
-	private final ThreadLocal<String> value;
+	private final String variable;
 	private final Integer index;
 
-	public SetValue(final ThreadLocal<String> value, Integer index) {
-		this.index = index;
-		this.value = value;
-
+	public SetValue(LinkedHashMap<String, Object> params)
+			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
+			InvocationTargetException, NoSuchMethodException, SecurityException {
+		this.variable = (String) params.get("variable");
+		this.index = (Integer) params.get("fromIndex");
 	}
-	
+
 	@Override
 	public String[] process(String[] matches) {
-		value.set(matches[index]);
+		ProcessorCache.put(variable, matches[index]);
 		return matches;
 	}
 

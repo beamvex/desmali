@@ -18,18 +18,18 @@ Processors:
          matchProcess:
          -  StringMatch: //%2$s
          -  Indent: null
-         
+
 # Source Line
    -  RegEx:
          ruleName: Source Lines
-         match: '\.source (.*)'
+         match: \.source (.*)
          matchProcess:
          -  StringMatch: // source file %2$s
          -  Indent: null
 
-# Locals
    -  RegEx:
          match: (.*)(\.)(locals) (.*)
+# Locals
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
 # prologue
@@ -42,17 +42,41 @@ Processors:
          match: (.*)(\.)(line) (.*)
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
-# Class names
    -  RegEx:
          match: '(.*[: \(\);,]{1})(L[^;]+;)(.*)'
+# Class names
          matchProcess:
          -  ClassNames: null
          -  StringMatch: '%2$s%3$s%4$s'
-# fields
+# remove class lines
+   -  RegEx:
+         match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
+         matchProcess:
+
+         -  SetValue:
+               variable: MODIFIER
+               fromIndex: 1
+         -  SetValue:
+               variable: CLASS_NAME
+               fromIndex: 2
+         -  NullMatch: null
+   -  RegEx:
+         match: \.class ([A-Za-z0-9\.\$-_]+).*
+         matchProcess:
+
+         -  SetValue:
+               variable: CLASS_NAME
+               fromIndex: 1
+         -  NullMatch: null
+   -  RegEx:
+         match: \.super ([A-Za-z0-9\.\$-_]+).*
+         matchProcess:
+         -  NullMatch: null
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*) = (.*)
          matchProcess:
          -  FixIntrinsicTypes: 4
+# fields
          -  StringMatch: '%3$s %5$s %4$s = %6$s;'
          -  Indent: null
    -  RegEx:
@@ -61,15 +85,15 @@ Processors:
          -  FixIntrinsicTypes: 4
          -  StringMatch: '%3$s %5$s %4$s;'
          -  Indent: null
-# Methods
    -  RegEx:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
          -  StringMatch: '%3$s %6$s %4$s(%5$s) {'
+# Methods
          -  SetFlag:
                flag: IN_METHOD
                value: true
-# Constructor               
+# Constructor
    -  RegEx:
          match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
          matchProcess:
@@ -77,45 +101,33 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
- # Static Constructor
    -  RegEx:
          match: (\.method )static (constructor <clinit>\(\)V)
          matchProcess:
          -  StringMatch: static {
+# Static Constructor
          -  SetFlag:
                flag: IN_METHOD
                value: true
-# Indent lines inside method               
    -  FlagMatcher:
          flag: IN_METHOD
          matchProcess:
          -  Indent: null
-# end of method         
+# Indent lines inside method
    -  RegEx:
          match: .*(\.end method)(.*)
          matchProcess:
          -  StringMatch: '}'
+# end of method
          -  Indent: null
          -  SetFlag:
                flag: IN_METHOD
                value: false
-# Return void               
+# Return void
    -  RegEx:
          match: (.*)return-void
          matchProcess:
          -  StringMatch: '%2$sreturn;'
-# remove class lines         
-   -  RegEx:
-         match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
-         matchProcess:
-         -  NullMatch: null
-   -  RegEx:
-         match: \.class ([A-Za-z0-9\.\$-_]+).*
-         matchProcess:
-         -  NullMatch: null
-   -  RegEx:
-         match: \.super ([A-Za-z0-9\.\$-_]+).*
-         matchProcess:
-         -  NullMatch: null
+
 
 -  PackageAndImports: null

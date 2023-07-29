@@ -17,12 +17,6 @@ public class SetFlag implements MatchProcessor {
 		this.value = (Boolean) params.get("value");
 	}
 
-	public SetFlag(final String flag, final Boolean value) {
-		this.flag = flag;
-		this.value = value;
-
-	}
-
 	@Override
 	public String[] process(String[] matches) {
 		ProcessorCache.put(flag, value);

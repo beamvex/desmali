@@ -37,4 +37,8 @@ public class ProcessorCache {
 
 	}
 
+	public static String getString(String name) {
+		return String.valueOf(get(name));
+	}
+
 }
