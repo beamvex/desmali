@@ -1,65 +1,60 @@
 Processors:
+# Reset Variables
 -  Reset: null
+# Process Lines
 -  LineProcessors:
    -  RemoveBlankLines: null
+   -  SeparateClasses: null
+# NOP
    -  RegEx:
-# 			new RegexMatcher(LOCALS_PATTERN, new StringMatchProcessor()),
-# 			new RegexMatcher(PROLOGUE_PATTERN, new StringMatchProcessor()),
-# 			new RegexMatcher(LINES_PATTERN, new StringMatchProcessor()),
-# 			new RegexMatcher(COMMENTS_PATTERN, new StringMatchProcessor(), INDENT),
-# 			new RegexMatcher(RETURN_VOID_PATTERN, new StringMatchProcessor()), new SeparateClasses(),
-# 			new RegexMatcher(CLASSNAME_PATTERN, new ClassNames(), new StringMatchProcessor()),
-# 			new RegexMatcher(CLASSLINE_PATTERN, new SetValue(ProcessorCache.FQ_CLASS_NAME, 2),
-# 					new SetValue(ProcessorCache.MODIFIER, 1), new ClassNameLine(), new NullMatchProcessor()),
-# 			new RegexMatcher(CLASSLINE_PATTERN2, new SetValue(ProcessorCache.FQ_CLASS_NAME, 1), new ClassNameLine(),
-# 					new NullMatchProcessor()),
-# 			new RegexMatcher(SUPER_PATTERN, new SetValue(ProcessorCache.EXTENDS, 1), new NullMatchProcessor()),
-# 			new RegexMatcher(FIELD_PATTERN, new FixIntrinsicTypes(4),
-# 					new StringMatchProcessor(), INDENT),
-# 			new RegexMatcher(FIELD_PATTERN2, new FixIntrinsicTypes(4), new StringMatchProcessor(),
-# 					INDENT),
-# 			new RegexMatcher(CONSTRUCTOR_PATTERN, new GetValue(ProcessorCache.CLASS_NAME, 3),
-# 					new StringMatchProcessor(), new SetFlag(ProcessorCache.IN_METHOD, true)),
-# 			new RegexMatcher(CONSTRUCTOR_PATTERN2, new StringMatchProcessor(),
-# 					new SetFlag(ProcessorCache.IN_METHOD, true)),
-
          match: (.*)(nop)(.*)
          matchProcess:
-# 			new RegexMatcher(METHOD_PATTERN, new FixIntrinsicTypes(5),
          -  NullMatch: null
-# 					new StringMatchProcessor(), new SetFlag(ProcessorCache.IN_METHOD, true)),
+# Comments
    -  RegEx:
-# 			new FlagMatcher(ProcessorCache.IN_METHOD, INDENT), new RegexMatcher(END_METHOD_PATTERN,
-# 					new StringMatchProcessor("}"), INDENT, new SetFlag(ProcessorCache.IN_METHOD, false)) };
          match: '#(.*)'
          matchProcess:
          -  StringMatch: //%2$s
          -  Indent: null
+# Source Line
+   -  RegEx:
+         match: '\\.source (.*)'
+         matchProcess:
+         -  StringMatch: // source file %2$s
+
+# Locals
    -  RegEx:
          match: (.*)(\.)(locals) (.*)
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
+# prologue
    -  RegEx:
          match: (.*)(\.)(prologue)(.*)
          matchProcess:
          -  StringMatch: '%2$s// DEBUG PROLOGUE START'
+# Lines
    -  RegEx:
          match: (.*)(\.)(line) (.*)
          matchProcess:
          -  StringMatch: '%2$s// %4$s %5$s'
+# Class names
    -  RegEx:
          match: '(.*[: \(\);,]{1})(L[^;]+;)(.*)'
          matchProcess:
          -  ClassNames: null
          -  StringMatch: '%2$s%3$s%4$s'
+# fields
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*) = (.*)
          matchProcess:
          -  StringMatch: '%3$s %5$s %4$s = %6$s;'
+         -  Indent: null
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*)
          matchProcess:
          -  StringMatch: '%3$s %5$s %4$s;'
+         -  Indent: null
+# Methods
    -  RegEx:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
@@ -67,6 +62,7 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
+# Constructor               
    -  RegEx:
          match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
          matchProcess:
@@ -74,17 +70,20 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: true
+ # Static Constructor
    -  RegEx:
          match: (\.method )static (constructor <clinit>\(\)V)
          matchProcess:
          -  StringMatch: static {
          -  SetFlag:
                flag: IN_METHOD
-               value: true         
+               value: true
+# Indent lines inside method               
    -  FlagMatcher:
          flag: IN_METHOD
          matchProcess:
          -  Indent: null
+# end of method         
    -  RegEx:
          match: .*(\.end method)(.*)
          matchProcess:
@@ -93,10 +92,12 @@ Processors:
          -  SetFlag:
                flag: IN_METHOD
                value: false
+# Return void               
    -  RegEx:
          match: (.*)return-void
          matchProcess:
          -  StringMatch: '%2$sreturn;'
+# remove class lines         
    -  RegEx:
          match: \.class ([A-Za-z ]+) ([A-Za-z0-9\.\$-_]+).*
          matchProcess:
