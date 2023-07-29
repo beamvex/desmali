@@ -80,15 +80,15 @@ public class Utils {
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <T> T[] loadProcessors(Class<T> clazzType, Object processorList) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
-		List<T> processors = new ArrayList<T>();
+	public static MatchProcessor[] loadProcessors(Class<MatchProcessor> clazzType, Object processorList) throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, NoSuchMethodException, SecurityException {
+		List<MatchProcessor> processors = new ArrayList<MatchProcessor>();
 		if (processorList instanceof ArrayList) {
 			ArrayList<Object> list = (ArrayList<Object>) processorList;
 			for (Object processor: list) {
 				processors.add(loadProcessor(clazzType, processor));
 			}
 		}
-		return (T[]) processors.toArray();
+		return (MatchProcessor[]) processors.toArray(new MatchProcessor[] {});
 	}
 	
 }
