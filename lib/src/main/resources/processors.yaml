@@ -64,6 +64,23 @@ Processors:
          match: (\.method )(.*) ([^ \(]*)\((.*)\)(.*)
          matchProcess:
          -  StringMatch: '%3$s %6$s %4$s(%5$s) {'
+         -  SetFlag:
+               flag: IN_METHOD
+               value: true
+   -  RegEx:
+         match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
+         matchProcess:
+         -  StringMatch: '%3$s %4$s(%5$s) {'
+         -  SetFlag:
+               flag: IN_METHOD
+               value: true
+   -  RegEx:
+         match: (\.method )static (constructor <clinit>\(\)V)
+         matchProcess:
+         -  StringMatch: static {
+         -  SetFlag:
+               flag: IN_METHOD
+               value: true         
    -  FlagMatcher:
          flag: IN_METHOD
          matchProcess:
@@ -73,14 +90,9 @@ Processors:
          matchProcess:
          -  StringMatch: '}'
          -  Indent: null
-   -  RegEx:
-         match: (\.method )(.*) (constructor <init>)\(([^\)]*)\)V
-         matchProcess:
-         -  StringMatch: '%3$s %4$s(%5$s) {'
-   -  RegEx:
-         match: (\.method )static (constructor <clinit>\(\)V)
-         matchProcess:
-         -  StringMatch: static {
+         -  SetFlag:
+               flag: IN_METHOD
+               value: false
    -  RegEx:
          match: (.*)return-void
          matchProcess:
