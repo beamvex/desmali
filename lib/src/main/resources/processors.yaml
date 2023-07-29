@@ -7,20 +7,25 @@ Processors:
    -  SeparateClasses: null
 # NOP
    -  RegEx:
+         ruleName: Remove NOP
          match: (.*)(nop)(.*)
          matchProcess:
          -  NullMatch: null
 # Comments
    -  RegEx:
+         ruleName: Comments
          match: '#(.*)'
          matchProcess:
          -  StringMatch: //%2$s
          -  Indent: null
+         
 # Source Line
    -  RegEx:
-         match: '\\.source (.*)'
+         ruleName: Source Lines
+         match: '\.source (.*)'
          matchProcess:
          -  StringMatch: // source file %2$s
+         -  Indent: null
 
 # Locals
    -  RegEx:

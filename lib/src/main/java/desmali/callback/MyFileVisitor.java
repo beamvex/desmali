@@ -2,7 +2,6 @@ package desmali.callback;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Path;
@@ -21,12 +20,15 @@ import desmali.source.processors.Processors;
 public class MyFileVisitor extends SimpleFileVisitor<Path> {
 	private String search;
 
-	private static final Set<String> INCLUDED_CLASSES = new HashSet<>() { {
-		add("com" + File.separator + "tgelec");
-		add("s" + File.separator + "h" + File.separator + "e" + File.separator + "l" + File.separator + "l");
-		
-	} };
-	
+	private static final Set<String> INCLUDED_CLASSES = new HashSet<>() {
+		{
+			// add("com" + File.separator + "tgelec");
+			// add("s" + File.separator + "h" + File.separator + "e" + File.separator + "l"
+			// + File.separator + "l");
+			add("BaseUrl");
+		}
+	};
+
 	public MyFileVisitor(String s) {
 		search = s;
 	}
@@ -40,7 +42,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 		}
 		return false;
 	}
-	
+
 	@Override
 	public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
 
@@ -49,7 +51,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			filename = filename.substring(filename.indexOf(search));
 			filename = filename.substring(filename.indexOf(File.separator) + 1);
 			filename = filename.replaceAll(".smali", ".java");
-			
+
 			if (isIncluded(filename)) {
 				System.out.println(filename);
 
