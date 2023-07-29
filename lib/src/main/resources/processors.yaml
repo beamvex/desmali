@@ -247,7 +247,24 @@ Processors:
       - RegEx:
           match: ^(.*)invoke-static \{([a-z0-9,]*)\}, ([^->]+)->(.*)\((.*)\)(.*)
           matchProcess:
-            - StringMatch: "%2$s%7$s v0 = %4$s.%5$s(%3$s);"
+            - StringMatch: "= %4$s.%5$s(%3$s);"
+            - SetValue:
+                variable: MOVE_RESULT_OBJECT_FROM
+                fromIndex: 0
+            - SetValue:
+                variable: MOVE_RESULT_OBJECT_TYPE
+                fromIndex: 6
+            - NullMatch: null
+      - RegEx:
+          match: ^(.*)move-result-object (.*)(.*)(.*)
+          matchProcess:
+            - GetValue:
+                variable: MOVE_RESULT_OBJECT_FROM
+                toIndex: 3
+            - GetValue:
+                variable: MOVE_RESULT_OBJECT_TYPE
+                toIndex: 4
+            - StringMatch: "%2$s%5$s %3$s %4$s"
 
       - RemoveBlankLines: null
 
