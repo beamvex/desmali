@@ -203,5 +203,24 @@ Processors:
          match: (.*)return-void
          matchProcess:
          -  StringMatch: '%2$sreturn;'
+   -  Comment: "/******************************************\n*\n*\n*\n*   Try Catch Blocks directives\n*\n*\n*\n*******************************************\
+         \               \n"
+   -  RegEx:
+         match: (.*):try_start_[0-9]+$
+         matchProcess:
+         -  StringMatch: '%2$stry {'
+   -  RegEx:
+         match: (.*):try_end_[0-9]+$
+         matchProcess:
+         -  StringMatch: '%2$s}'
+   -  RegEx:
+         match: ^([ ]*):catchall_[0-9]+$
+         matchProcess:
+         -  NullMatch: null
+   -  RegEx:
+         match: ^([ ]*).catchall (.*):catchall_[0-9]+$
+         matchProcess:
+         -  StringMatch: "\tcatch (Throwable t) {\n\t\n\t}"                                   
+         
    -  RemoveBlankLines: null
 -  PackageAndImports: null
