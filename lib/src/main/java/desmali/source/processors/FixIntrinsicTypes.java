@@ -4,12 +4,16 @@ import desmali.Utils;
 
 public class FixIntrinsicTypes implements MatchProcessor {
 
-	private final int matchIndex;
-	
-	public FixIntrinsicTypes(int matchIndex) {
-		this.matchIndex = matchIndex;
+	private final Integer matchIndex;
+
+	public FixIntrinsicTypes(Integer index) {
+		this.matchIndex = index;
 	}
-	
+
+	public FixIntrinsicTypes(String matchIndex) {
+		this.matchIndex = Integer.parseInt(matchIndex);
+	}
+
 	@Override
 	public String[] process(String[] matches) {
 

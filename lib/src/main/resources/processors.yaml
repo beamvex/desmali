@@ -52,11 +52,13 @@ Processors:
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*) = (.*)
          matchProcess:
+         -  FixIntrinsicTypes: 4
          -  StringMatch: '%3$s %5$s %4$s = %6$s;'
          -  Indent: null
    -  RegEx:
          match: (\.field )(.*) ([^ :]*):(.*)
          matchProcess:
+         -  FixIntrinsicTypes: 4
          -  StringMatch: '%3$s %5$s %4$s;'
          -  Indent: null
 # Methods
