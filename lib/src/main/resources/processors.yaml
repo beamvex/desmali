@@ -45,7 +45,61 @@ Processors:
       - RegEx:
           ruleName: match field
           debug: true
+          match: '\.field (.*) (.*):L(.*); = (.*)$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: modifiers
+                fromIndex: 1
+            - SetAttribute:
+                variable: name
+                fromIndex: 2
+            - SetAttribute:
+                variable: type
+                fromIndex: 3
+            - SetAttribute:
+                variable: value
+                fromIndex: 4
+            - NullMatch: null
+      - RegEx:
+          ruleName: match field
+          debug: true
           match: '\.field (.*) (.*):L(.*);$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: modifiers
+                fromIndex: 1
+            - SetAttribute:
+                variable: name
+                fromIndex: 2
+            - SetAttribute:
+                variable: type
+                fromIndex: 3
+            - NullMatch: null
+      - RegEx:
+          ruleName: match field
+          debug: true
+          match: '\.field (.*) (.*):(.*) = (.*)$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: modifiers
+                fromIndex: 1
+            - SetAttribute:
+                variable: name
+                fromIndex: 2
+            - SetAttribute:
+                variable: type
+                fromIndex: 3
+            - SetAttribute:
+                variable: value
+                fromIndex: 4
+            - NullMatch: null
+      - RegEx:
+          ruleName: match field
+          debug: true
+          match: '\.field (.*) (.*):(.*)$'
           matchProcess:
             - StartField:
             - SetAttribute:
