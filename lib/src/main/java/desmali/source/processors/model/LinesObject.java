@@ -9,10 +9,17 @@ public class LinesObject extends BaseObject {
 		super(parent);
 	}
 
-	private final List<CodeLine> lines = new ArrayList<CodeLine>();
+	private List<CodeLine> lines;
 
 	public List<CodeLine> getLines() {
 		return lines;
+	}
+	
+	public void addLine(CodeLine line) {
+		if (lines == null) {
+			lines =  new ArrayList<CodeLine>();
+		}
+		lines.add(line);
 	}
 
 }

@@ -25,7 +25,7 @@ public class AddLine implements LineProcessor {
 
 		CodeLine code = new CodeLine(line);
 
-		currentObject.getLines().add(code);
+		currentObject.addLine(code);
 
 		return null;
 
