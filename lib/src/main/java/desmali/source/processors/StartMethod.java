@@ -10,7 +10,7 @@ public class StartMethod implements MatchProcessor {
 	public String[] process(String[] matches) {
 		Clazz currentObject = (Clazz) ProcessorCache.get("CLASS_OBJECT");
 		Method method = new Method(currentObject);
-		currentObject.getMethods().add(method);
+		currentObject.addMethod(method);
 		ProcessorCache.put("CURRENT_OBJECT", method);
 		
 		return matches;

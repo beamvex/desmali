@@ -10,7 +10,7 @@ public class StartField implements MatchProcessor {
 	public String[] process(String[] matches) {
 		Clazz currentObject = (Clazz) ProcessorCache.get("CLASS_OBJECT");
 		Field field = new Field(currentObject);
-		currentObject.getFields().add(field);
+		currentObject.addField(field);
 		ProcessorCache.put("CURRENT_OBJECT", field);
 		
 		return matches;
