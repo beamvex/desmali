@@ -43,7 +43,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			String filename = file.toString();
 			filename = filename.substring(filename.indexOf(search));
 			filename = filename.substring(filename.indexOf(File.separator) + 1);
-			filename = filename.replaceAll(".smali", ".java");
+			filename = filename.replaceAll(LoadConfig.getString("InFileExt"), LoadConfig.getString("OutFileExt"));
 
 			String className = filename.replace(File.separator, ".").replace(".java", "");
 

@@ -14,6 +14,7 @@ public class RegEx implements LineProcessor {
 	private final Pattern regExPattern;
 	private final MatchProcessor[] processors;
 	private final boolean debug;
+	private final boolean repeat;
 
 	public RegEx(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
@@ -22,6 +23,7 @@ public class RegEx implements LineProcessor {
 		this.debug = BooleanUtils.isTrue((Boolean) params.get("debug"));
 		this.regExPattern = Pattern.compile((String) params.get("match"));
 		this.processors = Utils.loadProcessors(MatchProcessor.class, params.get("matchProcess"));
+		this.repeat = BooleanUtils.isTrue((Boolean) params.get("repeat"));
 	}
 
 	@Override
@@ -40,6 +42,9 @@ public class RegEx implements LineProcessor {
 				if (returnLine == null) {
 					return null;
 				}
+			}
+			if (!repeat) {
+				break;
 			}
 		}
 

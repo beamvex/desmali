@@ -1,7 +1,9 @@
 SourceDir: "/../../cathack/"
 Filter: smali_classes
+InFileExt: .smali
 CleanOutput: true
 OutDir: outdir
+OutFileExt: .json
 IncludedClasses:
-  - com.
+  - com.tgelec.ubeequee.
   - s.h.e.l.l.

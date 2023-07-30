@@ -101,4 +101,8 @@ public class Utils {
 		return processors.toArray(new MatchProcessor[] {});
 	}
 
+	public static void soften(Throwable t) {
+		throw new RuntimeException(t);
+	}
+
 }
