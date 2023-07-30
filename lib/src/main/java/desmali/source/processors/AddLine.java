@@ -25,6 +25,7 @@ public class AddLine implements LineProcessor {
 
 		if (currentObject.getParent() == null) {
 			System.out.println("ROOT CODE LINE: " + line);
+			throw new RuntimeException("fudge");
 		}
 
 		CodeLine code = new CodeLine(line);

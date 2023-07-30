@@ -14,6 +14,7 @@ Processors:
           matchProcess:
             - NullMatch: null
       - RemoveBlankLines: null
+
       - RegEx:
           ruleName: match class
           debug: false
@@ -26,6 +27,16 @@ Processors:
                 variable: modifiers
                 fromIndex: 1
             - NullMatch: null
+      - RegEx:
+          ruleName: match class
+          debug: false
+          match: '\.class L(.*);$'
+          matchProcess:
+            - SetAttribute:
+                variable: className
+                fromIndex: 1
+            - NullMatch: null
+      
       - RegEx:
           ruleName: match super
           debug: false
@@ -224,7 +235,23 @@ Processors:
       - RegEx:
           ruleName: match end
           debug: false
-          match: '\.end(.*)$'
+          match: '\.end method$'
+          matchProcess:
+            - EndBlock:
+            - NullMatch: null
+
+      - RegEx:
+          ruleName: match end
+          debug: false
+          match: '\.end field$'
+          matchProcess:
+            - EndBlock:
+            - NullMatch: null
+
+      - RegEx:
+          ruleName: match end
+          debug: false
+          match: '\.end annotation$'
           matchProcess:
             - EndBlock:
             - NullMatch: null
