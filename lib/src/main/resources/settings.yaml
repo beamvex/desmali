@@ -3,7 +3,7 @@ Filter: smali_classes
 InFileExt: .smali
 CleanOutput: true
 OutDir: outdir
-OutFileExt: .json
+OutFileExt: .yaml
 IncludedClasses:
   - com.tgelec.ubeequee.
   - s.h.e.l.l.

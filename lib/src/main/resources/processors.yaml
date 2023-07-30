@@ -118,6 +118,37 @@ Processors:
                 variable: type
                 fromIndex: 3
             - NullMatch: null
+
+      - RegEx:
+          ruleName: match field
+          debug: true
+          match: '\.field (.*):L(.*); = (.*)$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: type
+                fromIndex: 2
+            - SetAttribute:
+                variable: value
+                fromIndex: 3
+            - NullMatch: null
+      - RegEx:
+          ruleName: match field
+          debug: true
+          match: '\.field (.*):L(.*);$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: type
+                fromIndex: 2
+            - NullMatch: null
+
       - RegEx:
           ruleName: match method
           debug: true
@@ -155,6 +186,39 @@ Processors:
             - SetAttribute:
                 variable: type
                 fromIndex: 4
+            - NullMatch: null
+
+      - RegEx:
+          ruleName: match method
+          debug: true
+          match: '\.method (.*)\((.*)\)L(.*);$'
+          matchProcess:
+            - StartMethod:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: params
+                fromIndex: 2
+            - SetAttribute:
+                variable: type
+                fromIndex: 3
+            - NullMatch: null
+      - RegEx:
+          ruleName: match method
+          debug: true
+          match: '\.method (.*)\((.*)\)(.*)$'
+          matchProcess:
+            - StartMethod:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: params
+                fromIndex: 2
+            - SetAttribute:
+                variable: type
+                fromIndex: 3
             - NullMatch: null
 
       - RegEx:

@@ -2,6 +2,7 @@ package desmali.source.processors;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 
 import desmali.Utils;
 import desmali.source.processors.cache.ProcessorCache;
@@ -15,7 +16,7 @@ public class OutputData implements Processor {
 
 			Object classObj = ProcessorCache.get("CLASS_OBJECT");
 
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
 
 			mapper.findAndRegisterModules();
 			
