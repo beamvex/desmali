@@ -7,8 +7,17 @@ import java.util.Map;
 
 public class BaseObject {
 
+	private final BaseObject parent;
 	private final Map<String, Object> attributes = new HashMap<String, Object>();
 	private final List<Annotation> annotations = new ArrayList<Annotation>();
+
+	public BaseObject(BaseObject parent) {
+		this.parent = parent;
+	}
+
+	public BaseObject getParent() {
+		return parent;
+	}
 
 	public List<Annotation> getAnnotations() {
 		return annotations;
