@@ -18,6 +18,6 @@ Processors:
       - AddLine:
          comment: Add line to current object
   - OutputData:
-     comment: Outpur collected data
+     comment: Output collected data
 
   
