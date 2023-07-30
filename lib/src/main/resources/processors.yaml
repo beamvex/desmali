@@ -1,21 +1,27 @@
 Processors:
-  - Reset: 
+  - Reset:
   - LineProcessors:
       - RegEx:
-         comment: 
-         ruleName: Remove NOP
-         match: (.*)(nop)(.*)
-         matchProcess:
+          comment:
+          ruleName: Remove NOP
+          match: (.*)(nop)(.*)
+          matchProcess:
             - NullMatch: null
       - RemoveBlankLines: null
       - RegEx:
-         ruleName: match class
-         debug: true
-         match: '\.class (.*)$'
-         matchProcess:
+          ruleName: match class
+          debug: true
+          match: '\.class (.*) L(.*);$'
+          matchProcess:
+            - SetAttribute:
+                variable: className
+                fromIndex: 2
+            - SetAttribute:
+                variable: modifiers
+                fromIndex: 1
             - NullMatch: null
       - AddLine:
-         comment: Add line to current object
+          comment: Add line to current object
 
   - OutputData:
       comment: Output collected data

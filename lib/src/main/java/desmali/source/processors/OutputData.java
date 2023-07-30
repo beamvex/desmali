@@ -18,7 +18,7 @@ public class OutputData implements Processor {
 
 			mapper.findAndRegisterModules();
 
-			return mapper.writeValueAsString(classObj);
+			return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(classObj);
 		} catch (Throwable t) {
 			Utils.soften(t);
 
