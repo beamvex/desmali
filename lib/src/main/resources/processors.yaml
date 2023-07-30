@@ -161,6 +161,37 @@ Processors:
             - NullMatch: null
 
       - RegEx:
+          ruleName: match field
+          debug: false
+          match: '\.field (.*):(.*) = (.*)$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: type
+                fromIndex: 2
+            - SetAttribute:
+                variable: value
+                fromIndex: 3
+            - NullMatch: null
+      - RegEx:
+          ruleName: match field
+          debug: false
+          match: '\.field (.*):(.*)$'
+          matchProcess:
+            - StartField:
+            - SetAttribute:
+                variable: name
+                fromIndex: 1
+            - SetAttribute:
+                variable: type
+                fromIndex: 2
+            - NullMatch: null
+
+
+      - RegEx:
           ruleName: match method
           debug: false
           match: '\.method (.*) (.*)\((.*)\)L(.*);$'
