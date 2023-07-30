@@ -11,8 +11,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 public class BaseObject {
 
 	private final BaseObject parent;
-	private final Map<String, Object> attributes = new HashMap<String, Object>();
-	private final List<Annotation> annotations = new ArrayList<Annotation>();
+	private Map<String, Object> attributes;
+	private List<Annotation> annotations;
 
 	public BaseObject(BaseObject parent) {
 		this.parent = parent;
@@ -28,6 +28,20 @@ public class BaseObject {
 
 	public Map<String, Object> getAttributes() {
 		return attributes;
+	}
+	
+	public void putAttribute(String name, Object value) {
+		if (attributes == null) {
+			attributes =  new HashMap<String, Object>();
+		}
+		attributes.put(name, value);
+	}
+	
+	public void addAnnotation(Annotation annotation) {
+		if (annotations == null) {
+			annotations =  new ArrayList<Annotation>();
+		}
+		annotations.add(annotation);
 	}
 
 }

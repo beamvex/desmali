@@ -10,7 +10,7 @@ public class StartAnnotation implements MatchProcessor {
 	public String[] process(String[] matches) {
 		BaseObject currentObject = (BaseObject) ProcessorCache.get("CURRENT_OBJECT");
 		Annotation annotation = new Annotation(currentObject);
-		currentObject.getAnnotations().add(annotation);
+		currentObject.addAnnotation(annotation);
 		ProcessorCache.put("CURRENT_OBJECT", annotation);
 		
 		return matches;

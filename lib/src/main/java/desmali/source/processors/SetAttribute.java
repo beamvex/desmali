@@ -21,7 +21,7 @@ public class SetAttribute implements MatchProcessor {
 	@Override
 	public String[] process(String[] matches) {
 		BaseObject currentObject = (BaseObject) ProcessorCache.get("CURRENT_OBJECT");
-		currentObject.getAttributes().put(variable, matches[index]);
+		currentObject.putAttribute(variable, matches[index]);
 		return matches;
 	}
 

@@ -1,5 +1,6 @@
 package desmali.source.processors;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import desmali.Utils;
@@ -17,6 +18,8 @@ public class OutputData implements Processor {
 			ObjectMapper mapper = new ObjectMapper();
 
 			mapper.findAndRegisterModules();
+			
+			mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
 
 			return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(classObj);
 		} catch (Throwable t) {
