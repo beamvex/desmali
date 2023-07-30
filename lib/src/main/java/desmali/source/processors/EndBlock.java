@@ -9,7 +9,9 @@ public class EndBlock implements MatchProcessor {
 	public String[] process(String[] matches) {
 		BaseObject currentObject = (BaseObject) ProcessorCache.get("CURRENT_OBJECT");
 		
-		ProcessorCache.put("CURRENT_OBJECT", currentObject.getParent());
+		if (currentObject.getParent() != null) {
+			ProcessorCache.put("CURRENT_OBJECT", currentObject.getParent());
+		}
 		
 		return matches;
 	}
