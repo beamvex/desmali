@@ -5,5 +5,5 @@ CleanOutput: true
 OutDir: outdir
 OutFileExt: .yaml
 IncludedClasses:
-  - com.tgelec.ubeequee.
+  - com.tgelec.
   - s.h.e.l.l.

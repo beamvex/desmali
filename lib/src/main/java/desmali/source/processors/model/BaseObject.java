@@ -29,17 +29,26 @@ public class BaseObject {
 	public Map<String, Object> getAttributes() {
 		return attributes;
 	}
-	
-	public void putAttribute(String name, Object value) {
+
+	public void putAttribute(String name, Object value, Boolean array) {
 		if (attributes == null) {
-			attributes =  new HashMap<String, Object>();
+			attributes = new HashMap<String, Object>();
 		}
-		attributes.put(name, value);
+		if (array) {
+			List<Object> list = (List<Object>) attributes.get(name);
+			if (list == null) {
+				list = new ArrayList<Object>();
+				attributes.put(name, list);
+			}
+			list.add(value);
+		} else {
+			attributes.put(name, value);
+		}
 	}
-	
+
 	public void addAnnotation(Annotation annotation) {
 		if (annotations == null) {
-			annotations =  new ArrayList<Annotation>();
+			annotations = new ArrayList<Annotation>();
 		}
 		annotations.add(annotation);
 	}

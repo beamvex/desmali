@@ -16,7 +16,7 @@ Processors:
       - RemoveBlankLines: null
       - RegEx:
           ruleName: match class
-          debug: true
+          debug: false
           match: '\.class (.*) L(.*);$'
           matchProcess:
             - SetAttribute:
@@ -28,7 +28,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match super
-          debug: true
+          debug: false
           match: '\.super L(.*);$'
           matchProcess:
             - SetAttribute:
@@ -37,7 +37,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match annotation
-          debug: true
+          debug: false
           match: '\.annotation (.*) L(.*);$'
           matchProcess:
             - StartAnnotation:
@@ -50,7 +50,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*) (.*):L(.*); = (.*)$'
           matchProcess:
             - StartField:
@@ -69,7 +69,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*) (.*):L(.*);$'
           matchProcess:
             - StartField:
@@ -85,7 +85,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*) (.*):(.*) = (.*)$'
           matchProcess:
             - StartField:
@@ -104,7 +104,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*) (.*):(.*)$'
           matchProcess:
             - StartField:
@@ -121,7 +121,7 @@ Processors:
 
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*):L(.*); = (.*)$'
           matchProcess:
             - StartField:
@@ -137,7 +137,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match field
-          debug: true
+          debug: false
           match: '\.field (.*):L(.*);$'
           matchProcess:
             - StartField:
@@ -151,7 +151,7 @@ Processors:
 
       - RegEx:
           ruleName: match method
-          debug: true
+          debug: false
           match: '\.method (.*) (.*)\((.*)\)L(.*);$'
           matchProcess:
             - StartMethod:
@@ -170,7 +170,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match method
-          debug: true
+          debug: false
           match: '\.method (.*) (.*)\((.*)\)(.*)$'
           matchProcess:
             - StartMethod:
@@ -190,7 +190,7 @@ Processors:
 
       - RegEx:
           ruleName: match method
-          debug: true
+          debug: false
           match: '\.method (.*)\((.*)\)L(.*);$'
           matchProcess:
             - StartMethod:
@@ -206,7 +206,7 @@ Processors:
             - NullMatch: null
       - RegEx:
           ruleName: match method
-          debug: true
+          debug: false
           match: '\.method (.*)\((.*)\)(.*)$'
           matchProcess:
             - StartMethod:
@@ -223,11 +223,34 @@ Processors:
 
       - RegEx:
           ruleName: match end
-          debug: true
+          debug: false
           match: '\.end(.*)$'
           matchProcess:
             - EndBlock:
             - NullMatch: null
+
+      - RegEx:
+         ruleName: source line
+         match: '\.source "(.*)"'
+         matchProcess:
+            - SetAttribute:
+                variable: source
+                fromIndex: 1
+                
+            - NullMatch: null
+
+      - RegEx:
+         ruleName: implements
+         match: '\.implements L(.*);'
+         matchProcess:
+            - SetAttribute:
+                variable: implements
+                fromIndex: 1
+                array: true
+                
+            - NullMatch: null
+
+
       - AddLine:
           comment: Add line to current object
 
