@@ -23,6 +23,10 @@ public class AddLine implements LineProcessor {
 
 		LinesObject currentObject = (LinesObject) ProcessorCache.get("CURRENT_OBJECT");
 
+		if (currentObject.getParent() == null) {
+			System.out.println("ROOT CODE LINE: " + line);
+		}
+
 		CodeLine code = new CodeLine(line);
 
 		currentObject.addLine(code);
