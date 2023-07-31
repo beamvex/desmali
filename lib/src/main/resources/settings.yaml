@@ -5,4 +5,4 @@ CleanOutput: true
 OutDir: outdir
 OutFileExt: .yaml
 IncludedClasses:
-  - android.support.v4.app.FragmentTransition
+  - 

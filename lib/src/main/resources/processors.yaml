@@ -4,7 +4,7 @@ Processors:
       - RegEx:
           comment:
           ruleName: Remove NOP
-          match: (.*)(nop)(.*)
+          match: (.*)(nop)$
           matchProcess:
             - NullMatch: null
       - RegEx:
@@ -192,7 +192,7 @@ Processors:
 
       - RegEx:
           ruleName: match method
-          debug: true
+          debug: false
           match: '\.method (.*) (.*)\((.*)\)L(.*);$'
           matchProcess:
             - StartMethod:
