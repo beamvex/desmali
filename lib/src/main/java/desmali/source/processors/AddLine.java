@@ -28,7 +28,7 @@ public class AddLine implements LineProcessor {
 			throw new RuntimeException("fudge");
 		}
 
-		CodeLine code = new CodeLine(line);
+		CodeLine code = new CodeLine(line.trim());
 
 		currentObject.addLine(code);
 
