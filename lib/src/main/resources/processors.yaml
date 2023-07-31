@@ -36,7 +36,7 @@ Processors:
                 variable: className
                 fromIndex: 1
             - NullMatch: null
-      
+
       - RegEx:
           ruleName: match super
           debug: false
@@ -190,10 +190,9 @@ Processors:
                 fromIndex: 2
             - NullMatch: null
 
-
       - RegEx:
           ruleName: match method
-          debug: false
+          debug: true
           match: '\.method (.*) (.*)\((.*)\)L(.*);$'
           matchProcess:
             - StartMethod:
@@ -288,26 +287,25 @@ Processors:
             - NullMatch: null
 
       - RegEx:
-         ruleName: source line
-         match: '\.source "(.*)"'
-         matchProcess:
+          ruleName: source line
+          match: '\.source "(.*)"'
+          matchProcess:
             - SetAttribute:
                 variable: source
                 fromIndex: 1
-                
+
             - NullMatch: null
 
       - RegEx:
-         ruleName: implements
-         match: '\.implements L(.*);'
-         matchProcess:
+          ruleName: implements
+          match: '\.implements L(.*);'
+          matchProcess:
             - SetAttribute:
                 variable: implements
                 fromIndex: 1
                 array: true
-                
-            - NullMatch: null
 
+            - NullMatch: null
 
       - AddLine:
           comment: Add line to current object

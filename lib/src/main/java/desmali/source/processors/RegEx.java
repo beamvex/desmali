@@ -34,7 +34,8 @@ public class RegEx implements LineProcessor {
 
 		while ((matches = Utils.matchToArray(returnLine[0], regExPattern)) != null) {
 			if (debug) {
-				System.out.println("MATCHED " + ruleName);
+				System.out.println("MATCHED " + ruleName + " " + regExPattern);
+				System.out.println(line);
 			}
 			returnLine = matches;
 			for (MatchProcessor processor : processors) {

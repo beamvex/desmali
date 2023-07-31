@@ -5,5 +5,4 @@ CleanOutput: true
 OutDir: outdir
 OutFileExt: .yaml
 IncludedClasses:
-  - com.tgelec.
-  - s.h.e.l.l.
+  - android.support.v4.app.FragmentTransition
