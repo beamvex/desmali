@@ -21,8 +21,9 @@ public class Desmalier {
 		LoadConfig loader = new LoadConfig();
 
 		loader.run();
-		
-		if (true) return;
+
+		if (false)
+			return;
 
 		File outdir = new File(LoadConfig.getString("OutDir"));
 		if (!outdir.exists()) {

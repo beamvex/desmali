@@ -1,14 +1,14 @@
 Processors:
-  - Reset:
-  - LineProcessors:
-      - include: nppAndComments.yaml
-      - include: classes.yaml
-      - include: annotations.yaml
-      - include: fields.yaml
-      - include: methods.yaml
-      - include: ends.yaml
-      - AddLine:
-          comment: Add line to current object
+    - Reset:
+    - LineProcessors:
+          - include: nopAndComments.yaml
+          - include: classes.yaml
+          - include: annotations.yaml
+          - include: fields.yaml
+          - include: methods.yaml
+          - include: ends.yaml
+          - AddLine:
+                comment: Add line to current object
 
-  - OutputData:
-      comment: Output collected data
+    - OutputData:
+          comment: Output collected data
