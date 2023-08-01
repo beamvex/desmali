@@ -3,6 +3,9 @@ package desmali.yaml;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -12,9 +15,6 @@ import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-
-import desmali.Utils;
-import desmali.source.processors.Processors;
 
 public class LoadConfig {
 
@@ -35,23 +35,42 @@ public class LoadConfig {
 		Map<String, Object> processorsConfig = mapper.readValue(new File("src/main/resources/processors.yaml"),
 				Map.class);
 
-		loadIncludes(processorsConfig);
+		processorsConfig = (Map<String, Object>) loadIncludes(processorsConfig);
 
-		// System.out.println(mapper.writeValueAsString(processorsConfig));
+		System.out.println(mapper.writeValueAsString(processorsConfig));
 
 		// Processors.INSTANCE.set(Utils.loadProcessor(Processors.class,
 		// processorsConfig));
 
 	}
 
-	private void loadIncludes(Object config) {
+	private Object loadIncludes(Object config) {
+		return loadIncludes(config, null);
+
+	}
+
+	private Object loadIncludes(Object config, Object parent) {
 		if (config instanceof Map) {
 			Map<String, Object> mapConfig = (Map<String, Object>) config;
+			Map<String, Object> newConfig = new HashMap<String, Object>();
 			for (Entry<String, Object> entry : mapConfig.entrySet()) {
-				System.out.println(entry.getKey() + ":" + entry.getValue().getClass());
-				loadIncludes(entry.getValue());
+				if (entry.getValue() != null) {
+					System.out.println(entry.getKey() + ":" + entry.getValue().getClass());
+				}
+				newConfig.put(entry.getKey(), loadIncludes(entry.getValue(), config));
+
 			}
+			return newConfig;
+		} else if (config instanceof List) {
+			List<Object> listConfig = (List<Object>) config;
+			List<Object> newConfig = new ArrayList<Object>();
+			for (Object entry : listConfig) {
+				System.out.println(entry.getClass());
+				newConfig.add(loadIncludes(entry, config));
+			}
+			return newConfig;
 		}
+		return config;
 
 	}
 
