@@ -1,0 +1,13 @@
+- RegEx:
+    comment:
+    ruleName: Remove NOP
+    match: (.*)(nop)$
+    matchProcess:
+      - NullMatch: null
+- RegEx:
+    comment:
+    ruleName: Remove Comments
+    match: ([ ]*)#(.*)
+    matchProcess:
+      - NullMatch: null
+- RemoveBlankLines: null

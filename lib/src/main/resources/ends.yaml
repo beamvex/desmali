@@ -1,0 +1,23 @@
+- RegEx:
+    ruleName: match end
+    debug: false
+    match: '\.end method$'
+    matchProcess:
+      - EndBlock:
+      - NullMatch: null
+
+- RegEx:
+    ruleName: match end
+    debug: false
+    match: '\.end field$'
+    matchProcess:
+      - EndBlock:
+      - NullMatch: null
+
+- RegEx:
+    ruleName: match end
+    debug: false
+    match: '\.end annotation$'
+    matchProcess:
+      - EndBlock:
+      - NullMatch: null

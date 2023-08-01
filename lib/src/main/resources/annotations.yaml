@@ -1,0 +1,13 @@
+- RegEx:
+    ruleName: match annotation
+    debug: false
+    match: '\.annotation (.*) L(.*);$'
+    matchProcess:
+      - StartAnnotation:
+      - SetAttribute:
+          variable: modifiers
+          fromIndex: 1
+      - SetAttribute:
+          variable: type
+          fromIndex: 2
+      - NullMatch: null

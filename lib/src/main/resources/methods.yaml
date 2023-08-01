@@ -1,0 +1,71 @@
+- RegEx:
+    ruleName: match method
+    debug: false
+    match: '\.method (.*) (.*)\((.*)\)L(.*);$'
+    matchProcess:
+      - StartMethod:
+      - SetAttribute:
+          variable: modifiers
+          fromIndex: 1
+      - SetAttribute:
+          variable: name
+          fromIndex: 2
+      - SetAttribute:
+          variable: params
+          fromIndex: 3
+      - SetAttribute:
+          variable: type
+          fromIndex: 4
+      - NullMatch: null
+- RegEx:
+    ruleName: match method
+    debug: false
+    match: '\.method (.*) (.*)\((.*)\)(.*)$'
+    matchProcess:
+      - StartMethod:
+      - SetAttribute:
+          variable: modifiers
+          fromIndex: 1
+      - SetAttribute:
+          variable: name
+          fromIndex: 2
+      - SetAttribute:
+          variable: params
+          fromIndex: 3
+      - SetAttribute:
+          variable: type
+          fromIndex: 4
+      - NullMatch: null
+
+- RegEx:
+    ruleName: match method
+    debug: false
+    match: '\.method (.*)\((.*)\)L(.*);$'
+    matchProcess:
+      - StartMethod:
+      - SetAttribute:
+          variable: name
+          fromIndex: 1
+      - SetAttribute:
+          variable: params
+          fromIndex: 2
+      - SetAttribute:
+          variable: type
+          fromIndex: 3
+      - NullMatch: null
+- RegEx:
+    ruleName: match method
+    debug: false
+    match: '\.method (.*)\((.*)\)(.*)$'
+    matchProcess:
+      - StartMethod:
+      - SetAttribute:
+          variable: name
+          fromIndex: 1
+      - SetAttribute:
+          variable: params
+          fromIndex: 2
+      - SetAttribute:
+          variable: type
+          fromIndex: 3
+      - NullMatch: null
