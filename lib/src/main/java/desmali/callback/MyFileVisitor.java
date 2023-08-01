@@ -25,10 +25,13 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 	}
 
 	private boolean isIncluded(String fileName) {
-		// TODO Auto-generated method stub
-		for (String inc : (ArrayList<String>) LoadConfig.get("IncludedClasses")) {
-			if (inc == null || fileName.contains(inc)) {
-				return true;
+		if (LoadConfig.get("IncludedClasses") == null) {
+			return true;
+		} else {
+			for (String inc : (ArrayList<String>) LoadConfig.get("IncludedClasses")) {
+				if (inc == null || fileName.contains(inc)) {
+					return true;
+				}
 			}
 		}
 		return false;

@@ -4,12 +4,7 @@ import java.io.File;
 
 import org.apache.commons.io.FileUtils;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-
 import desmali.fs.walker.TreeWalker;
-import desmali.source.processors.AddLine;
 import desmali.yaml.LoadConfig;
 
 public class Desmalier {
@@ -34,15 +29,6 @@ public class Desmalier {
 
 		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
 				LoadConfig.getString("Filter"));
-
-		ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
-
-		mapper.findAndRegisterModules();
-
-		mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-
-		FileUtils.write(new File("bytecodes.yaml"),
-				mapper.writerWithDefaultPrettyPrinter().writeValueAsString(AddLine.byteCodes.get()));
 
 	}
 

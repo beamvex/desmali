@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -32,16 +32,17 @@ public class LoadConfig {
 
 		mapper.findAndRegisterModules();
 
-		SETTINGS.set(mapper.readValue(new File("src/main/resources/settings.yaml"), Map.class));
+		Map settings = mapper.readValue(new File("src/main/resources/settings.yaml"), Map.class);
 
-		System.out.println(mapper.writeValueAsString(SETTINGS.get()));
+		settings = (Map<String, Object>) loadIncludes(settings, null, mapper);
 
-		Map<String, Object> processorsConfig = mapper.readValue(new File("src/main/resources/processors.yaml"),
-				Map.class);
+		SETTINGS.set(settings);
 
-		processorsConfig = (Map<String, Object>) loadIncludes(processorsConfig, null, mapper);
+		Map<String, Object> processorsConfig = new LinkedHashMap<String, Object>();
 
-		System.out.println(mapper.writeValueAsString(processorsConfig));
+		processorsConfig.put("Processors", settings.get("Processors"));
+
+		System.out.println(mapper.writeValueAsString(settings));
 
 		Processors.INSTANCE.set(Utils.loadProcessor(Processors.class, processorsConfig));
 
@@ -51,11 +52,13 @@ public class LoadConfig {
 			throws StreamReadException, DatabindException, IOException {
 		if (config instanceof Map) {
 			Map<String, Object> mapConfig = (Map<String, Object>) config;
-			Map<String, Object> newConfig = new HashMap<String, Object>();
+			Map<String, Object> newConfig = new LinkedHashMap<String, Object>();
 			for (Entry<String, Object> entry : mapConfig.entrySet()) {
 				if (entry.getKey().equals("include")) {
 					Object included = mapper.readValue(new File("src/main/resources/" + entry.getValue()),
 							Object.class);
+
+					included = loadIncludes(included, null, mapper);
 
 					if (included instanceof Map) {
 						newConfig.putAll((Map<? extends String, ? extends Object>) included);
