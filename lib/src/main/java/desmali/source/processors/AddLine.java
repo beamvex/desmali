@@ -16,12 +16,14 @@ public class AddLine implements LineProcessor {
 	public AddLine(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
 			InvocationTargetException, NoSuchMethodException, SecurityException {
-		this.processors = Utils.loadProcessors(LineProcessor.class, params.get("lineProcessors"));
+		this.processors = Utils.loadProcessors(LineProcessor.class, params.get("LineProcessors"));
 
 	}
 
 	@Override
-	public String processLine(final String line) {
+	public String processLine(String line) {
+
+		line = line.trim();
 
 		LinesObject currentObject = (LinesObject) ProcessorCache.get("CURRENT_OBJECT");
 
@@ -30,11 +32,22 @@ public class AddLine implements LineProcessor {
 			throw new RuntimeException("fudge");
 		}
 
-		CodeLine code = new CodeLine(currentObject, line.trim());
-
-		currentObject.addLine(code);
+		CodeLine code = new CodeLine(currentObject, line);
 
 		ProcessorCache.put("CURRENT_LINE", code);
+
+		for (LineProcessor lp : processors) {
+			line = lp.processLine(line);
+			if (line == null) {
+				break;
+			}
+		}
+
+		ProcessorCache.remove("CURRENT_LINE");
+
+		if (line != null) {
+			currentObject.addLine(code);
+		}
 
 		return null;
 

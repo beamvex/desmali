@@ -1,0 +1,8 @@
+LineProcessors:
+  - RegEx:
+      match: '\.locals (.*)'
+      matchProcess:
+        - SetAttribute:
+            variable: "locals"
+            fromIndex: 1
+            line: true

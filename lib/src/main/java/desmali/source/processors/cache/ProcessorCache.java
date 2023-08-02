@@ -41,4 +41,9 @@ public class ProcessorCache {
 		return String.valueOf(get(name));
 	}
 
+	public static void remove(String name) {
+		CACHE.get().remove(name);
+
+	}
+
 }
