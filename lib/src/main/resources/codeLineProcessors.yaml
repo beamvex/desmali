@@ -1,17 +1,14 @@
 LineProcessors:
   - RegEx:
-      match: '\.locals (.*)'
-      matchProcess:
-        - SetAttribute:
-            variable: "locals"
-            fromIndex: 1
-            line: true
-  - RegEx:
-      match: '^([^\.]{1}[^ ]+) (.*)$'
+      match: '\.(locals) (.*)'
       matchProcess:
         - SetAttribute:
             variable: "byteCode"
             fromIndex: 1
+            line: true
+        - SetAttribute:
+            variable: "locals"
+            fromIndex: 2
             line: true
   - RegEx:
       match: "^:([^ ]*)$"
@@ -20,3 +17,5 @@ LineProcessors:
             variable: "label"
             fromIndex: 1
             line: true
+  - include: consts.yaml
+  - include: sput.yaml
