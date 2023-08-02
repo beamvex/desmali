@@ -6,3 +6,17 @@ LineProcessors:
             variable: "locals"
             fromIndex: 1
             line: true
+  - RegEx:
+      match: '^([^\.]{1}[^ ]+) (.*)$'
+      matchProcess:
+        - SetAttribute:
+            variable: "byteCode"
+            fromIndex: 1
+            line: true
+  - RegEx:
+      match: "^:([^ ]*)$"
+      matchProcess:
+        - SetAttribute:
+            variable: "label"
+            fromIndex: 1
+            line: true
