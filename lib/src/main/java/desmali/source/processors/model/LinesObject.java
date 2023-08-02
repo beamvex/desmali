@@ -3,7 +3,7 @@ package desmali.source.processors.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LinesObject extends BaseObject {
+public class LinesObject extends AttributeObject {
 
 	public LinesObject(BaseObject parent) {
 		super(parent);
@@ -14,10 +14,10 @@ public class LinesObject extends BaseObject {
 	public List<CodeLine> getLines() {
 		return lines;
 	}
-	
+
 	public void addLine(CodeLine line) {
 		if (lines == null) {
-			lines =  new ArrayList<CodeLine>();
+			lines = new ArrayList<CodeLine>();
 		}
 		lines.add(line);
 	}

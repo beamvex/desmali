@@ -1,35 +1,27 @@
 package desmali.source.processors;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.lang.reflect.InvocationTargetException;
+import java.util.LinkedHashMap;
+import java.util.List;
 
+import desmali.Utils;
 import desmali.source.processors.cache.ProcessorCache;
 import desmali.source.processors.model.CodeLine;
 import desmali.source.processors.model.LinesObject;
 
 public class AddLine implements LineProcessor {
 
-	public static final ThreadLocal<Set<String>> byteCodes = new ThreadLocal<Set<String>>();
-	private static final Pattern BYTE_CODE = Pattern.compile("[ ]+([a-z]{1}[^ ]*) .*");
+	private final List<LineProcessor> processors;
+
+	public AddLine(LinkedHashMap<String, Object> params)
+			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
+			InvocationTargetException, NoSuchMethodException, SecurityException {
+		this.processors = Utils.loadProcessors(LineProcessor.class, params.get("lineProcessors"));
+
+	}
 
 	@Override
 	public String processLine(final String line) {
-
-		Matcher match = BYTE_CODE.matcher(line);
-
-		if (match.find()) {
-
-			Set<String> theBC = byteCodes.get();
-
-			if (theBC == null) {
-				theBC = new HashSet<String>();
-				byteCodes.set(theBC);
-			}
-
-			theBC.add(match.group(1));
-		}
 
 		LinesObject currentObject = (LinesObject) ProcessorCache.get("CURRENT_OBJECT");
 
@@ -38,9 +30,11 @@ public class AddLine implements LineProcessor {
 			throw new RuntimeException("fudge");
 		}
 
-		CodeLine code = new CodeLine(line.trim());
+		CodeLine code = new CodeLine(currentObject, line.trim());
 
 		currentObject.addLine(code);
+
+		ProcessorCache.put("CURRENT_LINE", code);
 
 		return null;
 

@@ -2,6 +2,7 @@ package desmali.source.processors;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.BooleanUtils;
@@ -12,7 +13,7 @@ public class RegEx implements LineProcessor {
 
 	private final String ruleName;
 	private final Pattern regExPattern;
-	private final MatchProcessor[] processors;
+	private final List<MatchProcessor> processors;
 	private final boolean debug;
 	private final boolean repeat;
 
