@@ -5,3 +5,14 @@
           variable: "byteCode"
           fromIndex: 1
           line: true
+- RegEx:
+    match: "^(return-object) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true

@@ -24,3 +24,14 @@
           variable: "toRegister"
           fromIndex: 3
           line: true
+- RegEx:
+    match: "^(move-result-object) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "toRegister"
+          fromIndex: 2
+          line: true

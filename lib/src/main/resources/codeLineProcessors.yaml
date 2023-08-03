@@ -69,3 +69,4 @@ LineProcessors:
   - include: move.yaml
   - include: goto.yaml
   - include: throw.yaml
+  - include: check.yaml
