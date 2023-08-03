@@ -17,5 +17,29 @@ LineProcessors:
             variable: "label"
             fromIndex: 1
             line: true
+  - RegEx:
+      match: '\.(catch) L(.*); \{:(.*) \.\. :(.*)\} :(.*)'
+      matchProcess:
+        - SetAttribute:
+            variable: "byteCode"
+            fromIndex: 1
+            line: true
+        - SetAttribute:
+            variable: "exceptionType"
+            fromIndex: 2
+            line: true
+        - SetAttribute:
+            variable: "tryStart"
+            fromIndex: 3
+            line: true
+        - SetAttribute:
+            variable: "tryEnd"
+            fromIndex: 4
+            line: true
+        - SetAttribute:
+            variable: "catchBlock"
+            fromIndex: 5
+            line: true
+  - include: objects.yaml
   - include: consts.yaml
   - include: sput.yaml
