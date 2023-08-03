@@ -1,0 +1,19 @@
+- RegEx:
+    match: "^(cmp-long) (.*), (.*), (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "longRegister1"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "longRegister2"
+          fromIndex: 4
+          line: true

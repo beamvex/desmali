@@ -35,3 +35,27 @@
           variable: "toRegister"
           fromIndex: 2
           line: true
+
+- RegEx:
+    match: "^(move-result-wide) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "toRegister"
+          fromIndex: 2
+          line: true
+
+- RegEx:
+    match: "^(move-result) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "toRegister"
+          fromIndex: 2
+          line: true

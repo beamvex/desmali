@@ -9,3 +9,14 @@
           variable: "target"
           fromIndex: 2
           line: true
+- RegEx:
+    match: "^(goto/16) :(.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "target"
+          fromIndex: 2
+          line: true
