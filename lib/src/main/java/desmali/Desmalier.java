@@ -5,12 +5,14 @@ import java.io.File;
 import org.apache.commons.io.FileUtils;
 
 import desmali.fs.walker.TreeWalker;
+import desmali.source.processors.ProcessorException;
 import desmali.yaml.LoadConfig;
 
 public class Desmalier {
 
 	public static void main(String[] args) throws Throwable {
 
+		try {
 		System.out.println("De-smali v0.0.1 (c) 2023");
 
 		LoadConfig loader = new LoadConfig();
@@ -29,7 +31,9 @@ public class Desmalier {
 
 		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
 				LoadConfig.getString("Filter"));
-
+		} catch (ProcessorException pe) {
+			System.out.println(pe);
+		}
 	}
 
 }
