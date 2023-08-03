@@ -72,4 +72,6 @@ LineProcessors:
   - include: throw.yaml
   - include: check.yaml
   - include: aput.yaml
+  - include: aget.yaml
   - include: cmp.yaml
+  - include: sparse.yaml

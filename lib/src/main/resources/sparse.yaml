@@ -1,0 +1,23 @@
+- RegEx:
+    match: "^(sparse-switch) (.*), :(.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "target"
+          fromIndex: 3
+          line: true
+
+- RegEx:
+    match: "^(sparse-switch)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true

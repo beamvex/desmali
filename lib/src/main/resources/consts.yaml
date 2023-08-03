@@ -13,6 +13,23 @@
           variable: "value"
           fromIndex: 3
           line: true
+
+- RegEx:
+    match: "^(const/16) (.*), (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "value"
+          fromIndex: 3
+          line: true
+
 - RegEx:
     match: '^(const-string) (.*), "(.*)"$'
     matchProcess:
@@ -28,8 +45,41 @@
           variable: "value"
           fromIndex: 3
           line: true
+
+- RegEx:
+    match: '^(const-string/jumbo) (.*), "(.*)"$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "value"
+          fromIndex: 3
+          line: true
+
 - RegEx:
     match: "^(const-class) (.*), L(.*);$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "value"
+          fromIndex: 3
+          line: true
+
+- RegEx:
+    match: "^(const-wide/16) (.*), (.*)$"
     matchProcess:
       - SetAttribute:
           variable: "byteCode"

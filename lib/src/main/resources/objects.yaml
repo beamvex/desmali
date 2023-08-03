@@ -22,11 +22,31 @@
           fromIndex: 1
           line: true
       - SetAttribute:
-          variable: "register1"
+          variable: "register"
           fromIndex: 2
           line: true
       - SetAttribute:
-          variable: "registe2"
+          variable: "size"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 4
+          line: true
+
+- RegEx:
+    match: '^(new-array) (.*), (.*), \[(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "size"
           fromIndex: 3
           line: true
       - SetAttribute:
