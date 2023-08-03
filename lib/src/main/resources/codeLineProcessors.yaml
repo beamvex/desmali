@@ -63,6 +63,7 @@ LineProcessors:
   - include: objects.yaml
   - include: consts.yaml
   - include: sput.yaml
+  - include: sget.yaml
   - include: invoke.yaml
   - include: if.yaml
   - include: return.yaml

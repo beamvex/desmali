@@ -6,6 +6,7 @@ import java.util.List;
 
 import desmali.Utils;
 import desmali.source.processors.cache.ProcessorCache;
+import desmali.source.processors.model.Annotation;
 import desmali.source.processors.model.CodeLine;
 import desmali.source.processors.model.LinesObject;
 
@@ -26,6 +27,13 @@ public class AddLine implements LineProcessor {
 		line = line.trim();
 
 		LinesObject currentObject = (LinesObject) ProcessorCache.get("CURRENT_OBJECT");
+		
+		if(currentObject instanceof Annotation) {
+			
+			currentObject.putAttribute("value", line, true);
+			
+			return null;
+		}
 
 		if (currentObject.getParent() == null) {
 			System.out.println("ROOT CODE LINE: " + line);
