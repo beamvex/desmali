@@ -40,6 +40,26 @@ LineProcessors:
             variable: "catchBlock"
             fromIndex: 5
             line: true
+  - RegEx:
+      match: '\.(catchall) \{:(.*) \.\. :(.*)\} :(.*)'
+      matchProcess:
+        - SetAttribute:
+            variable: "byteCode"
+            fromIndex: 1
+            line: true
+        - SetAttribute:
+            variable: "tryStart"
+            fromIndex: 2
+            line: true
+        - SetAttribute:
+            variable: "tryEnd"
+            fromIndex: 3
+            line: true
+        - SetAttribute:
+            variable: "catchBlock"
+            fromIndex: 4
+            line: true
   - include: objects.yaml
   - include: consts.yaml
   - include: sput.yaml
+  - include: invoke.yaml

@@ -29,7 +29,7 @@ public class AddLine implements LineProcessor {
 
 		if (currentObject.getParent() == null) {
 			System.out.println("ROOT CODE LINE: " + line);
-			throw new RuntimeException("fudge");
+			throw new RuntimeException("No lines allowed at class level");
 		}
 
 		CodeLine code = new CodeLine(currentObject, line);
@@ -46,6 +46,12 @@ public class AddLine implements LineProcessor {
 		ProcessorCache.remove("CURRENT_LINE");
 
 		if (line != null) {
+			
+			if (code.getAttributes() == null) {
+				System.out.println("ROOT CODE LINE: " + line);
+				throw new RuntimeException("Unmatched line");
+			}
+			
 			currentObject.addLine(code);
 		}
 

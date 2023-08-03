@@ -1,0 +1,54 @@
+- RegEx:
+    match: '^(invoke-direct) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
+- RegEx:
+    match: '^(invoke-virtual) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
