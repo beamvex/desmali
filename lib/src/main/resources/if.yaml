@@ -1,0 +1,15 @@
+- RegEx:
+    match: "^(if-eqz) (.*), :(.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "block"
+          fromIndex: 3
+          line: true

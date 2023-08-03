@@ -1,0 +1,7 @@
+- RegEx:
+    match: "^(return-void)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true

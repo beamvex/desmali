@@ -59,7 +59,13 @@ LineProcessors:
             variable: "catchBlock"
             fromIndex: 4
             line: true
+
   - include: objects.yaml
   - include: consts.yaml
   - include: sput.yaml
   - include: invoke.yaml
+  - include: if.yaml
+  - include: return.yaml
+  - include: move.yaml
+  - include: goto.yaml
+  - include: throw.yaml

@@ -1,0 +1,26 @@
+- RegEx:
+    match: "^(move-exception) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+- RegEx:
+    match: "^(move-object) (.*), (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "fromRegister"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "toRegister"
+          fromIndex: 3
+          line: true
