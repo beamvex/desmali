@@ -60,6 +60,22 @@ LineProcessors:
             fromIndex: 4
             line: true
 
+  - RegEx:
+      match: '^\.(sparse-switch)$'
+      matchProcess:
+        - SetAttribute:
+            variable: "byteCode"
+            fromIndex: 1
+            line: true
+
+  - RegEx:
+      match: '^\.(end sparse-switch)$'
+      matchProcess:
+        - SetAttribute:
+            variable: "byteCode"
+            fromIndex: 1
+            line: true
+
   - include: objects.yaml
   - include: consts.yaml
   - include: sput.yaml

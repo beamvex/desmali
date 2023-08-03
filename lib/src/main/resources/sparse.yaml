@@ -15,9 +15,13 @@
           line: true
 
 - RegEx:
-    match: "^(sparse-switch)$"
+    match: "^(.*) -> :(.*)$"
     matchProcess:
       - SetAttribute:
-          variable: "byteCode"
+          variable: "value"
           fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "target"
+          fromIndex: 2
           line: true
