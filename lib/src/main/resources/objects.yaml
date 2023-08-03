@@ -13,3 +13,23 @@
           variable: "type"
           fromIndex: 3
           line: true
+
+- RegEx:
+    match: '^(new-array) (.*), (.*), \[L(.*);$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register1"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "registe2"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 4
+          line: true

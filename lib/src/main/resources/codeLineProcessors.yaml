@@ -70,3 +70,4 @@ LineProcessors:
   - include: goto.yaml
   - include: throw.yaml
   - include: check.yaml
+  - include: aput.yaml
