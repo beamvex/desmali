@@ -6,6 +6,6 @@ OutDir: outdir
 OutFileExt: .java
 OutDataExt: .yaml
 IncludedClasses:
-  - s.h.e.l.l.S
+  - s.h.e.l.l.
 FTLTemplate: output.ftlt
 include: processors.yaml
