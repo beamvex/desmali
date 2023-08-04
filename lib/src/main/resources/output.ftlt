@@ -6,4 +6,14 @@ ${attributes.modifiers} class ${attributes.className} <#if attributes.extends??>
     ${field.attributes.modifiers} ${field.attributes.type} ${field.attributes.name};
 </#list>
 
+<#list methods as method>
+    ${method.attributes.modifiers} ${method.attributes.type} ${method.attributes.name}(${method.attributes.params}) {
+        <#list method.lines as line>
+        // ${line.line}
+
+        </#list>
+    }
+
+</#list>
+
 }
