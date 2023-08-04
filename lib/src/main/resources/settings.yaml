@@ -3,7 +3,8 @@ Filter: smali_classes
 InFileExt: .smali
 CleanOutput: true
 OutDir: outdir
-OutFileExt: .yaml
+OutFileExt: .java
+OutDataExt: .yaml
 IncludedClasses:
   - s.h.e.l.l.S
 include: processors.yaml
