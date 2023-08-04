@@ -91,3 +91,5 @@ LineProcessors:
   - include: aget.yaml
   - include: cmp.yaml
   - include: sparse.yaml
+  - include: iput.yaml
+  - include: monitor.yaml

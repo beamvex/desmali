@@ -1,0 +1,11 @@
+- RegEx:
+    match: "^(monitor-enter) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "instance"
+          fromIndex: 2
+          line: true
