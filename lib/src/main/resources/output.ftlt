@@ -1,5 +1,9 @@
 package xxx;
 
-${attributes.modifiers} class ${attributes.className} {
-    
+${attributes.modifiers} class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> {
+
+<#list fields as field>
+    ${field.attributes.modifiers} ${field.attributes.type} ${field.attributes.name};
+</#list>
+
 }
