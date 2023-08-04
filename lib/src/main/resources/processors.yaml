@@ -13,4 +13,4 @@ Processors:
 
   - OutputData:
       comment: Output collected data
-  - OutputJava:
+  - OutputFTL:

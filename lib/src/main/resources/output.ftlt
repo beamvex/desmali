@@ -1,0 +1,5 @@
+package xxx;
+
+${attributes.modifiers} class ${attributes.className} {
+    
+}
