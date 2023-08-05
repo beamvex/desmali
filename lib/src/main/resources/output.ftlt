@@ -7,7 +7,7 @@ import ${import};
 </#if>
 
 <#if attributes.modifiers??>${attributes.modifiers} </#if>class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> 
-    <#if attributes.implements??>implements <#list attributes.implements as impl>${impl}, </#list></#if> {
+    <#if attributes.implements??>implements <#list attributes.implements as impl>${impl}<#sep>, </#list></#if> {
 
 <#if fields??>
     <#list fields as field>

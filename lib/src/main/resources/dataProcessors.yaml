@@ -1,3 +1,5 @@
 DataProcessors:
   - PackageName:
   - ExtendsAndImplements:
+  - ClazzFields:
+      DataProcessors:
