@@ -1,4 +1,4 @@
-package xxx;
+package ${attributes.packageName};
 
 <#if attributes.modifiers??>${attributes.modifiers} </#if>class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> {
 
