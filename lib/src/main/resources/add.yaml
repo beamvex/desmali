@@ -1,0 +1,19 @@
+- RegEx:
+    match: "^(add-int/lit8) (.*) (.*) (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "result"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "value"
+          fromIndex: 3
+          line: true

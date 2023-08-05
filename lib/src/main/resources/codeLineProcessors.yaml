@@ -184,6 +184,8 @@ LineProcessors:
     - include: monitor.yaml
     - include: cast.yaml
     - include: fill.yaml
+    - include: array.yaml
+    - include: add.yaml
 
     - RegEx:
           match: "^(0x0)$"
