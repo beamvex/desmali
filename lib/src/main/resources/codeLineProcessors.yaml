@@ -104,6 +104,26 @@ LineProcessors:
                     fromIndex: 2
                     line: true
 
+    - RegEx:
+          match: '^\.(local) (.*), "(.*)":L(.*);$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "register"
+                    fromIndex: 2
+                    line: true
+              - SetAttribute:
+                    variable: "value"
+                    fromIndex: 3
+                    line: true
+              - SetAttribute:
+                    variable: "type"
+                    fromIndex: 4
+                    line: true
+
     - include: objects.yaml
     - include: consts.yaml
     - include: sput.yaml

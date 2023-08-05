@@ -47,6 +47,30 @@
                 line: true
 
 - RegEx:
+      match: "^(sget) (.*), L(.*);->(.*):(.*)$"
+      matchProcess:
+          - SetAttribute:
+                variable: "byteCode"
+                fromIndex: 1
+                line: true
+          - SetAttribute:
+                variable: "register"
+                fromIndex: 2
+                line: true
+          - SetAttribute:
+                variable: "targetClass"
+                fromIndex: 3
+                line: true
+          - SetAttribute:
+                variable: "targetField"
+                fromIndex: 4
+                line: true
+          - SetAttribute:
+                variable: "type"
+                fromIndex: 5
+                line: true
+
+- RegEx:
       match: "^(sget-boolean) (.*), L(.*);->(.*):(Z)$"
       matchProcess:
           - SetAttribute:
