@@ -1,0 +1,15 @@
+- RegEx:
+    match: "^(fill-array-data) (.*), :(.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "dataBlock"
+          fromIndex: 3
+          line: true

@@ -144,6 +144,26 @@ LineProcessors:
                     fromIndex: 4
                     line: true
 
+    - RegEx:
+          match: '^\.(array-data) (.*)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "number"
+                    fromIndex: 2
+                    line: true
+
+    - RegEx:
+          match: '^\.(end array-data)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+
     - include: objects.yaml
     - include: consts.yaml
     - include: sput.yaml
@@ -163,3 +183,12 @@ LineProcessors:
     - include: iget.yaml
     - include: monitor.yaml
     - include: cast.yaml
+    - include: fill.yaml
+
+    - RegEx:
+          match: "^(0x0)$"
+          matchProcess:
+              - SetAttribute:
+                    variable: "data-value"
+                    fromIndex: 1
+                    line: true
