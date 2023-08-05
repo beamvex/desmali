@@ -186,9 +186,10 @@ LineProcessors:
     - include: fill.yaml
     - include: array.yaml
     - include: add.yaml
+    - include: div.yaml
 
     - RegEx:
-          match: "^(0x0)$"
+          match: "^(0x[0-9a-f]+)$"
           matchProcess:
               - SetAttribute:
                     variable: "data-value"

@@ -69,3 +69,23 @@
                 variable: "block"
                 fromIndex: 4
                 line: true
+
+- RegEx:
+      match: "^(if-eq) (.*), (.*) :(.*)$"
+      matchProcess:
+          - SetAttribute:
+                variable: "byteCode"
+                fromIndex: 1
+                line: true
+          - SetAttribute:
+                variable: "register"
+                fromIndex: 2
+                line: true
+          - SetAttribute:
+                variable: "compareTo"
+                fromIndex: 3
+                line: true
+          - SetAttribute:
+                variable: "block"
+                fromIndex: 4
+                line: true

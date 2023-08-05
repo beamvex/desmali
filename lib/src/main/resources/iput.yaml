@@ -1,55 +1,83 @@
 - RegEx:
-    match: "^(iput-object) (.*), (.*), L(.*);->(.*):L(.*);$"
-    matchProcess:
-      - SetAttribute:
-          variable: "byteCode"
-          fromIndex: 1
-          line: true
-      - SetAttribute:
-          variable: "register"
-          fromIndex: 2
-          line: true
-      - SetAttribute:
-          variable: "instance"
-          fromIndex: 3
-          line: true
-      - SetAttribute:
-          variable: "targetClass"
-          fromIndex: 4
-          line: true
-      - SetAttribute:
-          variable: "targetField"
-          fromIndex: 5
-          line: true
-      - SetAttribute:
-          variable: "type"
-          fromIndex: 6
-          line: true
+      match: "^(iput-object) (.*), (.*), L(.*);->(.*):L(.*);$"
+      matchProcess:
+          - SetAttribute:
+                variable: "byteCode"
+                fromIndex: 1
+                line: true
+          - SetAttribute:
+                variable: "register"
+                fromIndex: 2
+                line: true
+          - SetAttribute:
+                variable: "instance"
+                fromIndex: 3
+                line: true
+          - SetAttribute:
+                variable: "targetClass"
+                fromIndex: 4
+                line: true
+          - SetAttribute:
+                variable: "targetField"
+                fromIndex: 5
+                line: true
+          - SetAttribute:
+                variable: "type"
+                fromIndex: 6
+                line: true
 
 - RegEx:
-    match: "^(iput-boolean) (.*), (.*), L(.*);->(.*):(.*)$"
-    matchProcess:
-      - SetAttribute:
-          variable: "byteCode"
-          fromIndex: 1
-          line: true
-      - SetAttribute:
-          variable: "register"
-          fromIndex: 2
-          line: true
-      - SetAttribute:
-          variable: "instance"
-          fromIndex: 3
-          line: true
-      - SetAttribute:
-          variable: "targetClass"
-          fromIndex: 4
-          line: true
-      - SetAttribute:
-          variable: "targetField"
-          fromIndex: 5
-          line: true
-      - SetAttribute:
-          variable: "type"
-          fromIndex: 6
-          line: true
+      match: "^(iput-boolean) (.*), (.*), L(.*);->(.*):(.*)$"
+      matchProcess:
+          - SetAttribute:
+                variable: "byteCode"
+                fromIndex: 1
+                line: true
+          - SetAttribute:
+                variable: "register"
+                fromIndex: 2
+                line: true
+          - SetAttribute:
+                variable: "instance"
+                fromIndex: 3
+                line: true
+          - SetAttribute:
+                variable: "targetClass"
+                fromIndex: 4
+                line: true
+          - SetAttribute:
+                variable: "targetField"
+                fromIndex: 5
+                line: true
+          - SetAttribute:
+                variable: "type"
+                fromIndex: 6
+                line: true
+
+- RegEx:
+      match: "^(iput) (.*), (.*), L(.*);->(.*):(.*)$"
+      matchProcess:
+          - SetAttribute:
+                variable: "byteCode"
+                fromIndex: 1
+                line: true
+          - SetAttribute:
+                variable: "register"
+                fromIndex: 2
+                line: true
+          - SetAttribute:
+                variable: "instance"
+                fromIndex: 3
+                line: true
+          - SetAttribute:
+                variable: "targetClass"
+                fromIndex: 4
+                line: true
+          - SetAttribute:
+                variable: "targetField"
+                fromIndex: 5
+                line: true
+          - SetAttribute:
+                variable: "type"
+                fromIndex: 6
+                line: true
