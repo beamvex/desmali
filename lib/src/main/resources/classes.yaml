@@ -1,51 +1,51 @@
 - RegEx:
-    ruleName: match class
-    debug: false
-    match: '\.class (.*) L(.*);$'
-    matchProcess:
-      - SetAttribute:
-          variable: className
-          fromIndex: 2
-      - SetAttribute:
-          variable: modifiers
-          fromIndex: 1
-      - NullMatch: null
+      ruleName: match class
+      debug: false
+      match: '\.class (.*) L(.*);$'
+      matchProcess:
+          - SetAttribute:
+                variable: className
+                fromIndex: 2
+          - SetAttribute:
+                variable: modifiers
+                fromIndex: 1
+          - NullMatch: null
 - RegEx:
-    ruleName: match class
-    debug: false
-    match: '\.class L(.*);$'
-    matchProcess:
-      - SetAttribute:
-          variable: className
-          fromIndex: 1
-      - NullMatch: null
+      ruleName: match class
+      debug: false
+      match: '\.class L(.*);$'
+      matchProcess:
+          - SetAttribute:
+                variable: className
+                fromIndex: 1
+          - NullMatch: null
 
 - RegEx:
-    ruleName: match super
-    debug: false
-    match: '\.super L(.*);$'
-    matchProcess:
-      - SetAttribute:
-          variable: extends
-          fromIndex: 1
-      - NullMatch: null
+      ruleName: match super
+      debug: false
+      match: '\.super L(.*);$'
+      matchProcess:
+          - SetAttribute:
+                variable: extends
+                fromIndex: 1
+          - NullMatch: null
 - RegEx:
-    ruleName: source line
-    match: '\.source "(.*)"'
-    matchProcess:
-      - SetAttribute:
-          variable: source
-          fromIndex: 1
+      ruleName: source line
+      match: '\.source "(.*)"'
+      matchProcess:
+          - SetAttribute:
+                variable: source
+                fromIndex: 1
 
-      - NullMatch: null
+          - NullMatch: null
 
 - RegEx:
-    ruleName: implements
-    match: '\.implements L(.*);'
-    matchProcess:
-      - SetAttribute:
-          variable: implements
-          fromIndex: 1
-          array: true
+      ruleName: implements
+      match: '\.implements L(.*);'
+      matchProcess:
+          - SetAttribute:
+                variable: implements
+                fromIndex: 1
+                array: true
 
-      - NullMatch: null
+          - NullMatch: null

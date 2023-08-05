@@ -1,197 +1,197 @@
 LineProcessors:
-    - RegEx:
-          match: '\.(locals) (.*)'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "locals"
-                    fromIndex: 2
-                    line: true
-    - RegEx:
-          match: "^:([^ ]*)$"
-          matchProcess:
-              - SetAttribute:
-                    variable: "label"
-                    fromIndex: 1
-                    line: true
-    - RegEx:
-          match: '\.(catch) L(.*); \{:(.*) \.\. :(.*)\} :(.*)'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "exceptionType"
-                    fromIndex: 2
-                    line: true
-              - SetAttribute:
-                    variable: "tryStart"
-                    fromIndex: 3
-                    line: true
-              - SetAttribute:
-                    variable: "tryEnd"
-                    fromIndex: 4
-                    line: true
-              - SetAttribute:
-                    variable: "catchBlock"
-                    fromIndex: 5
-                    line: true
-    - RegEx:
-          match: '\.(catchall) \{:(.*) \.\. :(.*)\} :(.*)'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "tryStart"
-                    fromIndex: 2
-                    line: true
-              - SetAttribute:
-                    variable: "tryEnd"
-                    fromIndex: 3
-                    line: true
-              - SetAttribute:
-                    variable: "catchBlock"
-                    fromIndex: 4
-                    line: true
+      - RegEx:
+              match: '\.(locals) (.*)'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "locals"
+                            fromIndex: 2
+                            line: true
+      - RegEx:
+              match: "^:([^ ]*)$"
+              matchProcess:
+                    - SetAttribute:
+                            variable: "label"
+                            fromIndex: 1
+                            line: true
+      - RegEx:
+              match: '\.(catch) L(.*); \{:(.*) \.\. :(.*)\} :(.*)'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "exceptionType"
+                            fromIndex: 2
+                            line: true
+                    - SetAttribute:
+                            variable: "tryStart"
+                            fromIndex: 3
+                            line: true
+                    - SetAttribute:
+                            variable: "tryEnd"
+                            fromIndex: 4
+                            line: true
+                    - SetAttribute:
+                            variable: "catchBlock"
+                            fromIndex: 5
+                            line: true
+      - RegEx:
+              match: '\.(catchall) \{:(.*) \.\. :(.*)\} :(.*)'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "tryStart"
+                            fromIndex: 2
+                            line: true
+                    - SetAttribute:
+                            variable: "tryEnd"
+                            fromIndex: 3
+                            line: true
+                    - SetAttribute:
+                            variable: "catchBlock"
+                            fromIndex: 4
+                            line: true
 
-    - RegEx:
-          match: '^\.(sparse-switch)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: '^\.(sparse-switch)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
 
-    - RegEx:
-          match: '^\.(end sparse-switch)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: '^\.(end sparse-switch)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
 
-    - RegEx:
-          match: '^\.(end param)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: '^\.(end param)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
 
-    - RegEx:
-          match: '^\.(prologue)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: '^\.(prologue)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
 
-    - RegEx:
-          match: '^\.(line) (.*)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "lineNumber"
-                    fromIndex: 2
-                    line: true
+      - RegEx:
+              match: '^\.(line) (.*)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "lineNumber"
+                            fromIndex: 2
+                            line: true
 
-    - RegEx:
-          match: '^\.(local) (.*), "(.*)":L(.*);$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "register"
-                    fromIndex: 2
-                    line: true
-              - SetAttribute:
-                    variable: "value"
-                    fromIndex: 3
-                    line: true
-              - SetAttribute:
-                    variable: "type"
-                    fromIndex: 4
-                    line: true
+      - RegEx:
+              match: '^\.(local) (.*), "(.*)":L(.*);$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "register"
+                            fromIndex: 2
+                            line: true
+                    - SetAttribute:
+                            variable: "value"
+                            fromIndex: 3
+                            line: true
+                    - SetAttribute:
+                            variable: "type"
+                            fromIndex: 4
+                            line: true
 
-    - RegEx:
-          match: '^\.(local) (.*), "(.*)":(.*)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "register"
-                    fromIndex: 2
-                    line: true
-              - SetAttribute:
-                    variable: "value"
-                    fromIndex: 3
-                    line: true
-              - SetAttribute:
-                    variable: "type"
-                    fromIndex: 4
-                    line: true
+      - RegEx:
+              match: '^\.(local) (.*), "(.*)":(.*)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "register"
+                            fromIndex: 2
+                            line: true
+                    - SetAttribute:
+                            variable: "value"
+                            fromIndex: 3
+                            line: true
+                    - SetAttribute:
+                            variable: "type"
+                            fromIndex: 4
+                            line: true
 
-    - RegEx:
-          match: '^\.(array-data) (.*)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
-              - SetAttribute:
-                    variable: "number"
-                    fromIndex: 2
-                    line: true
+      - RegEx:
+              match: '^\.(array-data) (.*)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                    - SetAttribute:
+                            variable: "number"
+                            fromIndex: 2
+                            line: true
 
-    - RegEx:
-          match: '^\.(end array-data)$'
-          matchProcess:
-              - SetAttribute:
-                    variable: "byteCode"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: '^\.(end array-data)$'
+              matchProcess:
+                    - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
 
-    - include: objects.yaml
-    - include: consts.yaml
-    - include: sput.yaml
-    - include: sget.yaml
-    - include: invoke.yaml
-    - include: if.yaml
-    - include: return.yaml
-    - include: move.yaml
-    - include: goto.yaml
-    - include: throw.yaml
-    - include: check.yaml
-    - include: aput.yaml
-    - include: aget.yaml
-    - include: cmp.yaml
-    - include: sparse.yaml
-    - include: iput.yaml
-    - include: iget.yaml
-    - include: monitor.yaml
-    - include: cast.yaml
-    - include: fill.yaml
-    - include: array.yaml
-    - include: add.yaml
-    - include: div.yaml
+      - include: opcodes/objects.yaml
+      - include: opcodes/consts.yaml
+      - include: opcodes/sput.yaml
+      - include: opcodes/sget.yaml
+      - include: opcodes/invoke.yaml
+      - include: opcodes/if.yaml
+      - include: opcodes/return.yaml
+      - include: opcodes/move.yaml
+      - include: opcodes/goto.yaml
+      - include: opcodes/throw.yaml
+      - include: opcodes/check.yaml
+      - include: opcodes/aput.yaml
+      - include: opcodes/aget.yaml
+      - include: opcodes/cmp.yaml
+      - include: opcodes/sparse.yaml
+      - include: opcodes/iput.yaml
+      - include: opcodes/iget.yaml
+      - include: opcodes/monitor.yaml
+      - include: opcodes/cast.yaml
+      - include: opcodes/fill.yaml
+      - include: opcodes/array.yaml
+      - include: opcodes/add.yaml
+      - include: opcodes/div.yaml
 
-    - RegEx:
-          match: "^(0x[0-9a-f]+)$"
-          matchProcess:
-              - SetAttribute:
-                    variable: "data-value"
-                    fromIndex: 1
-                    line: true
+      - RegEx:
+              match: "^(0x[0-9a-f]+)$"
+              matchProcess:
+                    - SetAttribute:
+                            variable: "data-value"
+                            fromIndex: 1
+                            line: true
