@@ -1,0 +1,15 @@
+- RegEx:
+    match: "^(int-to-long) (.*), (.*)$"
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "register"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "target"
+          fromIndex: 3
+          line: true

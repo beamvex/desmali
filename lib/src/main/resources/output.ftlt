@@ -8,6 +8,7 @@ package xxx;
     </#list>
 </#if>
 
+<#if methods??>
 <#list methods as method>
     <#if method.attributes.modifiers??>${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}(${method.attributes.params}) {
         <#if method.lines??>
@@ -19,5 +20,6 @@ package xxx;
     }
 
 </#list>
+</#if>
 
 }

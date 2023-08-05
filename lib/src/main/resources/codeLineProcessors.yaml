@@ -162,3 +162,4 @@ LineProcessors:
     - include: iput.yaml
     - include: iget.yaml
     - include: monitor.yaml
+    - include: cast.yaml
