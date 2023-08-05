@@ -7,5 +7,6 @@ OutFileExt: .java
 OutDataExt: .yaml
 IncludedClasses:
   - s.h.e.l.l.
+  - com.tgelec.aqsh.
 FTLTemplate: output.ftlt
 include: processors.yaml

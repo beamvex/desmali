@@ -37,7 +37,7 @@ public class ProcessClassData implements Processor {
 			BaseObject classObj = (BaseObject) ProcessorCache.get("CLASS_OBJECT");
 
 			for (DataProcessor processor : dataProcessors) {
-				if (processor.processData(classObj)) {
+				if (!processor.processData(classObj)) {
 					break;
 				}
 			}

@@ -1,5 +1,11 @@
 package ${attributes.packageName};
 
+<#if attributes.imports??>
+    <#list attributes.imports as import>
+import ${import};
+    </#list>
+</#if>
+
 <#if attributes.modifiers??>${attributes.modifiers} </#if>class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> {
 
 <#if fields??>
