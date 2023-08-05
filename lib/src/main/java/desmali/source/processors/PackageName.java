@@ -2,6 +2,7 @@ package desmali.source.processors;
 
 import desmali.source.processors.model.BaseObject;
 import desmali.source.processors.model.Clazz;
+import desmali.source.processors.model.ClazzName;
 
 public class PackageName implements DataProcessor {
 
@@ -10,9 +11,11 @@ public class PackageName implements DataProcessor {
 
 		Clazz clazz = (Clazz) data;
 
-		String fullClazzName = (String) clazz.getAttributes().get("className");
+		ClazzName fullClazzName = new ClazzName((String) clazz.getAttributes().get("className"));
 
-		clazz.putAttribute("packageName", "robs", false);
+		clazz.putAttribute("className", fullClazzName.getClazzName(), false);
+
+		clazz.putAttribute("packageName", fullClazzName.getPackageName(), false);
 
 		return true;
 	}
