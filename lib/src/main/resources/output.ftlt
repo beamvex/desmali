@@ -1,13 +1,15 @@
 package xxx;
 
-${attributes.modifiers} class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> {
+<#if attributes.modifiers??>${attributes.modifiers} </#if>class ${attributes.className} <#if attributes.extends??>extends ${attributes.extends}</#if> {
 
-<#list fields as field>
+<#if fields??>
+    <#list fields as field>
     <#if field.attributes.modifiers??>${field.attributes.modifiers} </#if>${field.attributes.type} ${field.attributes.name};
-</#list>
+    </#list>
+</#if>
 
 <#list methods as method>
-    <#if method.attributes.modifiers??>$${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}(${method.attributes.params}) {
+    <#if method.attributes.modifiers??>${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}(${method.attributes.params}) {
         <#if method.lines??>
         <#list method.lines as line>
         // ${line.line}

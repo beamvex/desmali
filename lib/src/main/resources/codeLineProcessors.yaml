@@ -1,96 +1,124 @@
 LineProcessors:
-  - RegEx:
-      match: '\.(locals) (.*)'
-      matchProcess:
-        - SetAttribute:
-            variable: "byteCode"
-            fromIndex: 1
-            line: true
-        - SetAttribute:
-            variable: "locals"
-            fromIndex: 2
-            line: true
-  - RegEx:
-      match: "^:([^ ]*)$"
-      matchProcess:
-        - SetAttribute:
-            variable: "label"
-            fromIndex: 1
-            line: true
-  - RegEx:
-      match: '\.(catch) L(.*); \{:(.*) \.\. :(.*)\} :(.*)'
-      matchProcess:
-        - SetAttribute:
-            variable: "byteCode"
-            fromIndex: 1
-            line: true
-        - SetAttribute:
-            variable: "exceptionType"
-            fromIndex: 2
-            line: true
-        - SetAttribute:
-            variable: "tryStart"
-            fromIndex: 3
-            line: true
-        - SetAttribute:
-            variable: "tryEnd"
-            fromIndex: 4
-            line: true
-        - SetAttribute:
-            variable: "catchBlock"
-            fromIndex: 5
-            line: true
-  - RegEx:
-      match: '\.(catchall) \{:(.*) \.\. :(.*)\} :(.*)'
-      matchProcess:
-        - SetAttribute:
-            variable: "byteCode"
-            fromIndex: 1
-            line: true
-        - SetAttribute:
-            variable: "tryStart"
-            fromIndex: 2
-            line: true
-        - SetAttribute:
-            variable: "tryEnd"
-            fromIndex: 3
-            line: true
-        - SetAttribute:
-            variable: "catchBlock"
-            fromIndex: 4
-            line: true
+    - RegEx:
+          match: '\.(locals) (.*)'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "locals"
+                    fromIndex: 2
+                    line: true
+    - RegEx:
+          match: "^:([^ ]*)$"
+          matchProcess:
+              - SetAttribute:
+                    variable: "label"
+                    fromIndex: 1
+                    line: true
+    - RegEx:
+          match: '\.(catch) L(.*); \{:(.*) \.\. :(.*)\} :(.*)'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "exceptionType"
+                    fromIndex: 2
+                    line: true
+              - SetAttribute:
+                    variable: "tryStart"
+                    fromIndex: 3
+                    line: true
+              - SetAttribute:
+                    variable: "tryEnd"
+                    fromIndex: 4
+                    line: true
+              - SetAttribute:
+                    variable: "catchBlock"
+                    fromIndex: 5
+                    line: true
+    - RegEx:
+          match: '\.(catchall) \{:(.*) \.\. :(.*)\} :(.*)'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "tryStart"
+                    fromIndex: 2
+                    line: true
+              - SetAttribute:
+                    variable: "tryEnd"
+                    fromIndex: 3
+                    line: true
+              - SetAttribute:
+                    variable: "catchBlock"
+                    fromIndex: 4
+                    line: true
 
-  - RegEx:
-      match: '^\.(sparse-switch)$'
-      matchProcess:
-        - SetAttribute:
-            variable: "byteCode"
-            fromIndex: 1
-            line: true
+    - RegEx:
+          match: '^\.(sparse-switch)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
 
-  - RegEx:
-      match: '^\.(end sparse-switch)$'
-      matchProcess:
-        - SetAttribute:
-            variable: "byteCode"
-            fromIndex: 1
-            line: true
+    - RegEx:
+          match: '^\.(end sparse-switch)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
 
-  - include: objects.yaml
-  - include: consts.yaml
-  - include: sput.yaml
-  - include: sget.yaml
-  - include: invoke.yaml
-  - include: if.yaml
-  - include: return.yaml
-  - include: move.yaml
-  - include: goto.yaml
-  - include: throw.yaml
-  - include: check.yaml
-  - include: aput.yaml
-  - include: aget.yaml
-  - include: cmp.yaml
-  - include: sparse.yaml
-  - include: iput.yaml
-  - include: iget.yaml
-  - include: monitor.yaml
+    - RegEx:
+          match: '^\.(end param)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+
+    - RegEx:
+          match: '^\.(prologue)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+
+    - RegEx:
+          match: '^\.(line) (.*)$'
+          matchProcess:
+              - SetAttribute:
+                    variable: "byteCode"
+                    fromIndex: 1
+                    line: true
+              - SetAttribute:
+                    variable: "lineNumber"
+                    fromIndex: 2
+                    line: true
+
+    - include: objects.yaml
+    - include: consts.yaml
+    - include: sput.yaml
+    - include: sget.yaml
+    - include: invoke.yaml
+    - include: if.yaml
+    - include: return.yaml
+    - include: move.yaml
+    - include: goto.yaml
+    - include: throw.yaml
+    - include: check.yaml
+    - include: aput.yaml
+    - include: aget.yaml
+    - include: cmp.yaml
+    - include: sparse.yaml
+    - include: iput.yaml
+    - include: iget.yaml
+    - include: monitor.yaml
