@@ -17,6 +17,7 @@ public class Desmalier {
 	public static void main(String[] args) throws Throwable {
 
 		try {
+
 			LOGGER.info("De-smali v0.0.1 (c) 2023");
 
 			LoadConfig loader = new LoadConfig();
@@ -35,6 +36,9 @@ public class Desmalier {
 
 			TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
 					LoadConfig.getString("Filter"));
+
+			LOGGER.info(System.getProperty("java.util.logging.config.file"));
+
 		} catch (ProcessorException pe) {
 			LOGGER.severe(pe.getLocalizedMessage());
 		}
