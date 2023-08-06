@@ -5,5 +5,9 @@ DataProcessors:
       DataProcessors:
         - TypeFixer:
             typeName: type
+  - ClazzMethods:
+      DataProcessors:
+        - TypeFixer:
+            typeName: type
   - MakeSet:
       attribute: imports
