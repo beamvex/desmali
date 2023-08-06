@@ -3,3 +3,4 @@ DataProcessors:
   - ExtendsAndImplements:
   - ClazzFields:
       DataProcessors:
+        - TypeFixer:

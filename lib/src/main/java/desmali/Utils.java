@@ -20,9 +20,6 @@ public class Utils {
 		private static final long serialVersionUID = 1L;
 
 		{
-			put("V", "void");
-			put("I", "int");
-			put("Z", "boolean");
 		}
 	};
 
