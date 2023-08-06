@@ -1,8 +1,10 @@
 package desmali.source.processors;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.BooleanUtils;
@@ -10,6 +12,8 @@ import org.apache.commons.lang3.BooleanUtils;
 import desmali.Utils;
 
 public class RegEx implements LineProcessor {
+
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 
 	private final String ruleName;
 	private final Pattern regExPattern;
@@ -35,8 +39,8 @@ public class RegEx implements LineProcessor {
 
 		while ((matches = Utils.matchToArray(returnLine[0], regExPattern)) != null) {
 			if (debug) {
-				System.out.println("MATCHED " + ruleName + " " + regExPattern);
-				System.out.println(line);
+				LOGGER.info("MATCHED " + ruleName + " " + regExPattern);
+				LOGGER.info(line);
 			}
 			returnLine = matches;
 			for (MatchProcessor processor : processors) {

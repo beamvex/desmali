@@ -1,14 +1,17 @@
 package desmali.source.processors;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 import desmali.Utils;
 
 public class LineProcessors implements Processor {
 
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 	private final LineProcessor[] lineProcessors;
 
 	public LineProcessors(ArrayList<Object> lineProcessors)
@@ -19,7 +22,7 @@ public class LineProcessors implements Processor {
 		List<LineProcessor> processorList = new ArrayList<LineProcessor>();
 
 		for (Object processor : lineProcessors) {
-			System.out.println(processor);
+			LOGGER.info(processor.toString());
 			processorList.add(Utils.loadProcessor(LineProcessor.class, processor));
 		}
 

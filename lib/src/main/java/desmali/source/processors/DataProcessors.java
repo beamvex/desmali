@@ -1,13 +1,17 @@
 package desmali.source.processors;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.logging.Logger;
 
 import desmali.Utils;
 
 public class DataProcessors {
+
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 
 	private final DataProcessor[] dataProcessors;
 
@@ -21,7 +25,7 @@ public class DataProcessors {
 
 		if (dataProcessors != null) {
 			for (Object processor : dataProcessors) {
-				System.out.println(processor);
+				LOGGER.info(processor.toString());
 				processorList.add(Utils.loadProcessor(DataProcessor.class, processor));
 			}
 		}

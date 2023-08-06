@@ -1,11 +1,13 @@
 package desmali;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -13,6 +15,8 @@ import desmali.source.processors.Processors;
 import desmali.yaml.LoadConfig;
 
 public class Utils {
+
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 
 	public static Matcher match(final String line, final Pattern pattern) {
 		Matcher matcher = pattern.matcher(line);
@@ -60,7 +64,7 @@ public class Utils {
 		if (processor instanceof HashMap) {
 			HashMap<String, Object> map = (HashMap<String, Object>) processor;
 			for (Entry<String, Object> entry : map.entrySet()) {
-				System.out.println(entry);
+				LOGGER.info(entry.toString());
 				Class<?> clazz = Class.forName(Processors.class.getPackageName() + "." + entry.getKey());
 				if (entry.getValue() != null) {
 					try {

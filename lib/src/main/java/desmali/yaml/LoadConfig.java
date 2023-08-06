@@ -2,6 +2,7 @@ package desmali.yaml;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -9,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.logging.Logger;
 
 import org.apache.commons.lang3.BooleanUtils;
 
@@ -22,6 +24,7 @@ import desmali.source.processors.Processors;
 
 public class LoadConfig {
 
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 	public static final ThreadLocal<Map<String, Object>> SETTINGS = new ThreadLocal<Map<String, Object>>();
 
 	public void run() throws StreamReadException, DatabindException, IOException, ClassNotFoundException,
@@ -42,7 +45,7 @@ public class LoadConfig {
 
 		processorsConfig.put("Processors", settings.get("Processors"));
 
-		System.out.println(mapper.writeValueAsString(settings));
+		LOGGER.info(mapper.writeValueAsString(settings));
 
 		Processors.INSTANCE.set(Utils.loadProcessor(Processors.class, processorsConfig));
 

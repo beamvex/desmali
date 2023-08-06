@@ -1,6 +1,8 @@
 package desmali;
 
 import java.io.File;
+import java.lang.invoke.MethodHandles;
+import java.util.logging.Logger;
 
 import org.apache.commons.io.FileUtils;
 
@@ -10,29 +12,31 @@ import desmali.yaml.LoadConfig;
 
 public class Desmalier {
 
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
+
 	public static void main(String[] args) throws Throwable {
 
 		try {
-		System.out.println("De-smali v0.0.1 (c) 2023");
+			LOGGER.info("De-smali v0.0.1 (c) 2023");
 
-		LoadConfig loader = new LoadConfig();
+			LoadConfig loader = new LoadConfig();
 
-		loader.run();
+			loader.run();
 
-		if (false)
-			return;
+			if (false)
+				return;
 
-		File outdir = new File(LoadConfig.getString("OutDir"));
-		if (!outdir.exists()) {
-			outdir.mkdirs();
-		} else if (LoadConfig.getBoolean("CleanOutput")) {
-			FileUtils.cleanDirectory(outdir);
-		}
+			File outdir = new File(LoadConfig.getString("OutDir"));
+			if (!outdir.exists()) {
+				outdir.mkdirs();
+			} else if (LoadConfig.getBoolean("CleanOutput")) {
+				FileUtils.cleanDirectory(outdir);
+			}
 
-		TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
-				LoadConfig.getString("Filter"));
+			TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
+					LoadConfig.getString("Filter"));
 		} catch (ProcessorException pe) {
-			System.out.println(pe);
+			LOGGER.severe(pe.getLocalizedMessage());
 		}
 	}
 

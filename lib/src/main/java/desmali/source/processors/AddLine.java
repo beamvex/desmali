@@ -1,8 +1,10 @@
 package desmali.source.processors;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.logging.Logger;
 
 import desmali.Utils;
 import desmali.source.processors.cache.ProcessorCache;
@@ -12,6 +14,7 @@ import desmali.source.processors.model.LinesObject;
 
 public class AddLine implements LineProcessor {
 
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 	private final List<LineProcessor> processors;
 
 	public AddLine(LinkedHashMap<String, Object> params)
@@ -27,16 +30,16 @@ public class AddLine implements LineProcessor {
 		line = line.trim();
 
 		LinesObject currentObject = (LinesObject) ProcessorCache.get("CURRENT_OBJECT");
-		
-		if(currentObject instanceof Annotation) {
-			
+
+		if (currentObject instanceof Annotation) {
+
 			currentObject.putAttribute("value", line, true);
-			
+
 			return null;
 		}
 
 		if (currentObject.getParent() == null) {
-			System.out.println("ROOT CODE LINE: " + line);
+			LOGGER.info("ROOT CODE LINE: " + line);
 			throw new ProcessorException("No lines allowed at class level");
 		}
 
@@ -54,12 +57,12 @@ public class AddLine implements LineProcessor {
 		ProcessorCache.remove("CURRENT_LINE");
 
 		if (line != null) {
-			
+
 			if (code.getAttributes() == null) {
-				System.out.println("ROOT CODE LINE: " + line);
+				LOGGER.info("ROOT CODE LINE: " + line);
 				throw new ProcessorException("Unmatched line");
 			}
-			
+
 			currentObject.addLine(code);
 		}
 

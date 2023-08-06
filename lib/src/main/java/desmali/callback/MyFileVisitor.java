@@ -2,12 +2,14 @@ package desmali.callback;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.invoke.MethodHandles;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -18,6 +20,9 @@ import desmali.yaml.LoadConfig;
 //There are multiple methods to override in SimpleFileVisitor
 //We override only the visitFile method.
 public class MyFileVisitor extends SimpleFileVisitor<Path> {
+
+	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
+
 	private String search;
 
 	public MyFileVisitor(String s) {
@@ -51,7 +56,7 @@ public class MyFileVisitor extends SimpleFileVisitor<Path> {
 			String className = filename.replace(File.separator, ".").replace(".java", "");
 
 			if (isIncluded(className)) {
-				System.out.println(filename);
+				LOGGER.info(filename);
 
 				String input = FileUtils.readFileToString(file.toFile(), StandardCharsets.UTF_8);
 
