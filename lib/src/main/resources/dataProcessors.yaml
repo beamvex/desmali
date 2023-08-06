@@ -5,3 +5,5 @@ DataProcessors:
       DataProcessors:
         - TypeFixer:
             typeName: type
+  - MakeSet:
+      attribute: imports

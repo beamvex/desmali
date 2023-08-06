@@ -32,7 +32,9 @@ public class TypeFixer implements DataProcessor {
 
 			ClazzName name = new ClazzName(fixedType);
 
-			root.putAttribute("imports", name.getFullClazzName(), true);
+			if (!name.isLangType()) {
+				root.putAttribute("imports", name.getFullClazzName(), true);
+			}
 			fixedType = name.getClazzName();
 
 		}
