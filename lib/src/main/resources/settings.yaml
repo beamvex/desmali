@@ -8,5 +8,9 @@ OutDataExt: .yaml
 IncludedClasses:
   - s.h.e.l.l.
   - com.tgelec.aqsh.
+TypeMappings:
+  V: void
+  I: int
+  Z: boolean
 FTLTemplate: output.ftlt
 include: processors.yaml

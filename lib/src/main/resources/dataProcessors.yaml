@@ -4,3 +4,4 @@ DataProcessors:
   - ClazzFields:
       DataProcessors:
         - TypeFixer:
+            typeName: type

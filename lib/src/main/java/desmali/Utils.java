@@ -10,18 +10,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import desmali.source.processors.Processors;
+import desmali.yaml.LoadConfig;
 
 public class Utils {
-
-	private static final Map<String, String> TYPE_REPL = new HashMap<String, String>() {
-		/**
-		* 
-		*/
-		private static final long serialVersionUID = 1L;
-
-		{
-		}
-	};
 
 	public static Matcher match(final String line, final Pattern pattern) {
 		Matcher matcher = pattern.matcher(line);
@@ -53,8 +44,10 @@ public class Utils {
 
 	public static String fixIntrinsicType(String type) {
 
-		if (TYPE_REPL.containsKey(type)) {
-			return TYPE_REPL.get(type);
+		Map<String, Object> typeMap = (Map<String, Object>) LoadConfig.get("TypeMappings");
+
+		if (typeMap.containsKey(type)) {
+			return (String) typeMap.get(type);
 		}
 
 		return type;
