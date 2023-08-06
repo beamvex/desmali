@@ -11,8 +11,14 @@ public class ClazzName {
 
 		this.fullClazzName = clazzName.replace('/', '.');
 
-		this.clazzName = fullClazzName.substring(fullClazzName.lastIndexOf('.') + 1);
-		this.packageName = fullClazzName.substring(0, fullClazzName.lastIndexOf('.'));
+		if (fullClazzName.contains(".")) {
+			this.clazzName = fullClazzName.substring(fullClazzName.lastIndexOf('.') + 1);
+			this.packageName = fullClazzName.substring(0, fullClazzName.lastIndexOf('.'));
+
+		} else {
+			this.clazzName = fullClazzName;
+			this.packageName = "";
+		}
 
 		this.langType = packageName.equals("java.lang");
 
