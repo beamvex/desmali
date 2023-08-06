@@ -12,5 +12,11 @@ TypeMappings:
   V: void
   I: int
   Z: boolean
+  C: char
+  B: byte
+  J: long
+  S: short
+  F: float
+  D: double
 FTLTemplate: output.ftlt
 include: processors.yaml

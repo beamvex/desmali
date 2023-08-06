@@ -2,6 +2,7 @@ package desmali;
 
 import java.io.File;
 import java.lang.invoke.MethodHandles;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.apache.commons.io.FileUtils;
@@ -41,6 +42,8 @@ public class Desmalier {
 
 		} catch (ProcessorException pe) {
 			LOGGER.severe(pe.getLocalizedMessage());
+		} catch (Throwable t) {
+			LOGGER.log(Level.SEVERE, t.getLocalizedMessage(), t);
 		}
 	}
 

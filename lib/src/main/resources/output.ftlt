@@ -18,9 +18,9 @@ import ${import};
 <#if methods??>
 <#list methods as method>
     <#if method.attributes.modifiers??>${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}(
-        <#if method.attributes.paramList>
-        <#list method.attributes.paramList as param>
-        ${param} ${param?index}<#sep, 
+        <#if method.attributes.paramsList??>
+        <#list method.attributes.paramsList as param>
+        ${param} ${param?index}<#sep>, 
         </#list>
         </#if>
     ) {
