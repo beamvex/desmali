@@ -10,6 +10,7 @@ DataProcessors:
         - TypeFixer:
             typeName: type
         - ParamFixer:
-            paramName: parameters
+            paramsName: params
+            outParams: paramsList
   - MakeSet:
       attribute: imports
