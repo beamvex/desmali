@@ -11,6 +11,9 @@ DataProcessors:
             typeName: type
         - ParamFixer:
             paramsName: params
-            outParams: paramsList
+            outParams:
+        - MethodBody:
+            DataProcessors:
+              - Fail:
   - MakeSet:
       attribute: imports
