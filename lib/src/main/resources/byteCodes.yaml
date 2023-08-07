@@ -1,0 +1,6 @@
+- ByteCode:
+    comment: local registers
+    byteCodes:
+      - locals
+    DataProcessors:
+      - OK:

@@ -14,6 +14,8 @@ DataProcessors:
             outParams:
         - MethodBody:
             DataProcessors:
+              - include: byteCodes.yaml
               - Fail:
+                  comment: fail unhandled
   - MakeSet:
       attribute: imports
