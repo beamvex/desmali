@@ -20,7 +20,27 @@ public class ArrangeBlocks implements DataProcessor {
 	public boolean processData(BaseObject data) {
 
 		LinesObject atype = (LinesObject) data;
+		
+		if (atype.getLines() == null) {
+			return true;
+		}
 
+		for (CodeLine cl : atype.getLines()) {
+
+			if (cl.getAttributes().get("label") != null) {
+			
+				StringBuilder sb = new StringBuilder();
+				for (CodeLine cl2 : atype.getLines()) {
+					sb.append(cl2.getLine()).append("\n");
+				}
+				
+				LOGGER.info(sb.toString());
+				
+				return true;
+				
+			}
+			
+		}
 
 		return true;
 	}
