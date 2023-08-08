@@ -11,11 +11,10 @@ DataProcessors:
             typeName: type
         - ParamFixer:
             paramsName: params
-            outParams:
+            outParams: paramsList
+        - ArrangeBlocks:
         - MethodBody:
             DataProcessors:
-              - include: byteCodes.yaml
-              - Fail:
-                  comment: fail unhandled
+
   - MakeSet:
       attribute: imports
