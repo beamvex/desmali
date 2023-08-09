@@ -19,51 +19,65 @@ public class ArrangeBlocks implements DataProcessor {
 	@Override
 	public boolean processData(BaseObject data) {
 
-		LinesObject atype = (LinesObject) data;
+		try {
+			LinesObject atype = (LinesObject) data;
 
-		if (atype.getLines() == null) {
-			return true;
-		}
+			if (atype.getLines() == null) {
+				return true;
+			}
 
-		for (CodeLine cl : atype.getLines()) {
+			for (CodeLine cl : atype.getLines()) {
 
-			if (cl.getAttributes().get("label") != null) {
+				if (cl.getAttributes().get("label") != null) {
 
-				StringBuilder sb = new StringBuilder();
-				for (CodeLine cl2 : atype.getLines()) {
-					sb.append(cl2.getLine()).append("\n");
-				}
+					StringBuilder sb = new StringBuilder();
+					for (CodeLine cl2 : atype.getLines()) {
+						sb.append(cl2.getLine()).append("\n");
+					}
 
-				LOGGER.info(sb.toString());
+					LOGGER.info(sb.toString());
 
-				Map<String, Integer> labels = new HashMap<String, Integer>();
+					Map<String, Integer> labels = new HashMap<String, Integer>();
 
-				for (CodeLine cl2 : atype.getLines()) {
+					for (CodeLine cl2 : atype.getLines()) {
 
-					if (cl2.getAttributes().get("label") != null) {
-						String label = (String) cl2.getAttributes().get("label");
-						labels.put(label, labels.getOrDefault(label, 0) + 1);
+						if (cl2.getAttributes().get("label") != null) {
+							String label = (String) cl2.getAttributes().get("label");
+							labels.put(label, labels.getOrDefault(label, 0) + 1);
+						}
+
+						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
+
+						if (byteCode.startsWith("if")) {
+							LOGGER.info(Utils.toString(cl2));
+
+						} else if (byteCode.startsWith("catch")) {
+							LOGGER.info(Utils.toString(cl2));
+
+						} else if (byteCode.startsWith("goto")) {
+							LOGGER.info(Utils.toString(cl2));
+
+						}
+
+					}
+
+					LOGGER.info(Utils.toString(labels));
+
+					if (true) {
+						throw new ProcessorException("found a method");
+					} else {
+						return true;
 					}
 
 				}
 
-				try {
-					LOGGER.info(Utils.toString(labels));
-				} catch (JsonProcessingException e) {
-					Utils.soften(e);
-				}
-
-				if (true) {
-					throw new ProcessorException("found a method");
-				} else {
-					return true;
-				}
-
 			}
 
+		} catch (JsonProcessingException e) {
+			Utils.soften(e);
 		}
-
 		return true;
+
 	}
 
 }
