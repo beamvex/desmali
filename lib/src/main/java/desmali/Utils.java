@@ -11,12 +11,28 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import desmali.source.processors.Processors;
 import desmali.yaml.LoadConfig;
 
 public class Utils {
 
 	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
+
+	private static final ObjectMapper MAPPER = new ObjectMapper();
+
+	public static String toString(Object obj) throws JsonProcessingException {
+
+		MAPPER.findAndRegisterModules();
+
+		MAPPER.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+
+		return MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(obj);
+
+	}
 
 	public static Matcher match(final String line, final Pattern pattern) {
 		Matcher matcher = pattern.matcher(line);
