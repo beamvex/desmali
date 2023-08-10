@@ -37,13 +37,15 @@ public class ArrangeBlocks implements DataProcessor {
 
 					LOGGER.info(sb.toString());
 
-					Map<String, Integer> labels = new HashMap<String, Integer>();
+					Map<String, CodeLine> labels = new HashMap<String, CodeLine>();
+
+					Map<String, Integer> targets = new HashMap<String, Integer>();
 
 					for (CodeLine cl2 : atype.getLines()) {
 
 						if (cl2.getAttributes().get("label") != null) {
 							String label = (String) cl2.getAttributes().get("label");
-							labels.put(label, labels.getOrDefault(label, 0) + 1);
+							labels.put(label, cl2);
 						}
 
 						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
@@ -51,23 +53,40 @@ public class ArrangeBlocks implements DataProcessor {
 						if (byteCode.startsWith("if")) {
 							LOGGER.info(Utils.toString(cl2));
 
+							if (cl2.getAttributes().get("block") != null) {
+								String label = (String) cl2.getAttributes().get("block");
+								targets.put(label, targets.getOrDefault(label, 0) + 1);
+							}
+
 						} else if (byteCode.startsWith("catch")) {
 							LOGGER.info(Utils.toString(cl2));
 
+							if (cl2.getAttributes().get("catchBlock") != null) {
+								String label = (String) cl2.getAttributes().get("catchBlock");
+								targets.put(label, targets.getOrDefault(label, 0) + 1);
+							}
+							
+							String tryStart = (String) cl2.getAttributes().get("tryStart");
+							
+							labels.get(tryStart).setOutput("try {");
+							
+							String tryEnd = (String) cl2.getAttributes().get("tryEnd");
+							
+							labels.get(tryEnd).setOutput("}");
+							
+
 						} else if (byteCode.startsWith("goto")) {
 							LOGGER.info(Utils.toString(cl2));
-
+							if (cl2.getAttributes().get("target") != null) {
+								String label = (String) cl2.getAttributes().get("target");
+								targets.put(label, targets.getOrDefault(label, 0) + 1);
+							}
 						}
 
 					}
 
-					LOGGER.info(Utils.toString(labels));
 
-					if (true) {
-						throw new ProcessorException("found a method");
-					} else {
-						return true;
-					}
+					return true;
 
 				}
 

@@ -26,8 +26,10 @@ import ${import};
     ) {
         <#if method.lines??>
         <#list method.lines as line>
-        // ${line.line}
-
+        <#-- // ${line.line} -->
+        <#if line.output??>
+        ${line.output}
+        </#if>
         </#list>
         </#if>
     }
