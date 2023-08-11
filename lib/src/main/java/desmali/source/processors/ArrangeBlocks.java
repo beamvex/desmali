@@ -65,15 +65,23 @@ public class ArrangeBlocks implements DataProcessor {
 								String label = (String) cl2.getAttributes().get("catchBlock");
 								targets.put(label, targets.getOrDefault(label, 0) + 1);
 							}
-							
+
 							String tryStart = (String) cl2.getAttributes().get("tryStart");
-							
+
 							labels.get(tryStart).setOutput("try {");
-							
+
 							String tryEnd = (String) cl2.getAttributes().get("tryEnd");
-							
-							labels.get(tryEnd).setOutput("}");
-							
+
+							String extype = (String) cl2.getAttributes().get("exceptionType");
+
+							StringBuilder sbCatch = new StringBuilder();
+
+							if (byteCode.equals("catch")) {
+								sbCatch.append("} catch (").append(extype).append(" e) {");
+							} else if (byteCode.equals("catchall")) {
+								sbCatch.append("} finally {");
+							}
+							labels.get(tryEnd).setOutput(sbCatch.toString());
 
 						} else if (byteCode.startsWith("goto")) {
 							LOGGER.info(Utils.toString(cl2));
@@ -84,7 +92,6 @@ public class ArrangeBlocks implements DataProcessor {
 						}
 
 					}
-
 
 					return true;
 
