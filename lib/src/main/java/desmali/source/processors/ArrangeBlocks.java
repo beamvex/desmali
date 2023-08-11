@@ -46,6 +46,8 @@ public class ArrangeBlocks implements DataProcessor {
 						if (cl2.getAttributes().get("label") != null) {
 							String label = (String) cl2.getAttributes().get("label");
 							labels.put(label, cl2);
+
+							cl2.setOutput(label + ":");
 						}
 
 						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
@@ -75,20 +77,23 @@ public class ArrangeBlocks implements DataProcessor {
 							StringBuilder sbCatch = new StringBuilder();
 
 							if (byteCode.equals("catch")) {
-								sbCatch.append("} catch (").append(extype).append(" e) {\n");
+								sbCatch.append("catch (").append(extype).append(" e) {\n");
 							} else if (byteCode.equals("catchall")) {
-								sbCatch.append("} finally {\n");
+								sbCatch.append("finally {\n");
 							}
-							sbCatch.append("\t\tgoto ").append(label).append(";\r");
-							sbCatch.append("\t}\n");
-							labels.get(tryEnd).setOutput(sbCatch.toString());
+							sbCatch.append("\t\t\tgoto ").append(label).append(";\r");
+							sbCatch.append("\t\t}\n");
+							labels.get(tryEnd).setOutput("}");
+							cl2.setOutput(sbCatch.toString());
 
 						} else if (byteCode.startsWith("goto")) {
 							LOGGER.info(Utils.toString(cl2));
-							if (cl2.getAttributes().get("target") != null) {
-								String label = (String) cl2.getAttributes().get("target");
-								targets.put(label, targets.getOrDefault(label, 0) + 1);
-							}
+
+							String label = (String) cl2.getAttributes().get("target");
+							targets.put(label, targets.getOrDefault(label, 0) + 1);
+
+							cl2.setOutput("goto " + label + ";");
+
 						}
 
 					}
