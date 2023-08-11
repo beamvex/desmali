@@ -5,3 +5,5 @@
     DataProcessors:
       - StrSub:
           format: "final Map<String, Object> ___REGISTERS = new HashMap<String, Object>(${locals});"
+
+- include: bytecodes/if.yaml

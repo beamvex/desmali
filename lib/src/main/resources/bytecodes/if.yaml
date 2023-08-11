@@ -1,0 +1,10 @@
+- ByteCode:
+    comment: if
+    byteCodes:
+      - if-nez
+    DataProcessors:
+      - StrSub:
+          format: |
+            if () {
+
+                    }
