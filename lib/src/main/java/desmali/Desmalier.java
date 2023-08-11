@@ -88,7 +88,7 @@ public class Desmalier {
 		} catch (ProcessorException pe) {
 			LOGGER.severe(pe.getLocalizedMessage());
 		} catch (Throwable t) {
-			LOGGER.log(Level.SEVERE, t.getLocalizedMessage(), t);
+			LOGGER.log(Level.SEVERE, t.getMessage(), t);
 		}
 	}
 

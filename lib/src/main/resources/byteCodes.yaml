@@ -3,4 +3,5 @@
     byteCodes:
       - locals
     DataProcessors:
-      - OK:
+      - StrSub:
+          format: "final Map<String, Object> ___REGISTERS = new HashMap<String, Object>(${locals});"
