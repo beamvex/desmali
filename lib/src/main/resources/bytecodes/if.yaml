@@ -5,6 +5,17 @@
     DataProcessors:
       - StrSub:
           format: |
-            if (false) {
+            if (${register} != null) {
+              // goto ##################################${block}
+                    }
 
+- ByteCode:
+    comment: if
+    byteCodes:
+      - if-eqz
+    DataProcessors:
+      - StrSub:
+          format: |
+            if (${register} == null) {
+              // goto ##################################${block}
                     }
