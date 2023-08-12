@@ -2,6 +2,7 @@
     comment: iputs
     byteCodes:
       - iput-object
+      - iput-boolean
     DataProcessors:
       - SetAttribute:
           fromVariable: register

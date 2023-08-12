@@ -21,11 +21,11 @@
       - const-string
     DataProcessors:
       - StrSub:
+          format: // ${register} = "${value}";
+      - StrSub:
           variable: value
           format: '"${value}"'
       - SetAttribute:
           toVariable: register
           fromVariable: value
           parent: true
-      - StrSub:
-          format: // ${register} = "${value}";
