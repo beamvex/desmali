@@ -9,6 +9,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 import desmali.Utils;
 import desmali.source.processors.model.BaseObject;
+import desmali.source.processors.model.Clazz;
+import desmali.source.processors.model.ClazzName;
 import desmali.source.processors.model.CodeLine;
 import desmali.source.processors.model.LinesObject;
 
@@ -21,7 +23,7 @@ public class ArrangeBlocks implements DataProcessor {
 
 		try {
 			LinesObject atype = (LinesObject) data;
-
+			Clazz root = atype.getRoot();
 			if (atype.getLines() == null) {
 				return true;
 			}
@@ -49,7 +51,7 @@ public class ArrangeBlocks implements DataProcessor {
 							cl2.putAttribute("label", label, false);
 							labels.put(label, cl2);
 
-							cl2.setOutput(label + ":");
+							cl2.setOutput("// ##################################" + label + ":");
 						}
 
 						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
@@ -86,16 +88,26 @@ public class ArrangeBlocks implements DataProcessor {
 							tryEnd = tryEnd.replace("_", "");
 							cl2.putAttribute("tryEnd", tryEnd, false);
 
-							String extype = (String) cl2.getAttributes().get("exceptionType");
-
 							StringBuilder sbCatch = new StringBuilder();
 
 							if (byteCode.equals("catch")) {
+
+								String extype = (String) cl2.getAttributes().get("exceptionType");
+
+								ClazzName name = new ClazzName(extype);
+
+								if (!name.isLangType()) {
+									root.putAttribute("imports", name.getFullClazzName(), true);
+								}
+								extype = name.getClazzName();
+
+								cl2.putAttribute("exceptionType", extype, false);
+
 								sbCatch.append("catch (").append(extype).append(" e) {\n");
 							} else if (byteCode.equals("catchall")) {
 								sbCatch.append("finally {\n");
 							}
-							sbCatch.append("// goto ").append(label).append(";\r");
+							sbCatch.append("// goto ##################################").append(label).append(";\r");
 							sbCatch.append("}\n");
 							labels.get(tryEnd).setOutput("}");
 							cl2.setOutput(sbCatch.toString());
@@ -108,7 +120,7 @@ public class ArrangeBlocks implements DataProcessor {
 							cl2.putAttribute("target", label, false);
 							targets.put(label, targets.getOrDefault(label, 0) + 1);
 
-							cl2.setOutput("// goto " + label + ";");
+							cl2.setOutput("// goto ##################################" + label + ";");
 
 						}
 
