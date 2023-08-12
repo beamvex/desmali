@@ -3,6 +3,8 @@ package desmali.source.processors;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 
+import org.apache.commons.lang3.StringUtils;
+
 import desmali.Utils;
 import desmali.source.processors.model.AttributeObject;
 import desmali.source.processors.model.BaseObject;
@@ -26,20 +28,24 @@ public class TypeFixer implements DataProcessor {
 		Clazz root = atype.getRoot();
 		String type = (String) atype.getAttributes().getOrDefault(typeName, "");
 
-		String fixedType = Utils.fixIntrinsicType(type);
+		if (StringUtils.isNotEmpty(type)) {
 
-		if (fixedType.equals(type)) {
+			String fixedType = Utils.fixIntrinsicType(type);
 
-			ClazzName name = new ClazzName(fixedType);
+			if (fixedType.equals(type)) {
 
-			if (!name.isLangType()) {
-				root.putAttribute("imports", name.getFullClazzName(), true);
+				ClazzName name = new ClazzName(fixedType);
+
+				if (!name.isLangType()) {
+					root.putAttribute("imports", name.getFullClazzName(), true);
+				}
+				fixedType = name.getClazzName();
+
 			}
-			fixedType = name.getClazzName();
+
+			atype.putAttribute(typeName, fixedType, false);
 
 		}
-
-		atype.putAttribute(typeName, fixedType, false);
 
 		return true;
 	}

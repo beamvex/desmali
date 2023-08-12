@@ -1,22 +1,24 @@
 DataProcessors:
-    - PackageName:
-    - ExtendsAndImplements:
-    - ClazzFields:
-          DataProcessors:
-              - TypeFixer:
-                    typeName: type
-    - ClazzMethods:
-          DataProcessors:
-              - TypeFixer:
-                    typeName: type
-              - ParamFixer:
-                    paramsName: params
-                    outParams: paramsList
-              - ArrangeBlocks:
-              - MethodBody:
-                    DataProcessors:
-                        - include: byteCodes.yaml
-                        - OK:
+      - PackageName:
+      - ExtendsAndImplements:
+      - ClazzFields:
+              DataProcessors:
+                    - TypeFixer:
+                            typeName: type
+      - ClazzMethods:
+              DataProcessors:
+                    - Constructors:
+                    - Modifiers:
+                    - TypeFixer:
+                            typeName: type
+                    - ParamFixer:
+                            paramsName: params
+                            outParams: paramsList
+                    - ArrangeBlocks:
+                    - MethodBody:
+                            DataProcessors:
+                                  - include: byteCodes.yaml
+                                  - OK:
 
-    - MakeSet:
-          attribute: imports
+      - MakeSet:
+              attribute: imports
