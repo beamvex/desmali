@@ -75,9 +75,6 @@ public class Desmalier {
 			} else if (LoadConfig.getBoolean("CleanOutput")) {
 				FileUtils.deleteDirectory(outdir);
 
-				// executeBashCommand("rm -rf outdir");
-
-				// outdir.mkdirs();
 			}
 
 			TreeWalker.walkFileTreeAndSearch(System.getProperty("user.dir") + LoadConfig.getString("SourceDir"),
