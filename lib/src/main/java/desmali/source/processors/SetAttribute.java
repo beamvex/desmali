@@ -18,6 +18,8 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 	private final String value;
 	private final boolean parent;
 	private final boolean root;
+	private final boolean fromParent;
+	private final boolean fromRoot;
 	private final String fromVariable;
 	private final String toVariable;
 
@@ -35,6 +37,8 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 		this.line = BooleanUtils.isTrue((Boolean) params.get("line"));
 		this.parent = BooleanUtils.isTrue((Boolean) params.get("parent"));
 		this.root = BooleanUtils.isTrue((Boolean) params.get("root"));
+		this.fromParent = BooleanUtils.isTrue((Boolean) params.get("fromParent"));
+		this.fromRoot = BooleanUtils.isTrue((Boolean) params.get("fromRoot"));
 	}
 
 	@Override
@@ -51,6 +55,12 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 
 		Object variableName = current.getAttributes().getOrDefault(toVariable, variable);
 		Object saveValue = current.getAttributes().getOrDefault(fromVariable, value);
+		
+		if (fromParent) {
+			saveValue = ((AttributeObject) current.getParent()).getAttributes().getOrDefault(fromVariable, value);
+		} else if(fromRoot) {
+			saveValue = ((AttributeObject) current.getRoot()).getAttributes().getOrDefault(fromVariable, value);
+		}
 		
 		if (parent) {
 			current = (AttributeObject) current.getParent();

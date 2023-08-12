@@ -3,5 +3,9 @@
     byteCodes:
       - iput-object
     DataProcessors:
+      - SetAttribute:
+          fromVariable: register
+          variable: value
+          parent: true
       - StrSub:
           format: ${instance}.${targetField} = ${value};
