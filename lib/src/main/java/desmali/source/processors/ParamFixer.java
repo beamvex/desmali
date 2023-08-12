@@ -39,7 +39,7 @@ public class ParamFixer implements DataProcessor {
 		if (StringUtils.isNotEmpty(params)) {
 			LOGGER.log(Level.FINEST, "Parameters: {0}", params);
 
-			int pi = 0;
+			int pi = 1;
 			Map<String, String> outParamMap = new HashMap<String, String>();
 
 			String currentParam = null;

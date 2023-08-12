@@ -19,9 +19,8 @@ DataProcessors:
             DataProcessors:
               - Compare:
                   comparison: EQ
-                  valueRight: "true"
-                  variableLeft: isConstructor
-                  parentLeft: true
+                  valueRight: p0
+                  variableLeft: instance
                   DataProcessors:
                     - SetAttribute:
                         variable: instance
