@@ -10,3 +10,19 @@
           fromParent: true
       - StrSub:
           format: ${instance}.${targetField} = ${value};
+
+- ByteCode:
+    comment: iputs
+    byteCodes:
+      - iget-object
+
+    DataProcessors:
+      - StrSub:
+          format: // ${register} = ${instance}.${targetField};
+      - StrSub:
+          variable: value
+          format: ${instance}.${targetField}
+      - SetAttribute:
+          toVariable: register
+          fromVariable: value
+          parent: true

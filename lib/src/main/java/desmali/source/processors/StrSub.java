@@ -19,6 +19,7 @@ public class StrSub extends DataProcessors implements DataProcessor {
 
 	private final String formatStr;
 	private final String variable;
+	private final String toVariable;
 
 	public StrSub(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
@@ -26,6 +27,7 @@ public class StrSub extends DataProcessors implements DataProcessor {
 		super(params);
 		formatStr = (String) params.get("format");
 		variable = (String) params.get("variable");
+		toVariable = (String) params.get("toVariable");
 	}
 
 	@Override
@@ -47,8 +49,14 @@ public class StrSub extends DataProcessors implements DataProcessor {
 
 		StringSubstitutor sub = new StringSubstitutor(atype.getAttributes());
 
-		if (StringUtils.isNotEmpty(variable)) {
-			atype.putAttribute(variable, sub.replace(formatStr), false);
+		String saveVar = variable;
+		
+		if (StringUtils.isNotEmpty(toVariable)) {
+			saveVar = (String) atype.getAttributes().get(toVariable);
+		}
+		
+		if (StringUtils.isNotEmpty(saveVar)) {
+			atype.putAttribute(saveVar, sub.replace(formatStr), false);
 		} else {
 			atype.setOutput(sub.replace(formatStr));
 		}
