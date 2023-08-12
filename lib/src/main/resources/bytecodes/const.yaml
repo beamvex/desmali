@@ -20,6 +20,9 @@
     byteCodes:
       - const-string
     DataProcessors:
+      - StrSub:
+          variable: value
+          format: '"${value}"'
       - SetAttribute:
           toVariable: register
           fromVariable: value

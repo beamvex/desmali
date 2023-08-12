@@ -6,6 +6,6 @@
       - SetAttribute:
           fromVariable: register
           variable: value
-          parent: true
+          fromParent: true
       - StrSub:
           format: ${instance}.${targetField} = ${value};

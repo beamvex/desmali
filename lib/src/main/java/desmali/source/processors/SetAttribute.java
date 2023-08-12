@@ -57,9 +57,9 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 		Object saveValue = current.getAttributes().getOrDefault(fromVariable, value);
 		
 		if (fromParent) {
-			saveValue = ((AttributeObject) current.getParent()).getAttributes().getOrDefault(fromVariable, value);
+			saveValue = ((AttributeObject) current.getParent()).getAttributes().getOrDefault(saveValue, value);
 		} else if(fromRoot) {
-			saveValue = ((AttributeObject) current.getRoot()).getAttributes().getOrDefault(fromVariable, value);
+			saveValue = ((AttributeObject) current.getRoot()).getAttributes().getOrDefault(saveValue, value);
 		}
 		
 		if (parent) {

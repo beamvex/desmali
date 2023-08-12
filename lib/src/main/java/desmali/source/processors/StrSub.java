@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringSubstitutor;
 
 import desmali.source.processors.model.AttributeObject;
@@ -17,12 +18,14 @@ public class StrSub extends DataProcessors implements DataProcessor {
 	private static Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());
 
 	private final String formatStr;
+	private final String variable;
 
 	public StrSub(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
 			InvocationTargetException, NoSuchMethodException, SecurityException {
 		super(params);
 		formatStr = (String) params.get("format");
+		variable = (String) params.get("variable");
 	}
 
 	@Override
@@ -44,9 +47,12 @@ public class StrSub extends DataProcessors implements DataProcessor {
 
 		StringSubstitutor sub = new StringSubstitutor(atype.getAttributes());
 
-		atype.setOutput(sub.replace(formatStr));
-
-		return false;
+		if (StringUtils.isNotEmpty(variable)) {
+			atype.putAttribute(variable, sub.replace(formatStr), false);
+		} else {
+			atype.setOutput(sub.replace(formatStr));
+		}
+		return true;
 	}
 
 }
