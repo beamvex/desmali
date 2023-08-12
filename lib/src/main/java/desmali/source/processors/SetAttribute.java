@@ -45,6 +45,12 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 	public boolean processData(BaseObject data) {
 		AttributeObject current = (AttributeObject) data;
 
+		if (parent) {
+			current = (AttributeObject) current.getParent();
+		} else if(root) {
+			current = current.getRoot();
+		}
+		
 		current.putAttribute(variable, value, array);
 
 		return true;

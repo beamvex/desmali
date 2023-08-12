@@ -8,6 +8,7 @@ import java.util.logging.Logger;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
 
+import desmali.source.processors.model.AttributeObject;
 import desmali.source.processors.model.BaseObject;
 import desmali.source.processors.model.CodeLine;
 
@@ -50,10 +51,25 @@ public class Compare extends DataProcessors implements DataProcessor {
 	public boolean processData(BaseObject data) {
 
 		CodeLine atype = (CodeLine) data;
+		
+		AttributeObject attrLeft = atype;
+		AttributeObject attrRight = atype;
+		
+		if (parentLeft) {
+			attrLeft = (AttributeObject) atype.getParent();
+		} else if(rootLeft) {
+			attrLeft = atype.getRoot();
+		}
+		
+		if (parentRight) {
+			attrRight = (AttributeObject) atype.getParent();
+		} else if(rootRight) {
+			attrRight = atype.getRoot();
+		}
 
-		String left = (String) atype.getAttributes().getOrDefault(variableLeft, valueLeft);
+		String left = (String) attrLeft.getAttributes().getOrDefault(variableLeft, valueLeft);
 
-		String right = (String) atype.getAttributes().getOrDefault(variableRight, valueRight);
+		String right = (String) attrRight.getAttributes().getOrDefault(variableRight, valueRight);
 
 		boolean isTrue = false;
 
