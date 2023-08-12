@@ -16,6 +16,8 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 	private final Boolean array;
 	private final Boolean line;
 	private final String value;
+	private final boolean parent;
+	private final boolean root;
 
 	public SetAttribute(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
@@ -27,6 +29,8 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 
 		this.array = BooleanUtils.isTrue((Boolean) params.get("array"));
 		this.line = BooleanUtils.isTrue((Boolean) params.get("line"));
+		this.parent = BooleanUtils.isTrue((Boolean) params.get("parent"));
+		this.root = BooleanUtils.isTrue((Boolean) params.get("root"));
 	}
 
 	@Override

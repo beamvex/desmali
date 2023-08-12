@@ -4,7 +4,7 @@
       - locals
     DataProcessors:
       - StrSub:
-          format: "final Map<String, Object> ___REGISTERS = new HashMap<String, Object>(${locals});"
+          format: "// locals ${locals};"
 
 - include: bytecodes/if.yaml
 - include: bytecodes/const.yaml
