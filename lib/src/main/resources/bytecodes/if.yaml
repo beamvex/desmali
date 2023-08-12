@@ -3,6 +3,10 @@
     byteCodes:
       - if-nez
     DataProcessors:
+      - SetAttribute:
+          fromVariable: register
+          variable: clause
+          fromParent: true
       - StrSub:
           format: |
             if (${register} != null) {
@@ -14,6 +18,10 @@
     byteCodes:
       - if-eqz
     DataProcessors:
+      - SetAttribute:
+          fromVariable: register
+          variable: clause
+          fromParent: true
       - StrSub:
           format: |
             if (${register} == null) {

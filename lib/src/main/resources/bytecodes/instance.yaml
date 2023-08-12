@@ -9,7 +9,7 @@
           variable: value
           fromParent: true
       - StrSub:
-          format: ${instance}.${targetField} = ${value};
+          format: ${instance}.${targetField} = ${register};
 
 - ByteCode:
     comment: iputs
@@ -18,7 +18,7 @@
 
     DataProcessors:
       - StrSub:
-          format: // ${register} = ${instance}.${targetField};
+          format: ${register} = ${instance}.${targetField};
       - StrSub:
           variable: value
           format: ${instance}.${targetField}

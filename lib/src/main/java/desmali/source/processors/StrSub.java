@@ -48,6 +48,8 @@ public class StrSub extends DataProcessors implements DataProcessor {
 		}
 
 		StringSubstitutor sub = new StringSubstitutor(atype.getAttributes());
+		
+		sub.setEnableSubstitutionInVariables(true);
 
 		String saveVar = variable;
 		

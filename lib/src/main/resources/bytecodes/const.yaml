@@ -13,7 +13,7 @@
                 value: "null"
                 parent: true
             - StrSub:
-                format: // ${register} = null;
+                format: ${register} = null;
 
 - ByteCode:
     comment: consts
@@ -21,7 +21,7 @@
       - const-string
     DataProcessors:
       - StrSub:
-          format: // ${register} = "${value}";
+          format: ${register} = "${value}";
       - StrSub:
           variable: value
           format: '"${value}"'
