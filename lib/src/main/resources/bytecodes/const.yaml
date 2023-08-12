@@ -1,0 +1,20 @@
+- ByteCode:
+    comment: consts
+    byteCodes:
+      - const/4
+    DataProcessors:
+      - Compare:
+          comparison: EQ
+          valueRight: "0x0"
+          variableLeft: value
+          DataProcessors:
+            - StrSub:
+                format: ___REGISTERS.remove("${register}");
+
+- ByteCode:
+    comment: consts
+    byteCodes:
+      - const-string
+    DataProcessors:
+      - StrSub:
+          format: ___REGISTERS.put("${register}", "${value}");

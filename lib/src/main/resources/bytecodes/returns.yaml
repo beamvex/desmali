@@ -1,0 +1,7 @@
+- ByteCode:
+    comment: returns
+    byteCodes:
+      - return-void
+    DataProcessors:
+      - StrSub:
+          format: return;
