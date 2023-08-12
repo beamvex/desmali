@@ -3,10 +3,12 @@ package desmali.source.processors;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.logging.Logger;
 
 import org.apache.commons.text.StringSubstitutor;
 
+import desmali.source.processors.model.AttributeObject;
 import desmali.source.processors.model.BaseObject;
 import desmali.source.processors.model.CodeLine;
 
@@ -27,7 +29,11 @@ public class StrSub extends DataProcessors implements DataProcessor {
 	public boolean processData(BaseObject data) {
 
 		CodeLine atype = (CodeLine) data;
-
+		
+		Map<String, Object> attrs = atype.getAttributes();
+		attrs.put("parent", ((AttributeObject) atype.getParent()).getAttributes());
+		attrs.put("root", atype.getRoot().getAttributes());
+		
 		for (DataProcessor processor : getDataProcessors()) {
 
 			if (!processor.processData(data)) {

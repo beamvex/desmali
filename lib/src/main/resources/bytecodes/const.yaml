@@ -8,13 +8,21 @@
           valueRight: "0x0"
           variableLeft: value
           DataProcessors:
+            - SetAttribute:
+                toVariable: register
+                value: "null"
+                parent: true
             - StrSub:
-                format: ___REGISTERS.remove("${register}");
+                format: // ${register} = null;
 
 - ByteCode:
     comment: consts
     byteCodes:
       - const-string
     DataProcessors:
+      - SetAttribute:
+          toVariable: register
+          fromVariable: value
+          parent: true
       - StrSub:
-          format: ___REGISTERS.put("${register}", "${value}");
+          format: // ${register} = "${value}";

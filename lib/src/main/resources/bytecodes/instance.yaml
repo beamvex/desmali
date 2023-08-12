@@ -1,0 +1,7 @@
+- ByteCode:
+    comment: iputs
+    byteCodes:
+      - iput-object
+    DataProcessors:
+      - StrSub:
+          format: ${instance}.${targetField} = ${value};

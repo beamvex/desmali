@@ -18,12 +18,16 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 	private final String value;
 	private final boolean parent;
 	private final boolean root;
+	private final String fromVariable;
+	private final String toVariable;
 
 	public SetAttribute(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
 			InvocationTargetException, NoSuchMethodException, SecurityException {
 		this.variable = (String) params.get("variable");
 		this.index = (Integer) params.get("fromIndex");
+		this.fromVariable = (String) params.get("fromVariable");
+		this.toVariable = (String) params.get("toVariable");
 
 		this.value = (String) params.get("value");
 
@@ -45,13 +49,16 @@ public class SetAttribute implements MatchProcessor, DataProcessor {
 	public boolean processData(BaseObject data) {
 		AttributeObject current = (AttributeObject) data;
 
+		Object variableName = current.getAttributes().getOrDefault(toVariable, variable);
+		Object saveValue = current.getAttributes().getOrDefault(fromVariable, value);
+		
 		if (parent) {
 			current = (AttributeObject) current.getParent();
 		} else if(root) {
 			current = current.getRoot();
 		}
 		
-		current.putAttribute(variable, value, array);
+		current.putAttribute((String) variableName, saveValue, array);
 
 		return true;
 	}

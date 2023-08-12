@@ -10,7 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import desmali.source.processors.model.AttributeObject;
 import desmali.source.processors.model.BaseObject;
-import desmali.source.processors.model.CodeLine;
+import desmali.source.processors.model.AttributeObject;
 
 public class Compare extends DataProcessors implements DataProcessor {
 
@@ -50,7 +50,7 @@ public class Compare extends DataProcessors implements DataProcessor {
 	@Override
 	public boolean processData(BaseObject data) {
 
-		CodeLine atype = (CodeLine) data;
+		AttributeObject atype = (AttributeObject) data;
 		
 		AttributeObject attrLeft = atype;
 		AttributeObject attrRight = atype;
