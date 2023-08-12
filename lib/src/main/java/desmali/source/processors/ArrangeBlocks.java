@@ -45,6 +45,8 @@ public class ArrangeBlocks implements DataProcessor {
 
 						if (cl2.getAttributes().get("label") != null) {
 							String label = (String) cl2.getAttributes().get("label");
+							label = label.replace("_", "");
+							cl2.putAttribute("label", label, false);
 							labels.put(label, cl2);
 
 							cl2.setOutput(label + ":");
@@ -57,6 +59,9 @@ public class ArrangeBlocks implements DataProcessor {
 
 							if (cl2.getAttributes().get("block") != null) {
 								String label = (String) cl2.getAttributes().get("block");
+								label = label.replace("_", "");
+								cl2.putAttribute("block", label, false);
+
 								targets.put(label, targets.getOrDefault(label, 0) + 1);
 							}
 
@@ -64,13 +69,22 @@ public class ArrangeBlocks implements DataProcessor {
 							LOGGER.info(Utils.toString(cl2));
 
 							String label = (String) cl2.getAttributes().get("catchBlock");
+							label = label.replace("_", "");
+							cl2.putAttribute("catchBlock", label, false);
+
 							targets.put(label, targets.getOrDefault(label, 0) + 1);
 
 							String tryStart = (String) cl2.getAttributes().get("tryStart");
 
+							tryStart = tryStart.replace("_", "");
+							cl2.putAttribute("tryStart", tryStart, false);
+
 							labels.get(tryStart).setOutput("try {");
 
 							String tryEnd = (String) cl2.getAttributes().get("tryEnd");
+
+							tryEnd = tryEnd.replace("_", "");
+							cl2.putAttribute("tryEnd", tryEnd, false);
 
 							String extype = (String) cl2.getAttributes().get("exceptionType");
 
@@ -81,8 +95,8 @@ public class ArrangeBlocks implements DataProcessor {
 							} else if (byteCode.equals("catchall")) {
 								sbCatch.append("finally {\n");
 							}
-							sbCatch.append("\t\t\tgoto ").append(label).append(";\r");
-							sbCatch.append("\t\t}\n");
+							sbCatch.append("// goto ").append(label).append(";\r");
+							sbCatch.append("}\n");
 							labels.get(tryEnd).setOutput("}");
 							cl2.setOutput(sbCatch.toString());
 
@@ -90,9 +104,11 @@ public class ArrangeBlocks implements DataProcessor {
 							LOGGER.info(Utils.toString(cl2));
 
 							String label = (String) cl2.getAttributes().get("target");
+							label = label.replace("_", "");
+							cl2.putAttribute("target", label, false);
 							targets.put(label, targets.getOrDefault(label, 0) + 1);
 
-							cl2.setOutput("goto " + label + ";");
+							cl2.setOutput("// goto " + label + ";");
 
 						}
 
