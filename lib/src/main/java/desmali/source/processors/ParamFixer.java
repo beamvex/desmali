@@ -2,7 +2,9 @@ package desmali.source.processors;
 
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,7 +21,7 @@ public class ParamFixer implements DataProcessor {
 
 	private final String paramsName;
 	private final String outParams;
-	
+
 	public ParamFixer(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
 			InvocationTargetException, NoSuchMethodException, SecurityException {
@@ -33,9 +35,12 @@ public class ParamFixer implements DataProcessor {
 		AttributeObject atype = (AttributeObject) data;
 		Clazz root = atype.getRoot();
 		String params = (String) atype.getAttributes().getOrDefault(paramsName, "");
-		
+
 		if (StringUtils.isNotEmpty(params)) {
 			LOGGER.log(Level.FINEST, "Parameters: {0}", params);
+
+			int pi = 0;
+			Map<String, String> outParamMap = new HashMap<String, String>();
 
 			String currentParam = null;
 			boolean isArray = false;
@@ -49,29 +54,32 @@ public class ParamFixer implements DataProcessor {
 					} else {
 						currentParam = "" + c;
 						ClazzName name = new ClazzName(currentParam);
-						
-						atype.putAttribute(outParams, name.getClazzName(), true);
-						
+
+						outParamMap.put("p" + pi, name.getClazzName());
+						pi++;
+
 						currentParam = null;
 						isArray = false;
 					}
 				} else if (c == ';') {
-					
+
 					ClazzName name = new ClazzName(currentParam);
-					
-					root.putAttribute("imports", name.getFullClazzName(), true);
-					atype.putAttribute(outParams, name.getClazzName(), true);
-					
+
+					if (!name.isLangType()) {
+						root.putAttribute("imports", name.getFullClazzName(), true);
+					}
+
+					outParamMap.put("p" + pi, name.getClazzName());
+					pi++;
+
 					currentParam = null;
 					isArray = false;
 				} else {
 					currentParam += c;
 				}
 			}
-
+			atype.putAttribute(outParams, outParamMap, false);
 		}
-		
-		
 
 		return true;
 	}

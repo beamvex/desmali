@@ -11,4 +11,4 @@
           valueRight: "<init>"
           DataProcessors:
             - StrSub:
-                format: super();
+                format: super(); // ${registerParameters}

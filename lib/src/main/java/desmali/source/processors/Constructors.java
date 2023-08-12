@@ -24,6 +24,8 @@ public class Constructors implements DataProcessor {
 		if (modifiers.contains("constructor")) {
 			modifiers = modifiers.replace("constructor", "");
 
+			atype.putAttribute("isConstructor", true, false);
+
 			atype.putAttribute("modifiers", modifiers, false);
 			atype.getAttributes().put("type", "");
 
