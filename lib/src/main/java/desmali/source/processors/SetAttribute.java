@@ -7,19 +7,24 @@ import org.apache.commons.lang3.BooleanUtils;
 
 import desmali.source.processors.cache.ProcessorCache;
 import desmali.source.processors.model.AttributeObject;
+import desmali.source.processors.model.BaseObject;
 
-public class SetAttribute implements MatchProcessor {
+public class SetAttribute implements MatchProcessor, DataProcessor {
 
 	private final String variable;
 	private final Integer index;
 	private final Boolean array;
 	private final Boolean line;
+	private final String value;
 
 	public SetAttribute(LinkedHashMap<String, Object> params)
 			throws ClassNotFoundException, InstantiationException, IllegalAccessException, IllegalArgumentException,
 			InvocationTargetException, NoSuchMethodException, SecurityException {
 		this.variable = (String) params.get("variable");
 		this.index = (Integer) params.get("fromIndex");
+
+		this.value = (String) params.get("value");
+
 		this.array = BooleanUtils.isTrue((Boolean) params.get("array"));
 		this.line = BooleanUtils.isTrue((Boolean) params.get("line"));
 	}
@@ -30,6 +35,15 @@ public class SetAttribute implements MatchProcessor {
 		AttributeObject currentObject = (AttributeObject) ProcessorCache.get(ObjectRef);
 		currentObject.putAttribute(variable, matches[index], array);
 		return matches;
+	}
+
+	@Override
+	public boolean processData(BaseObject data) {
+		AttributeObject current = (AttributeObject) data;
+
+		current.putAttribute(variable, value, array);
+
+		return true;
 	}
 
 }
