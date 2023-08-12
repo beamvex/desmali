@@ -1,0 +1,7 @@
+- ByteCode:
+    comment: invoke super
+    byteCodes:
+      - invoke-direct
+    DataProcessors:
+      - StrSub:
+          format: ${objectType}();

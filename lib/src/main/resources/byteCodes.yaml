@@ -10,3 +10,5 @@
 - include: bytecodes/const.yaml
 
 - include: bytecodes/returns.yaml
+
+- include: bytecodes/invoke.yaml
