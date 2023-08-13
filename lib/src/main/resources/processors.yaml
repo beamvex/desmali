@@ -1,19 +1,20 @@
 Processors:
-      - Reset:
-      - LineProcessors:
-              - include: nopAndComments.yaml
-              - include: classes.yaml
-              - include: annotations.yaml
-              - include: fields.yaml
-              - include: methods.yaml
-              - include: ends.yaml
-              - AddLine:
-                      comment: Add line to current object
-                      include: codeLineProcessors.yaml
+        - Reset:
+        - LineProcessors:
+                  - include: nopAndComments.yaml
+                  - include: classes.yaml
+                  - include: annotations.yaml
+                  - include: fields.yaml
+                  - include: methods.yaml
+                  - include: ends.yaml
+                  - AddLine:
+                            comment: Add line to current object
+                            include: codeLineProcessors.yaml
 
-      - ProcessClassData:
-              include: dataProcessors.yaml
-      - OutputData:
-              comment: Output collected data
-      - OutputFTL:
-      - FormatOutput:
+        - ProcessClassData:
+                  include: dataProcessors.yaml
+        - OutputData:
+                  comment: Output collected data
+        - OutputFTL:
+        - FormatOutput:
+        - FixOutput:
