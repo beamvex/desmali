@@ -20,5 +20,12 @@
     DataProcessors:
       - FixClassNames:
           variable: objectType
+      - Compare:
+          comparison: EQ
+          variableLeft: method
+          valueRight: "<init>"
+          DataProcessors:
+            - StrSub:
+                format: super(); // ${registerParameters}
       - StrSub:
           format: result = ${instance}.${method}(${registerParameters});
