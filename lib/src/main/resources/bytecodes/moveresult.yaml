@@ -5,4 +5,4 @@
       - move-result-object
     DataProcessors:
       - StrSub:
-          format: result = ${toRegister};
+          format: ${toRegister} = result;
