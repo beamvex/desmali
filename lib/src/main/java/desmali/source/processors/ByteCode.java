@@ -4,9 +4,8 @@ import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
-
-import org.apache.commons.lang3.StringUtils;
 
 import desmali.source.processors.model.BaseObject;
 import desmali.source.processors.model.CodeLine;
@@ -32,6 +31,8 @@ public class ByteCode extends DataProcessors implements DataProcessor {
 		Object byteCode = atype.getAttributes().get("byteCode");
 
 		if (byteCodes.contains(byteCode)) {
+
+			LOGGER.log(Level.INFO, "{0} {1} {2}", new Object[] { atype.getLine(), "matches", byteCode });
 
 			for (DataProcessor processor : getDataProcessors()) {
 
