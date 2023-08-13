@@ -1,0 +1,7 @@
+- ByteCode:
+    comment: throws
+    byteCodes:
+      - throw
+    DataProcessors:
+      - StrSub:
+          format: throw ${register};

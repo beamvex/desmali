@@ -11,6 +11,8 @@
 - include: bytecodes/instance.yaml
 
 - include: bytecodes/returns.yaml
+- include: bytecodes/throw.yaml
+
 - include: bytecodes/moveresult.yaml
 
 - include: bytecodes/invoke.yaml
