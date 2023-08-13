@@ -3,8 +3,7 @@
     byteCodes:
       - locals
     DataProcessors:
-      - StrSub:
-          format: "// locals ${locals};"
+      - Locals:
 
 - include: bytecodes/if.yaml
 - include: bytecodes/const.yaml
