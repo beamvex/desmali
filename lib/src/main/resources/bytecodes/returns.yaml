@@ -5,3 +5,11 @@
     DataProcessors:
       - StrSub:
           format: return;
+
+- ByteCode:
+    comment: returns
+    byteCodes:
+      - return-object
+    DataProcessors:
+      - StrSub:
+          format: return ${register};

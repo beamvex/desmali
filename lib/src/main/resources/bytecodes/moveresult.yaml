@@ -6,3 +6,11 @@
     DataProcessors:
       - StrSub:
           format: ${toRegister} = result;
+
+- ByteCode:
+    comment: exceptions
+    byteCodes:
+      - move-exception
+    DataProcessors:
+      - StrSub:
+          format: ${register} = exception;
