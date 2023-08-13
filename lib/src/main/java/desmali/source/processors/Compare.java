@@ -3,6 +3,7 @@ package desmali.source.processors;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.apache.commons.lang3.BooleanUtils;
@@ -10,7 +11,6 @@ import org.apache.commons.lang3.StringUtils;
 
 import desmali.source.processors.model.AttributeObject;
 import desmali.source.processors.model.BaseObject;
-import desmali.source.processors.model.AttributeObject;
 
 public class Compare extends DataProcessors implements DataProcessor {
 
@@ -45,25 +45,38 @@ public class Compare extends DataProcessors implements DataProcessor {
 
 		this.parentRight = BooleanUtils.isTrue((Boolean) params.get("parentRight"));
 		this.rootRight = BooleanUtils.isTrue((Boolean) params.get("rootRight"));
+
+		LOGGER.log(Level.INFO, "variableLeft = {0}", params.get("variableLeft"));
+		LOGGER.log(Level.INFO, "variableRight = {0}", params.get("variableRight"));
+		LOGGER.log(Level.INFO, "valueLeft = {0}", params.get("valueLeft"));
+		LOGGER.log(Level.INFO, "valueRight = {0}", params.get("valueRight"));
+		LOGGER.log(Level.INFO, "comparison = {0}", params.get("comparison"));
+
+		LOGGER.log(Level.INFO, "parentLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("parentLeft")));
+		LOGGER.log(Level.INFO, "rootLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("rootLeft")));
+
+		LOGGER.log(Level.INFO, "parentRight = {0}", BooleanUtils.isTrue((Boolean) params.get("parentRight")));
+		LOGGER.log(Level.INFO, "rootRight = {0}", BooleanUtils.isTrue((Boolean) params.get("rootRight")));
+
 	}
 
 	@Override
 	public boolean processData(BaseObject data) {
 
 		AttributeObject atype = (AttributeObject) data;
-		
+
 		AttributeObject attrLeft = atype;
 		AttributeObject attrRight = atype;
-		
+
 		if (parentLeft) {
 			attrLeft = (AttributeObject) atype.getParent();
-		} else if(rootLeft) {
+		} else if (rootLeft) {
 			attrLeft = atype.getRoot();
 		}
-		
+
 		if (parentRight) {
 			attrRight = (AttributeObject) atype.getParent();
-		} else if(rootRight) {
+		} else if (rootRight) {
 			attrRight = atype.getRoot();
 		}
 
@@ -75,6 +88,7 @@ public class Compare extends DataProcessors implements DataProcessor {
 
 		switch (comparison) {
 		case "EQ":
+			LOGGER.log(Level.INFO, "{0} {1} {2}", new Object[] { left, comparison, right });
 			isTrue = StringUtils.equals(left, right);
 			break;
 		default:
