@@ -88,16 +88,18 @@ public class Compare extends DataProcessors implements DataProcessor {
 
 		LOGGER.log(Level.INFO, "{0} {1} {2}", new Object[] { variableLeft, comparison, variableRight });
 
-		LOGGER.log(Level.INFO, "{0} {1} {2}", new Object[] { left, comparison, right });
+		LOGGER.log(Level.INFO, "{0} {1} {2} {3} {4}",
+				new Object[] { left, comparison, right, left == null, right == null });
 
 		switch (comparison) {
 		case "EQ":
-
 			isTrue = StringUtils.equals(left, right);
 			break;
 		default:
 			isTrue = false;
 		}
+
+		LOGGER.log(Level.INFO, "isTrue: {0}", new Object[] { isTrue });
 
 		if (isTrue) {
 
