@@ -27,6 +27,6 @@
           DataProcessors:
             - StrSub:
                 variable: registerParameters
-                format:
+                format: ""
       - StrSub:
           format: result = ${instance}.${method}(${registerParameters});
