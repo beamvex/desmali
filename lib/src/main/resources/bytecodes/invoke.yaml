@@ -12,3 +12,13 @@
           DataProcessors:
             - StrSub:
                 format: super(); // ${registerParameters}
+
+- ByteCode:
+    comment: invoke super
+    byteCodes:
+      - invoke-virtual
+    DataProcessors:
+      - FixClassNames:
+          variable: objectType
+      - StrSub:
+          format: result = ${instance}.${method}(${registerParameters});
