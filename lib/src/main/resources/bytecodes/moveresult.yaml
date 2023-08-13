@@ -1,0 +1,8 @@
+- ByteCode:
+    comment: results
+    byteCodes:
+      - move-result
+      - move-result-object
+    DataProcessors:
+      - StrSub:
+          format: result = ${toRegister};
