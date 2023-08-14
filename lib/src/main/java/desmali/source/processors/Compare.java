@@ -46,17 +46,17 @@ public class Compare extends DataProcessors implements DataProcessor {
 		this.parentRight = BooleanUtils.isTrue((Boolean) params.get("parentRight"));
 		this.rootRight = BooleanUtils.isTrue((Boolean) params.get("rootRight"));
 
-		LOGGER.log(Level.INFO, "variableLeft = {0}", params.get("variableLeft"));
-		LOGGER.log(Level.INFO, "variableRight = {0}", params.get("variableRight"));
-		LOGGER.log(Level.INFO, "valueLeft = {0}", params.get("valueLeft"));
-		LOGGER.log(Level.INFO, "valueRight = {0}", params.get("valueRight"));
-		LOGGER.log(Level.INFO, "comparison = {0}", params.get("comparison"));
+		LOGGER.log(Level.FINEST, "variableLeft = {0}", params.get("variableLeft"));
+		LOGGER.log(Level.FINEST, "variableRight = {0}", params.get("variableRight"));
+		LOGGER.log(Level.FINEST, "valueLeft = {0}", params.get("valueLeft"));
+		LOGGER.log(Level.FINEST, "valueRight = {0}", params.get("valueRight"));
+		LOGGER.log(Level.FINEST, "comparison = {0}", params.get("comparison"));
 
-		LOGGER.log(Level.INFO, "parentLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("parentLeft")));
-		LOGGER.log(Level.INFO, "rootLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("rootLeft")));
+		LOGGER.log(Level.FINEST, "parentLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("parentLeft")));
+		LOGGER.log(Level.FINEST, "rootLeft = {0}", BooleanUtils.isTrue((Boolean) params.get("rootLeft")));
 
-		LOGGER.log(Level.INFO, "parentRight = {0}", BooleanUtils.isTrue((Boolean) params.get("parentRight")));
-		LOGGER.log(Level.INFO, "rootRight = {0}", BooleanUtils.isTrue((Boolean) params.get("rootRight")));
+		LOGGER.log(Level.FINEST, "parentRight = {0}", BooleanUtils.isTrue((Boolean) params.get("parentRight")));
+		LOGGER.log(Level.FINEST, "rootRight = {0}", BooleanUtils.isTrue((Boolean) params.get("rootRight")));
 
 	}
 

@@ -45,7 +45,7 @@ public class LoadConfig {
 
 		processorsConfig.put("Processors", settings.get("Processors"));
 
-		LOGGER.info(mapper.writeValueAsString(settings));
+		LOGGER.finest(mapper.writeValueAsString(settings));
 
 		Processors.INSTANCE.set(Utils.loadProcessor(Processors.class, processorsConfig));
 

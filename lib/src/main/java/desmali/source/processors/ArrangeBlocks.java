@@ -37,7 +37,7 @@ public class ArrangeBlocks implements DataProcessor {
 						sb.append(cl2.getLine()).append("\n");
 					}
 
-					LOGGER.info(sb.toString());
+					LOGGER.finest(sb.toString());
 
 					Map<String, CodeLine> labels = new HashMap<String, CodeLine>();
 
@@ -57,7 +57,7 @@ public class ArrangeBlocks implements DataProcessor {
 						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
 
 						if (byteCode.startsWith("if")) {
-							LOGGER.info(Utils.toString(cl2));
+							LOGGER.finest(Utils.toString(cl2));
 
 							if (cl2.getAttributes().get("block") != null) {
 								String label = (String) cl2.getAttributes().get("block");
@@ -68,7 +68,7 @@ public class ArrangeBlocks implements DataProcessor {
 							}
 
 						} else if (byteCode.startsWith("catch")) {
-							LOGGER.info(Utils.toString(cl2));
+							LOGGER.finest(Utils.toString(cl2));
 
 							String label = (String) cl2.getAttributes().get("catchBlock");
 							label = label.replace("_", "");
@@ -113,7 +113,7 @@ public class ArrangeBlocks implements DataProcessor {
 							cl2.setOutput(sbCatch.toString());
 
 						} else if (byteCode.startsWith("goto")) {
-							LOGGER.info(Utils.toString(cl2));
+							LOGGER.finest(Utils.toString(cl2));
 
 							String label = (String) cl2.getAttributes().get("target");
 							label = label.replace("_", "");

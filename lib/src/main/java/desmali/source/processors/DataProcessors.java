@@ -25,7 +25,7 @@ public class DataProcessors {
 
 		if (dataProcessors != null) {
 			for (Object processor : dataProcessors) {
-				LOGGER.info(processor.toString());
+				LOGGER.finest(processor.toString());
 				processorList.add(Utils.loadProcessor(DataProcessor.class, processor));
 			}
 		}

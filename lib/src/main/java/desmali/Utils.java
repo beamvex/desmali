@@ -80,7 +80,7 @@ public class Utils {
 		if (processor instanceof HashMap) {
 			HashMap<String, Object> map = (HashMap<String, Object>) processor;
 			for (Entry<String, Object> entry : map.entrySet()) {
-				LOGGER.info(entry.toString());
+				LOGGER.finest(entry.toString());
 				Class<?> clazz = Class.forName(Processors.class.getPackageName() + "." + entry.getKey());
 				if (entry.getValue() != null) {
 					try {

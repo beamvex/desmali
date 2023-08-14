@@ -22,7 +22,7 @@ public class LineProcessors implements Processor {
 		List<LineProcessor> processorList = new ArrayList<LineProcessor>();
 
 		for (Object processor : lineProcessors) {
-			LOGGER.info(processor.toString());
+			LOGGER.finest(processor.toString());
 			processorList.add(Utils.loadProcessor(LineProcessor.class, processor));
 		}
 
