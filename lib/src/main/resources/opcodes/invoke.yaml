@@ -1,255 +1,263 @@
 - RegEx:
-        match: '^(invoke-direct) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "objectType"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    match: '^(invoke-direct) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "objectType"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "instance"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "objectType"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    ruleName: invoke virutal var 1
+    debug: true
+    match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "instance"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "objectType"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-virtual) \{([^,]*), (.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "instance"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "objectType"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 6
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 7
-                      line: true
+    ruleName: invoke virutal var 2
+    debug: true
+    match: '^(invoke-virtual) \{([^,]*), (.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "instance"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "objectType"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 6
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 7
+          line: true
 
 - RegEx:
-        match: '^(invoke-virtual) \{(.*)\}, L(.*);->(.*)\((.*)\)L(.*);$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    ruleName: invoke virutal var 3
+    debug: true
+    match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)L(.*);$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-virtual) \{(.*)\}, \[L(.*);->(.*)\((.*)\)L(.*);$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    ruleName: invoke virutal var 4
+    debug: true
+    match: '^(invoke-virtual) \{([^,]*)\}, \[L(.*);->(.*)\((.*)\)L(.*);$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-static) \{(.*)\}, L(.*);->(.*)\((.*)\)L(.*);$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    match: '^(invoke-static) \{(.*)\}, L(.*);->(.*)\((.*)\)L(.*);$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-static) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    match: '^(invoke-static) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-super) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    match: '^(invoke-super) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
 
 - RegEx:
-        match: '^(invoke-interface) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
-        matchProcess:
-              - SetAttribute:
-                      variable: "byteCode"
-                      fromIndex: 1
-                      line: true
-              - SetAttribute:
-                      variable: "registerParameters"
-                      fromIndex: 2
-                      line: true
-              - SetAttribute:
-                      variable: "interface"
-                      fromIndex: 3
-                      line: true
-              - SetAttribute:
-                      variable: "method"
-                      fromIndex: 4
-                      line: true
-              - SetAttribute:
-                      variable: "parameters"
-                      fromIndex: 5
-                      line: true
-              - SetAttribute:
-                      variable: "type"
-                      fromIndex: 6
-                      line: true
+    match: '^(invoke-interface) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    matchProcess:
+      - SetAttribute:
+          variable: "byteCode"
+          fromIndex: 1
+          line: true
+      - SetAttribute:
+          variable: "registerParameters"
+          fromIndex: 2
+          line: true
+      - SetAttribute:
+          variable: "interface"
+          fromIndex: 3
+          line: true
+      - SetAttribute:
+          variable: "method"
+          fromIndex: 4
+          line: true
+      - SetAttribute:
+          variable: "parameters"
+          fromIndex: 5
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 6
+          line: true
