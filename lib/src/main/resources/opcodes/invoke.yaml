@@ -28,7 +28,7 @@
 
 - RegEx:
     ruleName: invoke virutal var 1
-    debug: true
+    debug: false
     match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)(.*)$'
     matchProcess:
       - SetAttribute:
@@ -58,7 +58,7 @@
 
 - RegEx:
     ruleName: invoke virutal var 2
-    debug: true
+    debug: false
     match: '^(invoke-virtual) \{([^,]*), (.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
     matchProcess:
       - SetAttribute:
@@ -92,7 +92,7 @@
 
 - RegEx:
     ruleName: invoke virutal var 3
-    debug: true
+    debug: false
     match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)L(.*);$'
     matchProcess:
       - SetAttribute:
@@ -122,7 +122,7 @@
 
 - RegEx:
     ruleName: invoke virutal var 4
-    debug: true
+    debug: false
     match: '^(invoke-virtual) \{([^,]*)\}, \[L(.*);->(.*)\((.*)\)L(.*);$'
     matchProcess:
       - SetAttribute:
@@ -207,31 +207,37 @@
           line: true
 
 - RegEx:
-    match: '^(invoke-super) \{(.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+    ruleName: Invoke Super
+    debug: false
+    match: '^(invoke-super) \{([^,]*), (.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
     matchProcess:
       - SetAttribute:
           variable: "byteCode"
           fromIndex: 1
           line: true
       - SetAttribute:
-          variable: "registerParameters"
+          variable: "instance"
           fromIndex: 2
           line: true
       - SetAttribute:
-          variable: "type"
+          variable: "registerParameters"
           fromIndex: 3
           line: true
       - SetAttribute:
-          variable: "method"
+          variable: "objectType"
           fromIndex: 4
           line: true
       - SetAttribute:
-          variable: "parameters"
+          variable: "method"
           fromIndex: 5
           line: true
       - SetAttribute:
-          variable: "type"
+          variable: "parameters"
           fromIndex: 6
+          line: true
+      - SetAttribute:
+          variable: "type"
+          fromIndex: 7
           line: true
 
 - RegEx:

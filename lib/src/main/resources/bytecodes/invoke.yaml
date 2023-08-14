@@ -1,5 +1,5 @@
 - ByteCode:
-    comment: invoke super
+    comment: invoke direct super
     byteCodes:
       - invoke-direct
     DataProcessors:
@@ -15,6 +15,16 @@
 
 - ByteCode:
     comment: invoke super
+    byteCodes:
+      - invoke-super
+    DataProcessors:
+      - FixClassNames:
+          variable: objectType
+      - StrSub:
+          format: super.${method}(${registerParameters});
+
+- ByteCode:
+    comment: invoke virtual
     byteCodes:
       - invoke-virtual
     DataProcessors:
