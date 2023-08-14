@@ -32,7 +32,7 @@ public class ByteCode extends DataProcessors implements DataProcessor {
 
 		if (byteCodes.contains(byteCode)) {
 
-			LOGGER.log(Level.INFO, "{0} {1} {2}", new Object[] { atype.getLine(), "matches", byteCode });
+			LOGGER.log(Level.FINE, "{0} {1} {2}", new Object[] { atype.getLine(), "matches", byteCode });
 
 			for (DataProcessor processor : getDataProcessors()) {
 
