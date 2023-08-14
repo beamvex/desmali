@@ -1,0 +1,10 @@
+- ByteCode:
+    comment: iputs
+    byteCodes:
+      - sget-boolean
+
+    DataProcessors:
+      - FixClassNames:
+          variable: targetClass
+      - StrSub:
+          format: ${register} = ${targetClass}.${targetField};

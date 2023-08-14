@@ -8,6 +8,7 @@
 - include: bytecodes/if.yaml
 - include: bytecodes/const.yaml
 - include: bytecodes/instance.yaml
+- include: bytecodes/statics.yaml
 
 - include: bytecodes/returns.yaml
 - include: bytecodes/throw.yaml
