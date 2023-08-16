@@ -11,15 +11,26 @@
           valueRight: "<init>"
           DataProcessors:
             - StrSub:
-                format: super(); // ${registerParameters}
+                format: super();
       - Compare:
           comparison: NE
-          variableLeft: objectType
-          variableRight: fullClassName
-          rootRight: true
+          variableLeft: instance
+          valueRight: this
           DataProcessors:
             - StrSub:
                 format: result = ${instance}.${method}(${registerParameters});
+      - Compare:
+          comparison: NE
+          variableLeft: instance
+          valueRight: this
+          DataProcessors:
+            - Compare:
+                comparison: EQ
+                variableLeft: method
+                valueRight: "<init>"
+                DataProcessors:
+                  - StrSub:
+                      format: ${instance} = new ${objectType}(${registerParameters});
 
 - ByteCode:
     comment: invoke super
