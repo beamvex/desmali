@@ -59,3 +59,21 @@
                 format: ""
       - StrSub:
           format: result = ${instance}.${method}(${registerParameters});
+
+- ByteCode:
+    comment: invoke static
+    byteCodes:
+      - invoke-static
+    DataProcessors:
+      - FixClassNames:
+          variable: objectType
+      - Compare:
+          comparison: EQ
+          variableLeft: registerParameters
+          valueRight: null
+          DataProcessors:
+            - StrSub:
+                variable: registerParameters
+                format: ""
+      - StrSub:
+          format: result = ${objectType}.${method}(${registerParameters});
