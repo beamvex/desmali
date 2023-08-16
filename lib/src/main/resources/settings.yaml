@@ -7,6 +7,7 @@ OutFileExt: .java
 OutDataExt: .yaml
 IncludedClasses:
   - s.h.e.l.l.A
+  - s.h.e.l.l.N
 TypeMappings:
   V: void
   I: int
