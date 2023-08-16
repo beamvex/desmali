@@ -17,6 +17,8 @@ public class PackageName implements DataProcessor {
 
 		clazz.putAttribute("packageName", fullClazzName.getPackageName(), false);
 
+		clazz.putAttribute("fullClassName", fullClazzName.getFullClazzName(), false);
+
 		return true;
 	}
 

@@ -12,6 +12,14 @@
           DataProcessors:
             - StrSub:
                 format: super(); // ${registerParameters}
+      - Compare:
+          comparison: NE
+          variableLeft: objectType
+          variableRight: fullClassName
+          rootRight: true
+          DataProcessors:
+            - StrSub:
+                format: result = ${instance}.${method}(${registerParameters});
 
 - ByteCode:
     comment: invoke super

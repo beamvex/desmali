@@ -95,6 +95,9 @@ public class Compare extends DataProcessors implements DataProcessor {
 		case "EQ":
 			isTrue = StringUtils.equals(left, right);
 			break;
+		case "NE":
+			isTrue = !StringUtils.equals(left, right);
+			break;
 		default:
 			isTrue = false;
 		}
