@@ -17,13 +17,18 @@ import ${import};
 
 <#if methods??>
 <#list methods as method>
-    <#if method.attributes.modifiers??>${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}(
+    <#if method.attributes.modifiers??>${method.attributes.modifiers} </#if>${method.attributes.type} ${method.attributes.name}
+    <#if method.attributes.initer??>
+    <#else>
+    (
         <#if method.attributes.paramsList??>
         <#list method.attributes.paramsList as param, ptype>
         ${ptype} ${param}<#sep>, 
         </#list>
         </#if>
-    ) {
+    ) 
+    </#if>
+    {
         <#if method.lines??>
         <#list method.lines as line>        
         <#if line.output??>

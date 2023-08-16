@@ -37,6 +37,13 @@ public class Constructors implements DataProcessor {
 
 			}
 		}
+
+		if (StringUtils.equals(name, "<clinit>")) {
+			atype.putAttribute("name", "", false);
+			atype.putAttribute("initer", "initer", false);
+
+		}
+
 		return true;
 	}
 
