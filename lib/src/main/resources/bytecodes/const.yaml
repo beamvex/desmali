@@ -3,17 +3,8 @@
     byteCodes:
       - const/4
     DataProcessors:
-      - Compare:
-          comparison: EQ
-          valueRight: "0x0"
-          variableLeft: value
-          DataProcessors:
-            - SetAttribute:
-                toVariable: register
-                value: "null"
-                parent: true
-            - StrSub:
-                format: ${register} = null;
+      - StrSub:
+          format: ${register} = ${value};
 
 - ByteCode:
     comment: consts
@@ -22,10 +13,3 @@
     DataProcessors:
       - StrSub:
           format: ${register} = "${value}";
-      - StrSub:
-          variable: value
-          format: '"${value}"'
-      - SetAttribute:
-          toVariable: register
-          fromVariable: value
-          parent: true

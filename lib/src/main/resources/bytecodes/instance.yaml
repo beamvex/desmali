@@ -15,14 +15,8 @@
     comment: iputs
     byteCodes:
       - iget-object
+      - iget-boolean
 
     DataProcessors:
       - StrSub:
           format: ${register} = ${instance}.${targetField};
-      - StrSub:
-          variable: value
-          format: ${instance}.${targetField}
-      - SetAttribute:
-          toVariable: register
-          fromVariable: value
-          parent: true
