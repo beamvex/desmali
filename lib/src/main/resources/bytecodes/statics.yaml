@@ -1,5 +1,5 @@
 - ByteCode:
-    comment: iputs
+    comment: sgets
     byteCodes:
       - sget-boolean
 
@@ -8,3 +8,14 @@
           variable: targetClass
       - StrSub:
           format: ${register} = ${targetClass}.${targetField};
+
+- ByteCode:
+    comment: sput
+    byteCodes:
+      - sput-object
+
+    DataProcessors:
+      - FixClassNames:
+          variable: targetClass
+      - StrSub:
+          format: ${targetClass}.${targetField} = ${register};
