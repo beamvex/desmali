@@ -7,6 +7,15 @@
           variable: objectType
       - Compare:
           comparison: EQ
+          variableLeft: registerParameters
+          valueRight: null
+          DataProcessors:
+            - StrSub:
+                variable: registerParameters
+                format: ""
+
+      - Compare:
+          comparison: EQ
           variableLeft: method
           valueRight: "<init>"
           DataProcessors:
