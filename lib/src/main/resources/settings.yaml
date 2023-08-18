@@ -8,6 +8,7 @@ OutDataExt: .yaml
 IncludedClasses:
   - s.h.e.l.l.A
   - s.h.e.l.l.N
+  - s.h.e.l.l.S
 TypeMappings:
   V: void
   I: int
