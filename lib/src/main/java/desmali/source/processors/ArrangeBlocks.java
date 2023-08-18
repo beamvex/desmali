@@ -13,6 +13,7 @@ import desmali.source.processors.model.Clazz;
 import desmali.source.processors.model.ClazzName;
 import desmali.source.processors.model.CodeLine;
 import desmali.source.processors.model.LinesObject;
+import desmali.source.processors.model.blocks.BlockTree;
 
 public class ArrangeBlocks implements DataProcessor {
 
@@ -43,9 +44,11 @@ public class ArrangeBlocks implements DataProcessor {
 
 					Map<String, Integer> targets = new HashMap<String, Integer>();
 
-					for (CodeLine cl2 : atype.getLines()) {
+					BlockTree tree = new BlockTree((String) atype.getAttributes().get("name"));
 
-						Map<String, Object> tree = new HashMap<String, Object>();
+					atype.putAttribute("tree", tree, false);
+
+					for (CodeLine cl2 : atype.getLines()) {
 
 						if (cl2.getAttributes().get("label") != null) {
 							String label = (String) cl2.getAttributes().get("label");
