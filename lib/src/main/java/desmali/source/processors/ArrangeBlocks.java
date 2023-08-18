@@ -46,6 +46,8 @@ public class ArrangeBlocks implements DataProcessor {
 
 					BlockTree tree = new BlockTree((String) atype.getAttributes().get("name"));
 
+					BlockTree current = tree;
+
 					atype.putAttribute("tree", tree, false);
 
 					for (CodeLine cl2 : atype.getLines()) {
@@ -57,76 +59,83 @@ public class ArrangeBlocks implements DataProcessor {
 							labels.put(label, cl2);
 
 							cl2.setOutput("// ##################################" + label + ":");
-						}
+							BlockTree newCurrent = new BlockTree(current, label);
+							current.addChild(newCurrent);
+							current = newCurrent;
+						} else {
 
-						String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
+							String byteCode = (String) cl2.getAttributes().getOrDefault("byteCode", "");
 
-						if (byteCode.startsWith("if")) {
-							LOGGER.finest(Utils.toString(cl2));
+							if (byteCode.startsWith("if")) {
+								LOGGER.finest(Utils.toString(cl2));
 
-							if (cl2.getAttributes().get("block") != null) {
-								String label = (String) cl2.getAttributes().get("block");
+								if (cl2.getAttributes().get("block") != null) {
+									String label = (String) cl2.getAttributes().get("block");
+									label = label.replace("_", "");
+									cl2.putAttribute("block", label, false);
+
+									targets.put(label, targets.getOrDefault(label, 0) + 1);
+								}
+
+							} else if (byteCode.startsWith("catch")) {
+								LOGGER.finest(Utils.toString(cl2));
+
+								String label = (String) cl2.getAttributes().get("catchBlock");
 								label = label.replace("_", "");
-								cl2.putAttribute("block", label, false);
+								cl2.putAttribute("catchBlock", label, false);
 
 								targets.put(label, targets.getOrDefault(label, 0) + 1);
-							}
 
-						} else if (byteCode.startsWith("catch")) {
-							LOGGER.finest(Utils.toString(cl2));
+								String tryStart = (String) cl2.getAttributes().get("tryStart");
 
-							String label = (String) cl2.getAttributes().get("catchBlock");
-							label = label.replace("_", "");
-							cl2.putAttribute("catchBlock", label, false);
+								tryStart = tryStart.replace("_", "");
+								cl2.putAttribute("tryStart", tryStart, false);
 
-							targets.put(label, targets.getOrDefault(label, 0) + 1);
+								labels.get(tryStart).setOutput("try {");
 
-							String tryStart = (String) cl2.getAttributes().get("tryStart");
+								String tryEnd = (String) cl2.getAttributes().get("tryEnd");
 
-							tryStart = tryStart.replace("_", "");
-							cl2.putAttribute("tryStart", tryStart, false);
+								tryEnd = tryEnd.replace("_", "");
+								cl2.putAttribute("tryEnd", tryEnd, false);
 
-							labels.get(tryStart).setOutput("try {");
+								StringBuilder sbCatch = new StringBuilder();
 
-							String tryEnd = (String) cl2.getAttributes().get("tryEnd");
+								if (byteCode.equals("catch")) {
 
-							tryEnd = tryEnd.replace("_", "");
-							cl2.putAttribute("tryEnd", tryEnd, false);
+									String extype = (String) cl2.getAttributes().get("exceptionType");
 
-							StringBuilder sbCatch = new StringBuilder();
+									ClazzName name = new ClazzName(extype);
 
-							if (byteCode.equals("catch")) {
+									if (!name.isLangType()) {
+										root.putAttribute("imports", name.getFullClazzName(), true);
+									}
+									extype = name.getClazzName();
 
-								String extype = (String) cl2.getAttributes().get("exceptionType");
+									cl2.putAttribute("exceptionType", extype, false);
 
-								ClazzName name = new ClazzName(extype);
-
-								if (!name.isLangType()) {
-									root.putAttribute("imports", name.getFullClazzName(), true);
+									sbCatch.append("catch (").append(extype).append(" e) {\n");
+								} else if (byteCode.equals("catchall")) {
+									sbCatch.append("finally {\n");
 								}
-								extype = name.getClazzName();
+								sbCatch.append("// goto ##################################").append(label)
+										.append(";\r");
+								sbCatch.append("}\n");
+								labels.get(tryEnd).setOutput("}");
+								cl2.setOutput(sbCatch.toString());
 
-								cl2.putAttribute("exceptionType", extype, false);
+							} else if (byteCode.startsWith("goto")) {
+								LOGGER.finest(Utils.toString(cl2));
 
-								sbCatch.append("catch (").append(extype).append(" e) {\n");
-							} else if (byteCode.equals("catchall")) {
-								sbCatch.append("finally {\n");
+								String label = (String) cl2.getAttributes().get("target");
+								label = label.replace("_", "");
+								cl2.putAttribute("target", label, false);
+								targets.put(label, targets.getOrDefault(label, 0) + 1);
+
+								cl2.setOutput("// goto ##################################" + label + ";");
+
+							} else {
+								current.addLine(cl2);
 							}
-							sbCatch.append("// goto ##################################").append(label).append(";\r");
-							sbCatch.append("}\n");
-							labels.get(tryEnd).setOutput("}");
-							cl2.setOutput(sbCatch.toString());
-
-						} else if (byteCode.startsWith("goto")) {
-							LOGGER.finest(Utils.toString(cl2));
-
-							String label = (String) cl2.getAttributes().get("target");
-							label = label.replace("_", "");
-							cl2.putAttribute("target", label, false);
-							targets.put(label, targets.getOrDefault(label, 0) + 1);
-
-							cl2.setOutput("// goto ##################################" + label + ";");
-
 						}
 
 					}
