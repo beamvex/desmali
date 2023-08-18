@@ -48,6 +48,14 @@
     DataProcessors:
       - FixClassNames:
           variable: objectType
+      - Compare:
+          comparison: EQ
+          variableLeft: registerParameters
+          valueRight: null
+          DataProcessors:
+            - StrSub:
+                variable: registerParameters
+                format: ""
       - StrSub:
           format: super.${method}(${registerParameters});
 
