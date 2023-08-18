@@ -59,7 +59,7 @@ public class Desmalier {
 	public static void main(String[] args) throws Throwable {
 
 		try {
-
+			
 			LOGGER.info("De-smali v0.0.1 (c) 2023");
 
 			LoadConfig loader = new LoadConfig();

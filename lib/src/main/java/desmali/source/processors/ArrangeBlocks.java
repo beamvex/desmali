@@ -48,8 +48,6 @@ public class ArrangeBlocks implements DataProcessor {
 
 					BlockTree current = tree;
 
-					atype.putAttribute("tree", tree, false);
-
 					for (CodeLine cl2 : atype.getLines()) {
 
 						if (cl2.getAttributes().get("label") != null) {
@@ -115,8 +113,9 @@ public class ArrangeBlocks implements DataProcessor {
 
 									sbCatch.append("catch (").append(extype).append(" e) {\n");
 								} else if (byteCode.equals("catchall")) {
-									sbCatch.append("finally {\n");
+									sbCatch.append("catch (Throwable e) {\n");
 								}
+								sbCatch.append("exception = e;\r");
 								sbCatch.append("// goto ##################################").append(label)
 										.append(";\r");
 								sbCatch.append("}\n");
@@ -140,6 +139,8 @@ public class ArrangeBlocks implements DataProcessor {
 
 					}
 
+					LOGGER.fine(Utils.toString(tree));
+					
 					return true;
 
 				}
