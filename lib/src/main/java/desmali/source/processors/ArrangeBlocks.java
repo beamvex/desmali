@@ -45,6 +45,8 @@ public class ArrangeBlocks implements DataProcessor {
 
 					for (CodeLine cl2 : atype.getLines()) {
 
+						Map<String, Object> tree = new HashMap<String, Object>();
+
 						if (cl2.getAttributes().get("label") != null) {
 							String label = (String) cl2.getAttributes().get("label");
 							label = label.replace("_", "");
