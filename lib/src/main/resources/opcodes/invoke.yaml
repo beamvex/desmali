@@ -59,6 +59,38 @@
                             line: true
 
 - RegEx:
+          match: '^(invoke-direct/range) \{([^,]*) .. (.*)\}, L(.*);->(.*)\((.*)\)(.*)$'
+          matchProcess:
+                  - SetAttribute:
+                            variable: "byteCode"
+                            fromIndex: 1
+                            line: true
+                  - SetAttribute:
+                            variable: "instance"
+                            fromIndex: 2
+                            line: true
+                  - SetAttribute:
+                            variable: "registerParameters"
+                            fromIndex: 3
+                            line: true
+                  - SetAttribute:
+                            variable: "objectType"
+                            fromIndex: 4
+                            line: true
+                  - SetAttribute:
+                            variable: "method"
+                            fromIndex: 5
+                            line: true
+                  - SetAttribute:
+                            variable: "parameters"
+                            fromIndex: 6
+                            line: true
+                  - SetAttribute:
+                            variable: "type"
+                            fromIndex: 7
+                            line: true
+
+- RegEx:
           ruleName: invoke virutal var 1
           debug: false
           match: '^(invoke-virtual) \{([^,]*)\}, L(.*);->(.*)\((.*)\)(.*)$'
