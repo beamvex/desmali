@@ -6,9 +6,8 @@ OutDir: outdir
 OutFileExt: .java
 OutDataExt: .yaml
 IncludedClasses:
-  - s.h.e.l.l.A
-  - s.h.e.l.l.N
-  - s.h.e.l.l.S
+  - s.h.e.l.l.
+  - com.tgelec.
 TypeMappings:
   V: void
   I: int
