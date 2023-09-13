@@ -7,13 +7,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class Config {
 
-  private String srcFolder;
+  private String[] srcFolder;
 
-  public String getSrcFolder() {
+  public String[] getSrcFolder() {
     return srcFolder;
   }
 
-  public void setSrcFolder(String srcFolder) {
+  public void setSrcFolder(String[] srcFolder) {
     this.srcFolder = srcFolder;
   }
 }

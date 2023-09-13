@@ -18,11 +18,14 @@ public class SourceDirectoryProcessor {
   @Autowired Config config;
 
   public void process() {
-    LOG.info("Processing Source files in {}", config.getSrcFolder());
-    Iterator<File> it = FileUtils.iterateFiles(new File(config.getSrcFolder()), null, true);
-    while (it.hasNext()) {
-      File current = it.next();
-      LOG.info("Processing file: {}", current);
+    for (String srcFolder : config.getSrcFolder()) {
+      LOG.info("Processing Source files in {}", srcFolder);
+
+      Iterator<File> it = FileUtils.iterateFiles(new File(srcFolder), null, true);
+      while (it.hasNext()) {
+        File current = it.next();
+        LOG.info("Processing file: {}", current);
+      }
     }
   }
 }
