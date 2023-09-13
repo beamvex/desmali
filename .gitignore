@@ -1,3 +1,5 @@
 /.gradle/
 bin
 *.class
+lib/build
+lib/bin
