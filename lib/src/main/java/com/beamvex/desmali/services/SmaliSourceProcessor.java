@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 public class SmaliSourceProcessor implements FileProcessor {
 
   @Override
-  public boolean processFile(File file) {
+  public boolean processFile(File baseDir, File current) {
     // TODO Auto-generated method stub
     return false;
   }

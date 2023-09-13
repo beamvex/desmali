@@ -4,5 +4,5 @@ import java.io.File;
 
 public interface FileProcessor {
 
-  boolean processFile(File file);
+  boolean processFile(File baseDir, File current);
 }

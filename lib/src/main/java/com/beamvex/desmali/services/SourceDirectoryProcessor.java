@@ -24,14 +24,15 @@ public class SourceDirectoryProcessor {
     for (String srcFolder : config.getSrcFolder()) {
       LOG.info("Processing Source files in {}", srcFolder);
 
-      Iterator<File> it = FileUtils.iterateFiles(new File(srcFolder), null, true);
+      File baseDir = new File(srcFolder);
+      Iterator<File> it = FileUtils.iterateFiles(baseDir, null, true);
       while (it.hasNext()) {
         File current = it.next();
 
         for (Map.Entry<String, FileProcessor> entry : processors.entrySet()) {
 
-          LOG.info("Processing file: {} {}", entry.getKey(), current);
-          entry.getValue().processFile(current);
+          LOG.debug("Processing file: {} {}", entry.getKey(), current);
+          entry.getValue().processFile(baseDir, current);
         }
       }
     }
