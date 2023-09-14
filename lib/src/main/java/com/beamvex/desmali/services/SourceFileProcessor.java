@@ -1,8 +1,8 @@
 package com.beamvex.desmali.services;
 
-import java.io.File;
+import com.beamvex.desmali.model.SourceFile;
 
 public interface SourceFileProcessor {
 
-  boolean processFile(File baseDir, File current);
+  boolean processFile(SourceFile srcFile);
 }

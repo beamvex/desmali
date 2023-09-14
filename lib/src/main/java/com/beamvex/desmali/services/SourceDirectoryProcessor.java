@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
+import com.beamvex.desmali.model.SourceFile;
+import com.beamvex.desmali.services.model.DataModelService;
 
 @Service
 public class SourceDirectoryProcessor {
@@ -19,6 +21,8 @@ public class SourceDirectoryProcessor {
   @Autowired DesmaliConfig config;
 
   @Autowired Map<String, SourceFileProcessor> processors;
+
+  @Autowired DataModelService dataModel;
 
   public void process() {
     for (String srcFolder : config.getSrcFolder()) {
@@ -32,7 +36,19 @@ public class SourceDirectoryProcessor {
         for (Map.Entry<String, SourceFileProcessor> entry : processors.entrySet()) {
 
           LOG.debug("Processing file: {} {}", entry.getKey(), current);
-          entry.getValue().processFile(baseDir, current);
+
+          String fileName =
+              current.getAbsolutePath().substring(baseDir.getAbsolutePath().length() + 1);
+
+          SourceFile srcFile = new SourceFile();
+
+          srcFile.setBaseDir(baseDir);
+          srcFile.setSourceFile(current);
+          srcFile.setRelativePath(fileName);
+
+          if (entry.getValue().processFile(srcFile)) {
+            dataModel.getSourceFiles().getFiles().put(fileName, srcFile);
+          }
         }
       }
     }

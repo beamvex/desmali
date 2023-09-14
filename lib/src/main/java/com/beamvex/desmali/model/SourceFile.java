@@ -1,0 +1,41 @@
+package com.beamvex.desmali.model;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+public class SourceFile {
+
+  private File baseDir;
+  private File sourceFile;
+  private String relativePath;
+  private final List<String> rawLines = new ArrayList<String>();
+
+  public File getBaseDir() {
+    return baseDir;
+  }
+
+  public List<String> getRawLines() {
+    return rawLines;
+  }
+
+  public void setBaseDir(File baseDir) {
+    this.baseDir = baseDir;
+  }
+
+  public File getSourceFile() {
+    return sourceFile;
+  }
+
+  public void setSourceFile(File sourceFile) {
+    this.sourceFile = sourceFile;
+  }
+
+  public String getRelativePath() {
+    return relativePath;
+  }
+
+  public void setRelativePath(String relativePath) {
+    this.relativePath = relativePath;
+  }
+}
