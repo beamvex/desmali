@@ -10,6 +10,7 @@ public class SourceFile {
   private File sourceFile;
   private String relativePath;
   private final List<String> rawLines = new ArrayList<String>();
+  private String clazzName;
 
   public File getBaseDir() {
     return baseDir;
@@ -37,5 +38,13 @@ public class SourceFile {
 
   public void setRelativePath(String relativePath) {
     this.relativePath = relativePath;
+  }
+
+  public String getClazzName() {
+    return clazzName;
+  }
+
+  public void setClazzName(String clazzName) {
+    this.clazzName = clazzName;
   }
 }
