@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 
 @ConfigurationProperties
 @Component
-public class Config {
+public class DesmaliConfig {
 
   private String[] srcFolder;
 

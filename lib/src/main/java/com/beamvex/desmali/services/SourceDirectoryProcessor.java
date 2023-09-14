@@ -9,16 +9,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.beamvex.desmali.config.Config;
+import com.beamvex.desmali.config.DesmaliConfig;
 
 @Service
 public class SourceDirectoryProcessor {
 
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Autowired Config config;
+  @Autowired DesmaliConfig config;
 
-  @Autowired Map<String, FileProcessor> processors;
+  @Autowired Map<String, SourceFileProcessor> processors;
 
   public void process() {
     for (String srcFolder : config.getSrcFolder()) {
@@ -29,7 +29,7 @@ public class SourceDirectoryProcessor {
       while (it.hasNext()) {
         File current = it.next();
 
-        for (Map.Entry<String, FileProcessor> entry : processors.entrySet()) {
+        for (Map.Entry<String, SourceFileProcessor> entry : processors.entrySet()) {
 
           LOG.debug("Processing file: {} {}", entry.getKey(), current);
           entry.getValue().processFile(baseDir, current);
