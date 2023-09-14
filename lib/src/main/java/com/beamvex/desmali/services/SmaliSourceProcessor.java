@@ -15,7 +15,7 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    // TODO Auto-generated method stub
+    LOG.info("processing file {}", srcFile.getRelativePath());
     return true;
   }
 }

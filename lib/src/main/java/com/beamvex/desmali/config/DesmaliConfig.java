@@ -9,11 +9,21 @@ public class DesmaliConfig {
 
   private String[] srcFolder;
 
+  private String[] filter;
+
   public String[] getSrcFolder() {
     return srcFolder;
   }
 
   public void setSrcFolder(String[] srcFolder) {
     this.srcFolder = srcFolder;
+  }
+
+  public String[] getFilter() {
+    return filter;
+  }
+
+  public void setFilter(String[] filter) {
+    this.filter = filter;
   }
 }
