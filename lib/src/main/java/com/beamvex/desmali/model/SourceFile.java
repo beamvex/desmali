@@ -9,7 +9,8 @@ public class SourceFile {
   private File baseDir;
   private File sourceFile;
   private String relativePath;
-  private final List<String> rawLines = new ArrayList<String>();
+  private final List<String> rawLines = new ArrayList<>();
+  private final List<List<String>> tokenisedLines = new ArrayList<>();
   private String clazzName;
 
   public File getBaseDir() {
@@ -26,6 +27,10 @@ public class SourceFile {
 
   public File getSourceFile() {
     return sourceFile;
+  }
+
+  public List<List<String>> getTokenisedLines() {
+    return tokenisedLines;
   }
 
   public void setSourceFile(File sourceFile) {

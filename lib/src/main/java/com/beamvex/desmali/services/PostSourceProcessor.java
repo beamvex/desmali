@@ -25,7 +25,7 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    LOG.info("processing file {}", srcFile.getRelativePath());
+    LOG.debug("processing file {}", srcFile.getRelativePath());
 
     AST ast = AST.newAST(AST.JLS3);
     CompilationUnit cu = ast.newCompilationUnit();
@@ -57,7 +57,7 @@ public class PostSourceProcessor implements SourceFileProcessor {
     ExpressionStatement e = ast.newExpressionStatement(mi);
     block.statements().add(e);
 
-    System.out.println(cu);
+    LOG.debug("{}", cu);
 
     return true;
   }
