@@ -15,7 +15,7 @@ public class ClassNameSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    LOG.info("processing file {}", srcFile.getRelativePath());
+    LOG.debug("processing file {}", srcFile.getRelativePath());
 
     srcFile.setClazzName(srcFile.getRelativePath().replace('\\', '.').replace(".smali", ""));
 
