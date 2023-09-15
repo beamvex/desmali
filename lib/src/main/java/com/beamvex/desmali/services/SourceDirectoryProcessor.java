@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
 import com.beamvex.desmali.model.SourceFile;
-import com.beamvex.desmali.services.model.DataModelService;
 
 @Service
 public class SourceDirectoryProcessor {
@@ -18,8 +17,6 @@ public class SourceDirectoryProcessor {
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Autowired private DesmaliConfig config;
-
-  @Autowired private DataModelService dataModel;
 
   @Autowired private OrderedSourceFileProcessor processor;
 
@@ -43,9 +40,7 @@ public class SourceDirectoryProcessor {
         srcFile.setSourceFile(current);
         srcFile.setRelativePath(fileName);
 
-        if (processor.processFile(srcFile)) {
-          dataModel.getSourceFiles().getFiles().put(fileName, srcFile);
-        }
+        if (processor.processFile(srcFile)) {}
       }
     }
   }

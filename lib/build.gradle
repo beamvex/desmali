@@ -21,6 +21,8 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	// https://mvnrepository.com/artifact/commons-io/commons-io
 	implementation group: 'commons-io', name: 'commons-io', version: '2.13.0'
+	// https://mvnrepository.com/artifact/org.eclipse.jdt/org.eclipse.jdt.core
+	implementation group: 'org.eclipse.jdt', name: 'org.eclipse.jdt.core', version: '3.35.0'
 	
 }
 
