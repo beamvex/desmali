@@ -32,6 +32,10 @@ public class NestedLineProcessor implements SourceFileProcessor {
 
       LOG.debug("{}", firstToken);
 
+      if ((firstToken.equals(".field") || firstToken.equals(".method")) && !current.isEmpty()) {
+        current.pop();
+      }
+
       if (firstToken.equals(".field")
           || firstToken.equals(".method")
           || firstToken.equals(".annotation")) {
@@ -39,7 +43,10 @@ public class NestedLineProcessor implements SourceFileProcessor {
           current.push(new NestedLines());
           srcFile.getNestedLines().add(current.peek());
         } else {
-          current.push(new NestedLines());
+          NestedLines newLines = new NestedLines();
+          newLines.setParent(current.peek());
+          current.peek().getNestedLines().add(newLines);
+          current.push(newLines);
         }
       }
 

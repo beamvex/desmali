@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 
@@ -22,15 +23,18 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
   public boolean processFile(SourceFile srcFile) {
     LOG.debug("processing file {}", srcFile.getRelativePath());
 
-    for (List<String> tokenLine : srcFile.getTokenisedLines()) {
-      StringBuilder sb = new StringBuilder();
-      for (String token : tokenLine) {
-        if (sb.length() > 0) {
-          sb.append(" ");
+    for (NestedLines nested : srcFile.getNestedLines()) {
+      for (List<String> tokenLine : nested.getTokenisedLines()) {
+        StringBuilder sb = new StringBuilder();
+        for (String token : tokenLine) {
+          if (sb.length() > 0) {
+            sb.append(" ");
+          }
+          sb.append(token);
         }
-        sb.append(token);
+        LOG.debug("{}", sb);
+        break;
       }
-      LOG.debug("{}", sb);
     }
 
     return true;
