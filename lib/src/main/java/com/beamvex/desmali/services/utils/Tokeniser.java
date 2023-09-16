@@ -18,6 +18,7 @@ public class Tokeniser {
         .replaceAll("\\(", " ( ")
         .replaceAll("\\)", " ) ")
         .replaceAll(",", " ")
+        .replaceAll(":", " : ")
         .replaceAll("->", " -> ");
   }
 

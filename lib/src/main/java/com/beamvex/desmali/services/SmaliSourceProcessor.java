@@ -23,9 +23,14 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
     LOG.debug("processing file {}", srcFile.getRelativePath());
 
     for (List<String> tokenLine : srcFile.getTokenisedLines()) {
+      StringBuilder sb = new StringBuilder();
       for (String token : tokenLine) {
-        LOG.debug("{}", token);
+        if (sb.length() > 0) {
+          sb.append(" ");
+        }
+        sb.append(token);
       }
+      LOG.debug("{}", sb);
     }
 
     return true;

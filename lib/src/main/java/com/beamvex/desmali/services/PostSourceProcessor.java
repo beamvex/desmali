@@ -2,15 +2,10 @@ package com.beamvex.desmali.services;
 
 import java.lang.invoke.MethodHandles;
 import org.eclipse.jdt.core.dom.AST;
-import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CompilationUnit;
-import org.eclipse.jdt.core.dom.ExpressionStatement;
-import org.eclipse.jdt.core.dom.ImportDeclaration;
-import org.eclipse.jdt.core.dom.MethodDeclaration;
-import org.eclipse.jdt.core.dom.MethodInvocation;
+import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.PackageDeclaration;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
-import org.eclipse.jdt.core.dom.TypeParameter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
@@ -21,42 +16,47 @@ import com.beamvex.desmali.model.SourceFile;
 @Order(value = 5000)
 public class PostSourceProcessor implements SourceFileProcessor {
 
+  private final AST ast = AST.newAST(AST.JLS3);
+
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    LOG.debug("processing file {}", srcFile.getRelativePath());
+    String fqclazz = srcFile.getClazzName();
+    String clazz = fqclazz.substring(fqclazz.lastIndexOf(".") + 1);
+    String pkg = fqclazz.substring(0, fqclazz.lastIndexOf("."));
 
-    AST ast = AST.newAST(AST.JLS3);
+    Name pkgname = ast.newName(pkg);
+
+    LOG.debug("processing class {} {} {}", fqclazz, clazz, pkg);
+
     CompilationUnit cu = ast.newCompilationUnit();
 
     PackageDeclaration p1 = ast.newPackageDeclaration();
-    p1.setName(ast.newSimpleName("foo"));
+    p1.setName(pkgname);
     cu.setPackage(p1);
-
-    ImportDeclaration id = ast.newImportDeclaration();
-    id.setName(ast.newName(new String[] {"java", "util", "Set"}));
-    cu.imports().add(id);
-
+    /*
+        ImportDeclaration id = ast.newImportDeclaration();
+        id.setName(ast.newName(new String[] {"java", "util", "Set"}));
+        cu.imports().add(id);
+    */
     TypeDeclaration td = ast.newTypeDeclaration();
-    td.setName(ast.newSimpleName("Foo"));
-    TypeParameter tp = ast.newTypeParameter();
-    tp.setName(ast.newSimpleName("X"));
-    td.typeParameters().add(tp);
+    td.setName(ast.newSimpleName(clazz));
+
     cu.types().add(td);
+    /*
+        MethodDeclaration md = ast.newMethodDeclaration();
+        td.bodyDeclarations().add(md);
 
-    MethodDeclaration md = ast.newMethodDeclaration();
-    td.bodyDeclarations().add(md);
+        Block block = ast.newBlock();
+        md.setBody(block);
 
-    Block block = ast.newBlock();
-    md.setBody(block);
+        MethodInvocation mi = ast.newMethodInvocation();
+        mi.setName(ast.newSimpleName("x"));
 
-    MethodInvocation mi = ast.newMethodInvocation();
-    mi.setName(ast.newSimpleName("x"));
-
-    ExpressionStatement e = ast.newExpressionStatement(mi);
-    block.statements().add(e);
-
+        ExpressionStatement e = ast.newExpressionStatement(mi);
+        block.statements().add(e);
+    */
     LOG.debug("{}", cu);
 
     return true;
