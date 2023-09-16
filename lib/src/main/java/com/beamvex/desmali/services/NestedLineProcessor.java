@@ -8,6 +8,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import com.beamvex.desmali.model.Annotation;
+import com.beamvex.desmali.model.Field;
+import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.Tokeniser;
@@ -39,11 +42,18 @@ public class NestedLineProcessor implements SourceFileProcessor {
       if (firstToken.equals(".field")
           || firstToken.equals(".method")
           || firstToken.equals(".annotation")) {
+        NestedLines newLines =
+            firstToken.equals(".field")
+                ? new Field()
+                : firstToken.equals(".method")
+                    ? new Method()
+                    : firstToken.equals(".annotation") ? new Annotation() : new NestedLines();
+
         if (current.isEmpty()) {
-          current.push(new NestedLines());
-          srcFile.getNestedLines().add(current.peek());
+          current.push(newLines);
+          srcFile.getNestedLines().add(newLines);
         } else {
-          NestedLines newLines = new NestedLines();
+
           newLines.setParent(current.peek());
           current.peek().getNestedLines().add(newLines);
           current.push(newLines);

@@ -8,7 +8,7 @@ logging:
   file:
     path: .
   level:
-    com.beamvex.desmali.services.SmaliSourceProcessor: DEBUG
-    com.beamvex.desmali.services.PostSourceProcessor: INFO
+    com.beamvex.desmali.services.SmaliSourceProcessor: INFO
+    com.beamvex.desmali.services.PostSourceProcessor: DEBUG
     com.beamvex.desmali.services.NestedLineProcessor: INFO
     com.beamvex.desmali.services.FilterSourceProcessor: INFO
