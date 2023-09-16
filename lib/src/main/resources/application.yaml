@@ -4,3 +4,6 @@ srcFolder:
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
 filter:
   - s.h.e.l.l.S
+logging:
+  level:
+    com.beamvex.desmali.services.PostSourceProcessor: INFO
