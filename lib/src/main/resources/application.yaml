@@ -6,4 +6,4 @@ filter:
   - s.h.e.l.l.S
 logging:
   level:
-    com.beamvex.desmali.services.PostSourceProcessor: INFO
+    com.beamvex.desmali.services.SmaliSourceProcessor: DEBUG

@@ -1,6 +1,7 @@
 package com.beamvex.desmali.services;
 
 import java.lang.invoke.MethodHandles;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,10 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
   @Override
   public boolean processFile(SourceFile srcFile) {
     LOG.debug("processing file {}", srcFile.getRelativePath());
+
+    for (List<String> tokenLine : srcFile.getTokenisedLines()) {
+      LOG.debug("{}", tokenLine);
+    }
 
     return true;
   }
