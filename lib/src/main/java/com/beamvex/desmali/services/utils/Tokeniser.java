@@ -8,8 +8,17 @@ import org.springframework.stereotype.Service;
 public class Tokeniser {
 
   public List<String> tokenise(String line) {
-    List<String> tokens = Arrays.asList(split(trim(singliseSpaces(line))));
+    List<String> tokens = Arrays.asList(split(trim(singliseSpaces(fixup(line)))));
     return tokens;
+  }
+
+  private String fixup(String line) {
+    return line.replaceAll("\\{", " { ")
+        .replaceAll("\\}", " } ")
+        .replaceAll("\\(", " ( ")
+        .replaceAll("\\)", " ) ")
+        .replaceAll(",", " ")
+        .replaceAll("->", " -> ");
   }
 
   private String singliseSpaces(String line) {
