@@ -1,0 +1,47 @@
+2023-09-16T11:29:43.187+01:00  INFO 41828 --- [main] com.beamvex.desmali.DesmaliApplication   : Starting DesmaliApplication using Java 20.0.1 with PID 41828 (C:\Users\rober\git\desmali\lib\build\classes\java\main started by rober in C:\Users\rober\git\desmali\lib)
+2023-09-16T11:29:43.191+01:00  INFO 41828 --- [main] com.beamvex.desmali.DesmaliApplication   : No active profile set, falling back to 1 default profile: "default"
+2023-09-16T11:29:43.684+01:00  INFO 41828 --- [main] com.beamvex.desmali.DesmaliApplication   : Started DesmaliApplication in 0.909 seconds (process running for 1.141)
+2023-09-16T11:29:43.687+01:00  INFO 41828 --- [main] com.beamvex.desmali.DesmaliApplication   : EXECUTING : command line runner
+2023-09-16T11:29:43.687+01:00  INFO 41828 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes1
+2023-09-16T11:29:43.917+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\A.smali
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .annotation build Landroid/annotation/TargetApi;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private acf : Landroid/app/AppComponentFactory;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignACF : Landroid/app/AppComponentFactory;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignAppName : Ljava/lang/String;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignName : Ljava/lang/String;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private packageName : Ljava/lang/String;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private supportInstantiateClassLoader : Z
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native al ( Ljava/lang/ClassLoader;Landroid/content/pm/ApplicationInfo;Ljava/lang/String;Ljava/lang/String; ) Ljava/lang/ClassLoader;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public declared-synchronized getACF ( Ljava/lang/ClassLoader; ) Landroid/app/AppComponentFactory;
+2023-09-16T11:29:43.918+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public instantiateActivity ( Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent; ) Landroid/app/Activity;
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\a8\p.smali
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field o : Ldalvik/system/BaseDexClassLoader;
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( Ldalvik/system/BaseDexClassLoader;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader; ) V
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public findLibrary ( Ljava/lang/String; ) Ljava/lang/String;
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method protected findResource ( Ljava/lang/String; ) Ljava/net/URL;
+2023-09-16T11:29:43.950+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method protected findResources ( Ljava/lang/String; ) Ljava/util/Enumeration;
+2023-09-16T11:29:43.953+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\N.smali
+2023-09-16T11:29:43.953+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field static la : Z
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method static constructor <clinit> ( ) V
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native al ( Ljava/lang/ClassLoader;Landroid/content/pm/ApplicationInfo;Ljava/lang/String;Ljava/lang/String; ) Ljava/lang/ClassLoader;
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native b2b ( [BI ) [B
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native l ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native m ( Ljava/lang/String;I ) V
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native r ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native ra ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native sa ( Ljava/lang/String;Ljava/lang/String; ) V
+2023-09-16T11:29:43.954+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static x ( ) Z
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\S.smali
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static f : Ljava/lang/String;
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static l : Z
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static m : Z
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static n : Landroid/app/Application;
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static p : Ljava/lang/String;
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method static constructor <clinit> ( ) V
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static a ( ) Ljava/lang/String;
+2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static c ( Ljava/lang/String; ) V
+2023-09-16T11:29:43.968+01:00  INFO 41828 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
+2023-09-16T11:29:44.126+01:00  INFO 41828 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3

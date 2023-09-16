@@ -19,7 +19,7 @@ public class FilterSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    LOG.debug("processing file {}", srcFile.getRelativePath());
+    LOG.debug("processing file {}", srcFile.getClazzName());
 
     for (String filter : config.getFilter()) {
       if (srcFile.getClazzName().startsWith(filter)) {
