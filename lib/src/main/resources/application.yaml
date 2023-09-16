@@ -7,4 +7,5 @@ filter:
 logging:
   level:
     com.beamvex.desmali.services.SmaliSourceProcessor: INFO
-    com.beamvex.desmali.services.PostSourceProcessor: DEBUG
+    com.beamvex.desmali.services.PostSourceProcessor: INFO
+    com.beamvex.desmali.services.NestedLineProcessor: DEBUG
