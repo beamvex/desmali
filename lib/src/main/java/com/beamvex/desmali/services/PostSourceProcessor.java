@@ -10,6 +10,7 @@ import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.PackageDeclaration;
 import org.eclipse.jdt.core.dom.PrimitiveType;
+import org.eclipse.jdt.core.dom.Type;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import com.beamvex.desmali.model.Method;
+import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 
@@ -96,12 +98,19 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
           if (!method.isReturnVoid() && !method.isConstructor()) {
             LOG.info("return type of {} {}", method.getName(), method.getReturnType());
-            String typeName = method.getReturnType().getName();
+            Named returnNamed = method.getReturnType();
+            String typeName = returnNamed.getName();
+            Type returnType;
             if (method.getReturnType().isObject()) {
-              md.setReturnType2(ast.newSimpleType(ast.newName(typeName)));
+              returnType = ast.newSimpleType(ast.newName(typeName));
             } else {
-              md.setReturnType2(ast.newPrimitiveType(PrimitiveType.toCode(typeName)));
+              returnType = ast.newPrimitiveType(PrimitiveType.toCode(typeName));
             }
+            if (returnNamed.isArray()) {
+              returnType = ast.newArrayType(returnType);
+            }
+
+            md.setReturnType2(returnType);
           }
 
           td.bodyDeclarations().add(md);
