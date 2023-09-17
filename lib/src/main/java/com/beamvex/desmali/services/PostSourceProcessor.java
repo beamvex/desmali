@@ -5,6 +5,7 @@ import java.lang.reflect.Modifier;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CompilationUnit;
+import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.PackageDeclaration;
@@ -56,7 +57,17 @@ public class PostSourceProcessor implements SourceFileProcessor {
         Method method = (Method) nested;
 
         if (method.isInitailizer()) {
-          ast.newInitializer();
+          Initializer md = ast.newInitializer();
+          td.bodyDeclarations().add(md);
+
+          if (method.isStaticModifier()) {
+
+            md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
+            LOG.trace(" adding modifier {}", md.modifiers());
+          }
+
+          Block block = ast.newBlock();
+          md.setBody(block);
         } else {
           MethodDeclaration md = ast.newMethodDeclaration();
 
@@ -75,11 +86,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
           } else {
             md.setName(ast.newSimpleName(method.getName()));
           }
-        }
-        td.bodyDeclarations().add(md);
 
-        Block block = ast.newBlock();
-        md.setBody(block);
+          td.bodyDeclarations().add(md);
+
+          Block block = ast.newBlock();
+          md.setBody(block);
+        }
       }
     }
 
