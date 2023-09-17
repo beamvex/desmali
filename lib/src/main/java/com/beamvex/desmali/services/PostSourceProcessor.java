@@ -82,6 +82,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
             LOG.trace(" adding modifier {}", md.modifiers());
           }
 
+          if (method.isNativeModifier()) {
+
+            md.modifiers().addAll(ast.newModifiers(Modifier.NATIVE));
+            LOG.trace(" adding modifier {}", md.modifiers());
+          }
+
           if (StringUtils.isEmpty(method.getName())) {
 
           } else {
