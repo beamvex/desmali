@@ -1,6 +1,7 @@
 package com.beamvex.desmali.services;
 
 import java.lang.invoke.MethodHandles;
+import java.lang.reflect.Modifier;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CompilationUnit;
@@ -12,6 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
@@ -52,10 +54,28 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
       if (nested instanceof Method) {
         Method method = (Method) nested;
-        MethodDeclaration md = ast.newMethodDeclaration();
 
-        md.setName(ast.newSimpleName(method.getName()));
+        if (method.isInitailizer()) {
+          ast.newInitializer();
+        } else {
+          MethodDeclaration md = ast.newMethodDeclaration();
 
+          if (method.isConstructor()) {
+            md.setConstructor(true);
+          }
+
+          if (method.isStaticModifier()) {
+
+            md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
+            LOG.trace(" adding modifier {}", md.modifiers());
+          }
+
+          if (StringUtils.isEmpty(method.getName())) {
+
+          } else {
+            md.setName(ast.newSimpleName(method.getName()));
+          }
+        }
         td.bodyDeclarations().add(md);
 
         Block block = ast.newBlock();

@@ -5,6 +5,7 @@ public class Type {
   private boolean staticModifier;
   private boolean nativeModifier;
   private boolean constructor;
+  private boolean initailizer;
 
   public AccessModifier getAccessModifier() {
     return accessModifier;
@@ -36,5 +37,13 @@ public class Type {
 
   public void setConstructor(boolean constructor) {
     this.constructor = constructor;
+  }
+
+  public boolean isInitailizer() {
+    return initailizer;
+  }
+
+  public void setInitailizer(boolean initailizer) {
+    this.initailizer = initailizer;
   }
 }

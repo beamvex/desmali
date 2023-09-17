@@ -38,6 +38,14 @@ public class MethodProcessor implements NestedLinesProcessor {
             method.setNativeModifier(true);
           } else if ("(".equals(token)) {
             methodName = false;
+          } else if ("<init>".equals(token)) {
+            methodName = false;
+            method.setConstructor(true);
+            method.setName(srcFile.getName());
+          } else if ("<clinit>".equals(token)) {
+            methodName = false;
+            method.setInitailizer(true);
+            method.setName("");
           } else if (methodName) {
             method.setName(token);
           }
