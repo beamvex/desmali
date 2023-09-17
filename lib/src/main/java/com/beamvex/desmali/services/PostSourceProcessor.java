@@ -9,6 +9,7 @@ import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.PackageDeclaration;
+import org.eclipse.jdt.core.dom.PrimitiveType;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -88,9 +89,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
           }
 
           if (!method.isReturnVoid() && !method.isConstructor()) {
-            LOG.info("return type of {} {}", method.getFQName(), method.getReturnType());
+            LOG.info("return type of {} {}", method.getName(), method.getReturnType());
+            String typeName = method.getReturnType().getName();
             if (method.getReturnType().isObject()) {
-              md.setReturnType2(ast.newSimpleType(ast.newName(method.getReturnType().getName())));
+              md.setReturnType2(ast.newSimpleType(ast.newName(typeName)));
+            } else {
+              md.setReturnType2(ast.newPrimitiveType(PrimitiveType.toCode(typeName)));
             }
           }
 

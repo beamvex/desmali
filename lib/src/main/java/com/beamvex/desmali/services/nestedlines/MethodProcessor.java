@@ -64,7 +64,7 @@ public class MethodProcessor implements NestedLinesProcessor {
             parameterProcessor.parseParameters(token, method, srcFile);
           } else if (returnType) {
             if ("V".equals(token)) {
-              method.setReturnVoid(false);
+              method.setReturnVoid(true);
             } else {
               method.setReturnType(namedProcessor.parseName(token, srcFile));
             }
