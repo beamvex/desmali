@@ -26,13 +26,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    String fqclazz = srcFile.getClazzName();
-    String clazz = fqclazz.substring(fqclazz.lastIndexOf(".") + 1);
-    String pkg = fqclazz.substring(0, fqclazz.lastIndexOf("."));
+    String clazz = srcFile.getName();
+    String pkg = srcFile.getPackageName();
 
     Name pkgname = ast.newName(pkg);
 
-    LOG.debug("processing class {} {} {}", fqclazz, clazz, pkg);
+    LOG.debug("processing class {} {}", clazz, pkg);
 
     CompilationUnit cu = ast.newCompilationUnit();
 
@@ -52,7 +51,11 @@ public class PostSourceProcessor implements SourceFileProcessor {
     for (NestedLines nested : srcFile.getNestedLines()) {
 
       if (nested instanceof Method) {
+        Method method = (Method) nested;
         MethodDeclaration md = ast.newMethodDeclaration();
+
+        md.setName(ast.newSimpleName(method.getName()));
+
         td.bodyDeclarations().add(md);
 
         Block block = ast.newBlock();

@@ -17,7 +17,15 @@ public class ClassNameSourceProcessor implements SourceFileProcessor {
   public boolean processFile(SourceFile srcFile) {
     LOG.debug("processing file {}", srcFile.getRelativePath());
 
-    srcFile.setClazzName(srcFile.getRelativePath().replace('\\', '.').replace(".smali", ""));
+    String fqclazz = srcFile.getRelativePath().replace('\\', '.').replace(".smali", "");
+
+    srcFile.setFQName(fqclazz);
+
+    String clazz = fqclazz.substring(fqclazz.lastIndexOf(".") + 1);
+    String pkg = fqclazz.substring(0, fqclazz.lastIndexOf("."));
+
+    srcFile.setName(clazz);
+    srcFile.setPackageName(pkg);
 
     return true;
   }

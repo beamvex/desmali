@@ -7,7 +7,8 @@ public class SourceFile extends NestedLines {
   private File baseDir;
   private File sourceFile;
   private String relativePath;
-  private String clazzName;
+  private String FQName;
+  private String packageName;
 
   public File getBaseDir() {
     return baseDir;
@@ -33,11 +34,19 @@ public class SourceFile extends NestedLines {
     this.relativePath = relativePath;
   }
 
-  public String getClazzName() {
-    return clazzName;
+  public String getFQName() {
+    return FQName;
   }
 
-  public void setClazzName(String clazzName) {
-    this.clazzName = clazzName;
+  public void setFQName(String fQName) {
+    FQName = fQName;
+  }
+
+  public String getPackageName() {
+    return packageName;
+  }
+
+  public void setPackageName(String packageName) {
+    this.packageName = packageName;
   }
 }
