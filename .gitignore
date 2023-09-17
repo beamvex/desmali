@@ -1,3 +1,4 @@
 /.gradle/
 lib/build
 lib/bin
+spring.log*
