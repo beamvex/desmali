@@ -1,6 +1,6 @@
 package com.beamvex.desmali.model;
 
-public class Type {
+public class Type extends Named {
   private AccessModifier accessModifier;
   private boolean staticModifier;
   private boolean nativeModifier;
