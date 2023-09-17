@@ -2,7 +2,9 @@ package com.beamvex.desmali.services;
 
 import java.lang.invoke.MethodHandles;
 import org.eclipse.jdt.core.dom.AST;
+import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CompilationUnit;
+import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.PackageDeclaration;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
@@ -10,6 +12,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import com.beamvex.desmali.model.Method;
+import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 
 @Service(value = "Post Source Processor")
@@ -44,6 +48,18 @@ public class PostSourceProcessor implements SourceFileProcessor {
     td.setName(ast.newSimpleName(clazz));
 
     cu.types().add(td);
+
+    for (NestedLines nested : srcFile.getNestedLines()) {
+
+      if (nested instanceof Method) {
+        MethodDeclaration md = ast.newMethodDeclaration();
+        td.bodyDeclarations().add(md);
+
+        Block block = ast.newBlock();
+        md.setBody(block);
+      }
+    }
+
     /*
         MethodDeclaration md = ast.newMethodDeclaration();
         td.bodyDeclarations().add(md);

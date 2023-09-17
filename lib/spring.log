@@ -45,3 +45,148 @@
 2023-09-16T11:29:43.967+01:00 DEBUG 41828 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static c ( Ljava/lang/String; ) V
 2023-09-16T11:29:43.968+01:00  INFO 41828 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
 2023-09-16T11:29:44.126+01:00  INFO 41828 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
+2023-09-16T12:32:59.982+01:00  INFO 35880 --- [main] com.beamvex.desmali.DesmaliApplication   : Starting DesmaliApplication using Java 20.0.1 with PID 35880 (C:\Users\rober\git\desmali\lib\build\classes\java\main started by rober in C:\Users\rober\git\desmali\lib)
+2023-09-16T12:32:59.985+01:00  INFO 35880 --- [main] com.beamvex.desmali.DesmaliApplication   : No active profile set, falling back to 1 default profile: "default"
+2023-09-16T12:33:00.465+01:00  INFO 35880 --- [main] com.beamvex.desmali.DesmaliApplication   : Started DesmaliApplication in 0.891 seconds (process running for 1.128)
+2023-09-16T12:33:00.468+01:00  INFO 35880 --- [main] com.beamvex.desmali.DesmaliApplication   : EXECUTING : command line runner
+2023-09-16T12:33:00.468+01:00  INFO 35880 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes1
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\A.smali
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .annotation build Landroid/annotation/TargetApi;
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private acf : Landroid/app/AppComponentFactory;
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignACF : Landroid/app/AppComponentFactory;
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignAppName : Ljava/lang/String;
+2023-09-16T12:33:00.701+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private orignName : Ljava/lang/String;
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private packageName : Ljava/lang/String;
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field private supportInstantiateClassLoader : Z
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native al ( Ljava/lang/ClassLoader;Landroid/content/pm/ApplicationInfo;Ljava/lang/String;Ljava/lang/String; ) Ljava/lang/ClassLoader;
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public declared-synchronized getACF ( Ljava/lang/ClassLoader; ) Landroid/app/AppComponentFactory;
+2023-09-16T12:33:00.702+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public instantiateActivity ( Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Intent; ) Landroid/app/Activity;
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\a8\p.smali
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field o : Ldalvik/system/BaseDexClassLoader;
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( Ldalvik/system/BaseDexClassLoader;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader; ) V
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public findLibrary ( Ljava/lang/String; ) Ljava/lang/String;
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method protected findResource ( Ljava/lang/String; ) Ljava/net/URL;
+2023-09-16T12:33:00.735+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method protected findResources ( Ljava/lang/String; ) Ljava/util/Enumeration;
+2023-09-16T12:33:00.738+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\N.smali
+2023-09-16T12:33:00.738+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field static la : Z
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method static constructor <clinit> ( ) V
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native al ( Ljava/lang/ClassLoader;Landroid/content/pm/ApplicationInfo;Ljava/lang/String;Ljava/lang/String; ) Ljava/lang/ClassLoader;
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native b2b ( [BI ) [B
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native l ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native m ( Ljava/lang/String;I ) V
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native r ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native ra ( Landroid/app/Application;Ljava/lang/String; ) Z
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static native sa ( Ljava/lang/String;Ljava/lang/String; ) V
+2023-09-16T12:33:00.739+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static x ( ) Z
+2023-09-16T12:33:00.751+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : processing file s\h\e\l\l\S.smali
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static f : Ljava/lang/String;
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static l : Z
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static m : Z
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static n : Landroid/app/Application;
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .field public static p : Ljava/lang/String;
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method static constructor <clinit> ( ) V
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public constructor <init> ( ) V
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static a ( ) Ljava/lang/String;
+2023-09-16T12:33:00.752+01:00 DEBUG 35880 --- [main] c.b.d.services.SmaliSourceProcessor      : .method public static c ( Ljava/lang/String; ) V
+2023-09-16T12:33:00.753+01:00  INFO 35880 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
+2023-09-16T12:33:00.916+01:00  INFO 35880 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
+2023-09-16T12:35:13.515+01:00  INFO 2436 --- [main] com.beamvex.desmali.DesmaliApplication   : Starting DesmaliApplication using Java 20.0.1 with PID 2436 (C:\Users\rober\git\desmali\lib\build\classes\java\main started by rober in C:\Users\rober\git\desmali\lib)
+2023-09-16T12:35:13.519+01:00  INFO 2436 --- [main] com.beamvex.desmali.DesmaliApplication   : No active profile set, falling back to 1 default profile: "default"
+2023-09-16T12:35:14.029+01:00  INFO 2436 --- [main] com.beamvex.desmali.DesmaliApplication   : Started DesmaliApplication in 0.97 seconds (process running for 1.257)
+2023-09-16T12:35:14.030+01:00  INFO 2436 --- [main] com.beamvex.desmali.DesmaliApplication   : EXECUTING : command line runner
+2023-09-16T12:35:14.031+01:00  INFO 2436 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes1
+2023-09-16T12:35:14.267+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.A A s.h.e.l.l
+2023-09-16T12:35:14.275+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class A {
+}
+
+2023-09-16T12:35:14.281+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.a8.p p s.h.e.l.l.a8
+2023-09-16T12:35:14.281+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l.a8;
+class p {
+}
+
+2023-09-16T12:35:14.284+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.N N s.h.e.l.l
+2023-09-16T12:35:14.284+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class N {
+}
+
+2023-09-16T12:35:14.297+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.S S s.h.e.l.l
+2023-09-16T12:35:14.297+01:00 DEBUG 2436 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class S {
+}
+
+2023-09-16T12:35:14.298+01:00  INFO 2436 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
+2023-09-16T12:35:14.465+01:00  INFO 2436 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
+2023-09-16T15:05:58.830+01:00  INFO 67132 --- [main] com.beamvex.desmali.DesmaliApplication   : Starting DesmaliApplication using Java 20.0.1 with PID 67132 (C:\Users\rober\git\desmali\lib\build\classes\java\main started by rober in C:\Users\rober\git\desmali\lib)
+2023-09-16T15:05:58.833+01:00  INFO 67132 --- [main] com.beamvex.desmali.DesmaliApplication   : No active profile set, falling back to 1 default profile: "default"
+2023-09-16T15:05:59.341+01:00  INFO 67132 --- [main] com.beamvex.desmali.DesmaliApplication   : Started DesmaliApplication in 0.913 seconds (process running for 1.146)
+2023-09-16T15:05:59.343+01:00  INFO 67132 --- [main] com.beamvex.desmali.DesmaliApplication   : EXECUTING : command line runner
+2023-09-16T15:05:59.343+01:00  INFO 67132 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes1
+2023-09-16T15:05:59.604+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.A A s.h.e.l.l
+2023-09-16T15:05:59.611+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class A {
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+}
+
+2023-09-16T15:05:59.618+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.a8.p p s.h.e.l.l.a8
+2023-09-16T15:05:59.618+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l.a8;
+class p {
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+}
+
+2023-09-16T15:05:59.621+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.N N s.h.e.l.l
+2023-09-16T15:05:59.621+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class N {
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+}
+
+2023-09-16T15:05:59.635+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : processing class s.h.e.l.l.S S s.h.e.l.l
+2023-09-16T15:05:59.635+01:00 DEBUG 67132 --- [main] c.b.d.services.PostSourceProcessor       : package s.h.e.l.l;
+class S {
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+  void MISSING(){
+  }
+}
+
+2023-09-16T15:05:59.637+01:00  INFO 67132 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
+2023-09-16T15:05:59.803+01:00  INFO 67132 --- [main] c.b.d.services.SourceDirectoryProcessor  : Processing Source files in C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
