@@ -1,0 +1,40 @@
+package com.beamvex.desmali.model;
+
+public class Type {
+  private AccessModifier accessModifier;
+  private boolean staticModifier;
+  private boolean nativeModifier;
+  private boolean constructor;
+
+  public AccessModifier getAccessModifier() {
+    return accessModifier;
+  }
+
+  public void setAccessModifier(AccessModifier accessModifier) {
+    this.accessModifier = accessModifier;
+  }
+
+  public boolean isStaticModifier() {
+    return staticModifier;
+  }
+
+  public void setStaticModifier(boolean staticModifier) {
+    this.staticModifier = staticModifier;
+  }
+
+  public boolean isNativeModifier() {
+    return nativeModifier;
+  }
+
+  public void setNativeModifier(boolean nativeModifier) {
+    this.nativeModifier = nativeModifier;
+  }
+
+  public boolean isConstructor() {
+    return constructor;
+  }
+
+  public void setConstructor(boolean constructor) {
+    this.constructor = constructor;
+  }
+}
