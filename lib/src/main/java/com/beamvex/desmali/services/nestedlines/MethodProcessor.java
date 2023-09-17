@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import com.beamvex.desmali.model.AccessModifier;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
@@ -19,7 +20,29 @@ public class MethodProcessor implements NestedLinesProcessor {
   public boolean processNestedLines(SourceFile srcFile, NestedLines nestedLines) {
     if (nestedLines instanceof Method) {
 
-      LOG.info("{}", nestedLines.getTokenisedLines().get(0));
+      Method method = (Method) nestedLines;
+      LOG.info("{}", method.getTokenisedLines().get(0));
+
+      boolean first = true;
+      boolean methodName = true;
+      for (String token : method.getTokenisedLines().get(0)) {
+        if (first) {
+          first = false;
+        } else {
+          AccessModifier access = AccessModifier.of(token);
+          if (access != null) {
+            method.setAccessModifier(access);
+          } else if ("static".equals(token)) {
+            method.setStaticModifier(true);
+          } else if ("native".equals(token)) {
+            method.setNativeModifier(true);
+          } else if ("(".equals(token)) {
+            methodName = false;
+          } else if (methodName) {
+            method.setName(token);
+          }
+        }
+      }
     }
 
     return true;
