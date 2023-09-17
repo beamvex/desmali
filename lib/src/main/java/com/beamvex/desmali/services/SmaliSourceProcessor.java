@@ -9,6 +9,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
+import com.beamvex.desmali.services.nestedlines.NestedLinesProcessor;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 
 @Service(value = "Smali Source Processor")
@@ -19,21 +20,18 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
 
   @Autowired private ExceptionSoftner softner;
 
+  @Autowired private List<NestedLinesProcessor> processors;
+
   @Override
   public boolean processFile(SourceFile srcFile) {
     LOG.debug("processing file {}", srcFile.getRelativePath());
 
     for (NestedLines nested : srcFile.getNestedLines()) {
-      for (List<String> tokenLine : nested.getTokenisedLines()) {
-        StringBuilder sb = new StringBuilder();
-        for (String token : tokenLine) {
-          if (sb.length() > 0) {
-            sb.append(" ");
-          }
-          sb.append(token);
+
+      for (NestedLinesProcessor processor : processors) {
+        if (!processor.processNestedLines(srcFile, nested)) {
+          return false;
         }
-        LOG.debug("{}", sb);
-        break;
       }
     }
 
