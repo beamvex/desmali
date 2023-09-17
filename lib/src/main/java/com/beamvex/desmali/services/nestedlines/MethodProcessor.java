@@ -3,18 +3,22 @@ package com.beamvex.desmali.services.nestedlines;
 import java.lang.invoke.MethodHandles;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.AccessModifier;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
+import com.beamvex.desmali.services.method.ParameterProcessor;
 
 @Service
 @Order(value = 1000)
 public class MethodProcessor implements NestedLinesProcessor {
 
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  @Autowired private ParameterProcessor parameterProcessor;
 
   @Override
   public boolean processNestedLines(SourceFile srcFile, NestedLines nestedLines) {
@@ -25,6 +29,8 @@ public class MethodProcessor implements NestedLinesProcessor {
 
       boolean first = true;
       boolean methodName = true;
+      boolean returnType = false;
+      boolean parameters = false;
       for (String token : method.getTokenisedLines().get(0)) {
         if (first) {
           first = false;
@@ -38,6 +44,10 @@ public class MethodProcessor implements NestedLinesProcessor {
             method.setNativeModifier(true);
           } else if ("(".equals(token)) {
             methodName = false;
+            parameters = true;
+          } else if (")".equals(token)) {
+            parameters = false;
+            returnType = true;
           } else if ("<init>".equals(token)) {
             methodName = false;
             method.setConstructor(true);
@@ -48,6 +58,14 @@ public class MethodProcessor implements NestedLinesProcessor {
             method.setName("");
           } else if (methodName) {
             method.setName(token);
+          } else if (parameters) {
+            parameterProcessor.parseParameters(token, method, srcFile);
+          } else if (returnType) {
+            if ("V".equals(token)) {
+              method.setReturnVoid(false);
+            } else {
+              method.setReturnType(token);
+            }
           }
         }
       }
