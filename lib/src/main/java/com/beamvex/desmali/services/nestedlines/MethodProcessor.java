@@ -11,6 +11,7 @@ import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.method.ParameterProcessor;
+import com.beamvex.desmali.services.utils.NamedProcessor;
 
 @Service
 @Order(value = 1000)
@@ -19,6 +20,7 @@ public class MethodProcessor implements NestedLinesProcessor {
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Autowired private ParameterProcessor parameterProcessor;
+  @Autowired private NamedProcessor namedProcessor;
 
   @Override
   public boolean processNestedLines(SourceFile srcFile, NestedLines nestedLines) {
@@ -64,7 +66,7 @@ public class MethodProcessor implements NestedLinesProcessor {
             if ("V".equals(token)) {
               method.setReturnVoid(false);
             } else {
-              method.setReturnType(token);
+              method.setReturnType(namedProcessor.parseName(token, srcFile));
             }
           }
         }

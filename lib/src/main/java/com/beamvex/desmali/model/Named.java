@@ -5,6 +5,15 @@ public class Named {
   private String FQName;
   private boolean javaLang;
   private boolean object;
+  private boolean array;
+
+  public boolean isArray() {
+    return array;
+  }
+
+  public void setArray(boolean array) {
+    this.array = array;
+  }
 
   public boolean isJavaLang() {
     return javaLang;

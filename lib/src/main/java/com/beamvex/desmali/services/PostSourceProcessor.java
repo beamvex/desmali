@@ -87,6 +87,13 @@ public class PostSourceProcessor implements SourceFileProcessor {
             md.setName(ast.newSimpleName(method.getName()));
           }
 
+          if (!method.isReturnVoid() && !method.isConstructor()) {
+            LOG.info("return type of {} {}", method.getFQName(), method.getReturnType());
+            if (method.getReturnType().isObject()) {
+              md.setReturnType2(ast.newSimpleType(ast.newName(method.getReturnType().getName())));
+            }
+          }
+
           td.bodyDeclarations().add(md);
 
           Block block = ast.newBlock();

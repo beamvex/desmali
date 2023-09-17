@@ -5,15 +5,15 @@ import java.util.List;
 
 public class Method extends NestedLines {
 
-  private String returnType;
+  private Named returnType;
   private final List<Named> parameters = new ArrayList<>();
   private boolean returnVoid;
 
-  public String getReturnType() {
+  public Named getReturnType() {
     return returnType;
   }
 
-  public void setReturnType(String returnType) {
+  public void setReturnType(Named returnType) {
     this.returnType = returnType;
   }
 

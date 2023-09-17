@@ -1,6 +1,8 @@
 package com.beamvex.desmali.model;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SourceFile extends NestedLines {
 
@@ -9,6 +11,12 @@ public class SourceFile extends NestedLines {
   private String relativePath;
 
   private String packageName;
+
+  private final List<Named> imports = new ArrayList<Named>();
+
+  public List<Named> getImports() {
+    return imports;
+  }
 
   public File getBaseDir() {
     return baseDir;
