@@ -5,6 +5,7 @@ import java.lang.reflect.Modifier;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CompilationUnit;
+import org.eclipse.jdt.core.dom.ImportDeclaration;
 import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.Name;
@@ -44,11 +45,14 @@ public class PostSourceProcessor implements SourceFileProcessor {
     PackageDeclaration p1 = ast.newPackageDeclaration();
     p1.setName(pkgname);
     cu.setPackage(p1);
-    /*
-        ImportDeclaration id = ast.newImportDeclaration();
-        id.setName(ast.newName(new String[] {"java", "util", "Set"}));
-        cu.imports().add(id);
-    */
+
+    for (Named importClazz : srcFile.getImports()) {
+
+      ImportDeclaration id = ast.newImportDeclaration();
+      id.setName(ast.newName(importClazz.getFQName()));
+      cu.imports().add(id);
+    }
+
     TypeDeclaration td = ast.newTypeDeclaration();
     td.setName(ast.newSimpleName(clazz));
 
@@ -78,6 +82,22 @@ public class PostSourceProcessor implements SourceFileProcessor {
             md.setConstructor(true);
           }
 
+          if (method.getAccessModifier() == null) {
+            LOG.error("broke {} {}", srcFile.getFQName(), method.getName());
+          }
+
+          switch (method.getAccessModifier()) {
+            case PRIVATE:
+              md.modifiers().addAll(ast.newModifiers(Modifier.PRIVATE));
+              break;
+            case PROTECTED:
+              md.modifiers().addAll(ast.newModifiers(Modifier.PROTECTED));
+              break;
+            case PUBLIC:
+              md.modifiers().addAll(ast.newModifiers(Modifier.PUBLIC));
+              break;
+          }
+
           if (method.isStaticModifier()) {
 
             md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
@@ -97,7 +117,7 @@ public class PostSourceProcessor implements SourceFileProcessor {
           }
 
           if (!method.isReturnVoid() && !method.isConstructor()) {
-            LOG.info("return type of {} {}", method.getName(), method.getReturnType());
+            LOG.debug("return type of {} {}", method.getName(), method.getReturnType());
             Named returnNamed = method.getReturnType();
             String typeName = returnNamed.getName();
             Type returnType;
@@ -113,10 +133,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
             md.setReturnType2(returnType);
           }
 
-          td.bodyDeclarations().add(md);
+          if (method.isHasBody()) {
 
-          Block block = ast.newBlock();
-          md.setBody(block);
+            Block block = ast.newBlock();
+            md.setBody(block);
+          }
+          td.bodyDeclarations().add(md);
         }
       }
     }

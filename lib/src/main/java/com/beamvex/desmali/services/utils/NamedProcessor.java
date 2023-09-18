@@ -16,7 +16,7 @@ public class NamedProcessor {
   public Named parseName(String typeString, SourceFile srcFile) {
     Named result = new Named();
 
-    LOG.info("parsing {}", typeString);
+    LOG.debug("parsing {}", typeString);
 
     String tmpTypeString = typeString;
 

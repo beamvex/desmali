@@ -27,7 +27,7 @@ public class MethodProcessor implements NestedLinesProcessor {
     if (nestedLines instanceof Method) {
 
       Method method = (Method) nestedLines;
-      LOG.info("{}", method.getTokenisedLines().get(0));
+      LOG.debug("{}", method.getTokenisedLines().get(0));
 
       boolean first = true;
       boolean methodName = true;
@@ -44,6 +44,7 @@ public class MethodProcessor implements NestedLinesProcessor {
             method.setStaticModifier(true);
           } else if ("native".equals(token)) {
             method.setNativeModifier(true);
+            method.setHasBody(false);
           } else if ("(".equals(token)) {
             methodName = false;
             parameters = true;

@@ -8,6 +8,7 @@ public class Method extends NestedLines {
   private Named returnType;
   private final List<Named> parameters = new ArrayList<>();
   private boolean returnVoid;
+  private boolean hasBody = true;
 
   public Named getReturnType() {
     return returnType;
@@ -27,5 +28,13 @@ public class Method extends NestedLines {
 
   public List<Named> getParameters() {
     return parameters;
+  }
+
+  public boolean isHasBody() {
+    return hasBody;
+  }
+
+  public void setHasBody(boolean hasBody) {
+    this.hasBody = hasBody;
   }
 }
