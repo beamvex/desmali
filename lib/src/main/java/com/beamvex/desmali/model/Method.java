@@ -6,7 +6,7 @@ import java.util.List;
 public class Method extends NestedLines {
 
   private Named returnType;
-  private final List<Named> parameters = new ArrayList<>();
+  private final List<Param> parameters = new ArrayList<>();
   private boolean returnVoid;
   private boolean hasBody = true;
 
@@ -26,7 +26,7 @@ public class Method extends NestedLines {
     this.returnVoid = returnVoid;
   }
 
-  public List<Named> getParameters() {
+  public List<Param> getParameters() {
     return parameters;
   }
 
