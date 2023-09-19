@@ -23,7 +23,9 @@ public class FilterSourceProcessor implements SourceFileProcessor {
 
     for (String filter : config.getFilter()) {
       if (srcFile.getFQName().startsWith(filter)) {
-        return true;
+        if (!srcFile.getFQName().contains("package-info")) {
+          return true;
+        }
       }
     }
 

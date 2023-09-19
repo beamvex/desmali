@@ -29,6 +29,7 @@ public class DesmaliApplication implements CommandLineRunner {
       processor.process();
     } catch (Throwable t) {
       LOG.error("Oh Dear {}", t.getLocalizedMessage());
+      LOG.error("Oh Dear", t);
     }
   }
 }

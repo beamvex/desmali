@@ -37,139 +37,150 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
   @Override
   public boolean processFile(SourceFile srcFile) {
-    String clazz = srcFile.getName();
-    String pkg = srcFile.getPackageName();
+    try {
+      String clazz = srcFile.getName();
+      String pkg = srcFile.getPackageName();
 
-    Name pkgname = ast.newName(pkg);
+      Name pkgname = ast.newName(pkg);
 
-    LOG.debug("processing class {} {}", clazz, pkg);
+      LOG.debug("processing class {} {}", clazz, pkg);
 
-    CompilationUnit cu = ast.newCompilationUnit();
+      CompilationUnit cu = ast.newCompilationUnit();
 
-    PackageDeclaration p1 = ast.newPackageDeclaration();
-    p1.setName(pkgname);
-    cu.setPackage(p1);
+      PackageDeclaration p1 = ast.newPackageDeclaration();
+      p1.setName(pkgname);
+      cu.setPackage(p1);
 
-    for (Named importClazz : srcFile.getImports()) {
+      for (Named importClazz : srcFile.getImports()) {
 
-      ImportDeclaration id = ast.newImportDeclaration();
-      try {
-        id.setName(ast.newName(importClazz.getFQName()));
-      } catch (IllegalArgumentException iae) {
-        LOG.error("import class failed: {} {}", importClazz, srcFile);
-        exceptionSoftner.soften(iae);
+        ImportDeclaration id = ast.newImportDeclaration();
+        try {
+          id.setName(ast.newName(importClazz.getFQName()));
+        } catch (IllegalArgumentException iae) {
+          LOG.error("import class failed: {} {}", importClazz, srcFile);
+          exceptionSoftner.soften(iae);
+        }
+        cu.imports().add(id);
       }
-      cu.imports().add(id);
-    }
 
-    TypeDeclaration td = ast.newTypeDeclaration();
-    td.setName(ast.newSimpleName(clazz));
+      TypeDeclaration td = ast.newTypeDeclaration();
+      td.setName(ast.newSimpleName(clazz));
 
-    cu.types().add(td);
+      cu.types().add(td);
 
-    for (NestedLines nested : srcFile.getNestedLines()) {
+      for (NestedLines nested : srcFile.getNestedLines()) {
 
-      if (nested instanceof Method) {
-        Method method = (Method) nested;
+        if (nested instanceof Method) {
+          Method method = (Method) nested;
 
-        if (method.isInitailizer()) {
-          Initializer md = ast.newInitializer();
-          td.bodyDeclarations().add(md);
+          try {
+            if (method.isInitailizer()) {
+              Initializer md = ast.newInitializer();
+              td.bodyDeclarations().add(md);
 
-          if (method.isStaticModifier()) {
+              if (method.isStaticModifier()) {
 
-            md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
-            LOG.trace(" adding modifier {}", md.modifiers());
+                md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
+                LOG.trace(" adding modifier {}", md.modifiers());
+              }
+
+              Block block = ast.newBlock();
+              md.setBody(block);
+            } else {
+              MethodDeclaration md = ast.newMethodDeclaration();
+
+              if (method.isConstructor()) {
+                md.setConstructor(true);
+              }
+
+              if (method.getAccessModifier() == null) {
+                LOG.error("broke {} {}", srcFile.getFQName(), method.getName());
+              }
+
+              switch (method.getAccessModifier()) {
+                case PRIVATE:
+                  md.modifiers().addAll(ast.newModifiers(Modifier.PRIVATE));
+                  break;
+                case PROTECTED:
+                  md.modifiers().addAll(ast.newModifiers(Modifier.PROTECTED));
+                  break;
+                case PUBLIC:
+                  md.modifiers().addAll(ast.newModifiers(Modifier.PUBLIC));
+                  break;
+              }
+
+              if (method.isStaticModifier()) {
+
+                md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
+                LOG.trace(" adding modifier {}", md.modifiers());
+              }
+
+              if (method.isNativeModifier()) {
+
+                md.modifiers().addAll(ast.newModifiers(Modifier.NATIVE));
+                LOG.trace(" adding modifier {}", md.modifiers());
+              }
+
+              if (StringUtils.isEmpty(method.getName())) {
+
+              } else {
+                md.setName(ast.newSimpleName(method.getName()));
+              }
+
+              if (!method.isReturnVoid() && !method.isConstructor()) {
+                LOG.debug("return type of {} {}", method.getName(), method.getReturnType());
+                Named returnNamed = method.getReturnType();
+                String typeName = returnNamed.getName();
+                Type returnType;
+                if (method.getReturnType().isObject()) {
+                  returnType = ast.newSimpleType(ast.newName(typeName));
+                } else {
+                  returnType = ast.newPrimitiveType(PrimitiveType.toCode(typeName));
+                }
+                if (returnNamed.isArray()) {
+                  returnType = ast.newArrayType(returnType);
+                }
+                if (returnNamed.isArrayOfArrays()) {
+                  returnType = ast.newArrayType(returnType);
+                }
+
+                md.setReturnType2(returnType);
+              }
+
+              if (method.isHasBody()) {
+
+                Block block = ast.newBlock();
+                md.setBody(block);
+              }
+              td.bodyDeclarations().add(md);
+            }
+          } catch (IllegalArgumentException iae) {
+            LOG.error("method failed: {} {}", method, srcFile);
+            exceptionSoftner.soften(iae);
           }
+        }
+      }
+
+      /*
+          MethodDeclaration md = ast.newMethodDeclaration();
+          td.bodyDeclarations().add(md);
 
           Block block = ast.newBlock();
           md.setBody(block);
-        } else {
-          MethodDeclaration md = ast.newMethodDeclaration();
 
-          if (method.isConstructor()) {
-            md.setConstructor(true);
-          }
+          MethodInvocation mi = ast.newMethodInvocation();
+          mi.setName(ast.newSimpleName("x"));
 
-          if (method.getAccessModifier() == null) {
-            LOG.error("broke {} {}", srcFile.getFQName(), method.getName());
-          }
+          ExpressionStatement e = ast.newExpressionStatement(mi);
+          block.statements().add(e);
+      */
+      LOG.debug("{}", cu);
 
-          switch (method.getAccessModifier()) {
-            case PRIVATE:
-              md.modifiers().addAll(ast.newModifiers(Modifier.PRIVATE));
-              break;
-            case PROTECTED:
-              md.modifiers().addAll(ast.newModifiers(Modifier.PROTECTED));
-              break;
-            case PUBLIC:
-              md.modifiers().addAll(ast.newModifiers(Modifier.PUBLIC));
-              break;
-          }
-
-          if (method.isStaticModifier()) {
-
-            md.modifiers().addAll(ast.newModifiers(Modifier.STATIC));
-            LOG.trace(" adding modifier {}", md.modifiers());
-          }
-
-          if (method.isNativeModifier()) {
-
-            md.modifiers().addAll(ast.newModifiers(Modifier.NATIVE));
-            LOG.trace(" adding modifier {}", md.modifiers());
-          }
-
-          if (StringUtils.isEmpty(method.getName())) {
-
-          } else {
-            md.setName(ast.newSimpleName(method.getName()));
-          }
-
-          if (!method.isReturnVoid() && !method.isConstructor()) {
-            LOG.debug("return type of {} {}", method.getName(), method.getReturnType());
-            Named returnNamed = method.getReturnType();
-            String typeName = returnNamed.getName();
-            Type returnType;
-            if (method.getReturnType().isObject()) {
-              returnType = ast.newSimpleType(ast.newName(typeName));
-            } else {
-              returnType = ast.newPrimitiveType(PrimitiveType.toCode(typeName));
-            }
-            if (returnNamed.isArray()) {
-              returnType = ast.newArrayType(returnType);
-            }
-            if (returnNamed.isArrayOfArrays()) {
-              returnType = ast.newArrayType(returnType);
-            }
-
-            md.setReturnType2(returnType);
-          }
-
-          if (method.isHasBody()) {
-
-            Block block = ast.newBlock();
-            md.setBody(block);
-          }
-          td.bodyDeclarations().add(md);
-        }
-      }
+      return true;
+    } catch (IllegalArgumentException iae) {
+      LOG.error("class failed: {}", srcFile);
+      exceptionSoftner.soften(iae);
     }
-
-    /*
-        MethodDeclaration md = ast.newMethodDeclaration();
-        td.bodyDeclarations().add(md);
-
-        Block block = ast.newBlock();
-        md.setBody(block);
-
-        MethodInvocation mi = ast.newMethodInvocation();
-        mi.setName(ast.newSimpleName("x"));
-
-        ExpressionStatement e = ast.newExpressionStatement(mi);
-        block.statements().add(e);
-    */
-    LOG.debug("{}", cu);
-
-    return true;
+    return false;
   }
 }
