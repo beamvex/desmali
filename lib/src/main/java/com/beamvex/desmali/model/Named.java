@@ -1,11 +1,22 @@
 package com.beamvex.desmali.model;
 
+import org.apache.commons.lang3.builder.ToStringBuilder;
+
 public class Named {
   private String name;
   private String FQName;
   private boolean javaLang;
   private boolean object;
   private boolean array;
+  private boolean arrayOfArrays;
+
+  public boolean isArrayOfArrays() {
+    return arrayOfArrays;
+  }
+
+  public void setArrayOfArrays(boolean arrayOfArrays) {
+    this.arrayOfArrays = arrayOfArrays;
+  }
 
   public boolean isArray() {
     return array;
@@ -45,5 +56,16 @@ public class Named {
 
   public void setFQName(String fQName) {
     FQName = fQName;
+  }
+
+  @Override
+  public String toString() {
+    return new ToStringBuilder(this)
+        .append("name", name)
+        .append("fqname", FQName)
+        .append("javaLang", javaLang)
+        .append("object", object)
+        .append("array", array)
+        .toString();
   }
 }

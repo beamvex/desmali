@@ -4,11 +4,18 @@ srcFolder:
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
 filter:
   - s.h.e.l.l.
+  - rx.
+  - com.
+  - io.
+  - jp.
+  - org.
+  - net.
 logging:
   file:
     path: .
   level:
     com.beamvex.desmali.services.SmaliSourceProcessor: INFO
-    com.beamvex.desmali.services.PostSourceProcessor: DEBUG
+    com.beamvex.desmali.services.PostSourceProcessor: INFO
     com.beamvex.desmali.services.NestedLineProcessor: INFO
     com.beamvex.desmali.services.FilterSourceProcessor: INFO
+    com.beamvex.desmali.services.nestedlines.MethodProcessor: INFO

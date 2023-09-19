@@ -1,6 +1,7 @@
 package com.beamvex.desmali.services.utils;
 
 import java.lang.invoke.MethodHandles;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,11 @@ public class NamedProcessor {
 
     if (tmpTypeString.startsWith("[")) {
       result.setArray(true);
+      tmpTypeString = tmpTypeString.substring(1);
+    }
+
+    if (tmpTypeString.startsWith("[")) {
+      result.setArrayOfArrays(true);
       tmpTypeString = tmpTypeString.substring(1);
     }
 
@@ -47,6 +53,12 @@ public class NamedProcessor {
       result.setJavaLang(true);
     } else {
       if (result.isObject()) {
+
+        if (StringUtils.isEmpty(result.getFQName())) {
+          LOG.error("dodgy import {}", result);
+          throw new RuntimeException("dodgy import");
+        }
+
         srcFile.getImports().add(result);
       }
     }

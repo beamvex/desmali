@@ -15,6 +15,7 @@ import org.eclipse.jdt.core.dom.Type;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -22,6 +23,7 @@ import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
+import com.beamvex.desmali.services.utils.ExceptionSoftner;
 
 @Service(value = "Post Source Processor")
 @Order(value = 5000)
@@ -30,6 +32,8 @@ public class PostSourceProcessor implements SourceFileProcessor {
   private final AST ast = AST.newAST(AST.JLS3);
 
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  @Autowired ExceptionSoftner exceptionSoftner;
 
   @Override
   public boolean processFile(SourceFile srcFile) {
@@ -49,7 +53,12 @@ public class PostSourceProcessor implements SourceFileProcessor {
     for (Named importClazz : srcFile.getImports()) {
 
       ImportDeclaration id = ast.newImportDeclaration();
-      id.setName(ast.newName(importClazz.getFQName()));
+      try {
+        id.setName(ast.newName(importClazz.getFQName()));
+      } catch (IllegalArgumentException iae) {
+        LOG.error("import class failed: {} {}", importClazz, srcFile);
+        exceptionSoftner.soften(iae);
+      }
       cu.imports().add(id);
     }
 
@@ -127,6 +136,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
               returnType = ast.newPrimitiveType(PrimitiveType.toCode(typeName));
             }
             if (returnNamed.isArray()) {
+              returnType = ast.newArrayType(returnType);
+            }
+            if (returnNamed.isArrayOfArrays()) {
               returnType = ast.newArrayType(returnType);
             }
 

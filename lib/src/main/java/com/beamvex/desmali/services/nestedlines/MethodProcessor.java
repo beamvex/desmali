@@ -11,6 +11,7 @@ import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.method.ParameterProcessor;
+import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.NamedProcessor;
 
 @Service
@@ -18,6 +19,8 @@ import com.beamvex.desmali.services.utils.NamedProcessor;
 public class MethodProcessor implements NestedLinesProcessor {
 
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  @Autowired ExceptionSoftner exceptionSoftner;
 
   @Autowired private ParameterProcessor parameterProcessor;
   @Autowired private NamedProcessor namedProcessor;
@@ -29,48 +32,53 @@ public class MethodProcessor implements NestedLinesProcessor {
       Method method = (Method) nestedLines;
       LOG.debug("{}", method.getTokenisedLines().get(0));
 
-      boolean first = true;
-      boolean methodName = true;
-      boolean returnType = false;
-      boolean parameters = false;
-      for (String token : method.getTokenisedLines().get(0)) {
-        if (first) {
-          first = false;
-        } else {
-          AccessModifier access = AccessModifier.of(token);
-          if (access != null) {
-            method.setAccessModifier(access);
-          } else if ("static".equals(token)) {
-            method.setStaticModifier(true);
-          } else if ("native".equals(token)) {
-            method.setNativeModifier(true);
-            method.setHasBody(false);
-          } else if ("(".equals(token)) {
-            methodName = false;
-            parameters = true;
-          } else if (")".equals(token)) {
-            parameters = false;
-            returnType = true;
-          } else if ("<init>".equals(token)) {
-            methodName = false;
-            method.setConstructor(true);
-            method.setName(srcFile.getName());
-          } else if ("<clinit>".equals(token)) {
-            methodName = false;
-            method.setInitailizer(true);
-            method.setName("");
-          } else if (methodName) {
-            method.setName(token);
-          } else if (parameters) {
-            parameterProcessor.parseParameters(token, method, srcFile);
-          } else if (returnType) {
-            if ("V".equals(token)) {
-              method.setReturnVoid(true);
-            } else {
-              method.setReturnType(namedProcessor.parseName(token, srcFile));
+      try {
+        boolean first = true;
+        boolean methodName = true;
+        boolean returnType = false;
+        boolean parameters = false;
+        for (String token : method.getTokenisedLines().get(0)) {
+          if (first) {
+            first = false;
+          } else {
+            AccessModifier access = AccessModifier.of(token);
+            if (access != null) {
+              method.setAccessModifier(access);
+            } else if ("static".equals(token)) {
+              method.setStaticModifier(true);
+            } else if ("native".equals(token)) {
+              method.setNativeModifier(true);
+              method.setHasBody(false);
+            } else if ("(".equals(token)) {
+              methodName = false;
+              parameters = true;
+            } else if (")".equals(token)) {
+              parameters = false;
+              returnType = true;
+            } else if ("<init>".equals(token)) {
+              methodName = false;
+              method.setConstructor(true);
+              method.setName(srcFile.getName());
+            } else if ("<clinit>".equals(token)) {
+              methodName = false;
+              method.setInitailizer(true);
+              method.setName("");
+            } else if (methodName) {
+              method.setName(token);
+            } else if (parameters) {
+              parameterProcessor.parseParameters(token, method, srcFile);
+            } else if (returnType) {
+              if ("V".equals(token)) {
+                method.setReturnVoid(true);
+              } else {
+                method.setReturnType(namedProcessor.parseName(token, srcFile));
+              }
             }
           }
         }
+      } catch (Throwable t) {
+        LOG.error("import class failed: {} {}", method, srcFile);
+        exceptionSoftner.soften(t);
       }
     }
 

@@ -25,6 +25,10 @@ public class DesmaliApplication implements CommandLineRunner {
   public void run(String... args) {
     LOG.info("EXECUTING : command line runner");
 
-    processor.process();
+    try {
+      processor.process();
+    } catch (Throwable t) {
+      LOG.error("Oh Dear {}", t.getLocalizedMessage());
+    }
   }
 }
