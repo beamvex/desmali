@@ -2,3 +2,4 @@
 lib/build
 lib/bin
 spring.log*
+lib/output/

@@ -11,6 +11,8 @@ public class DesmaliConfig {
 
   private String[] filter;
 
+  private String destFolder;
+
   public String[] getSrcFolder() {
     return srcFolder;
   }
@@ -25,5 +27,13 @@ public class DesmaliConfig {
 
   public void setFilter(String[] filter) {
     this.filter = filter;
+  }
+
+  public String getDestFolder() {
+    return destFolder;
+  }
+
+  public void setDestFolder(String destFolder) {
+    this.destFolder = destFolder;
   }
 }

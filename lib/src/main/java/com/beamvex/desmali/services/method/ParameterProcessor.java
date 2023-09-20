@@ -38,7 +38,7 @@ public class ParameterProcessor {
           start = lastIndex;
         }
 
-        LOG.info("param: {}", sb);
+        LOG.debug("param: {}", sb);
         Named parameterType = namedProcessor.parseName(sb.toString(), srcFile);
 
         Param param = new Param();

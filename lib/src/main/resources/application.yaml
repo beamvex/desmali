@@ -2,6 +2,7 @@ srcFolder:
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes1
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes2
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
+destFolder: output
 filter:
   - s.h.e.l.l.
   - rx.
@@ -19,3 +20,4 @@ logging:
     com.beamvex.desmali.services.NestedLineProcessor: INFO
     com.beamvex.desmali.services.FilterSourceProcessor: INFO
     com.beamvex.desmali.services.nestedlines.MethodProcessor: INFO
+    com.beamvex.desmali.services.method.ParameterProcessor: INFO
