@@ -69,6 +69,22 @@ public class PostSourceProcessor implements SourceFileProcessor {
       TypeDeclaration td = outputUtils.getAst().newTypeDeclaration();
       td.setName(outputUtils.getAst().newSimpleName(clazz));
 
+      if (srcFile.getExtendClass() != null) {
+        td.setSuperclassType(
+            outputUtils
+                .getAst()
+                .newSimpleType(
+                    outputUtils.getAst().newSimpleName(srcFile.getExtendClass().getName())));
+      }
+
+      for (Named inter : srcFile.getImplementsClazz()) {
+        td.superInterfaceTypes()
+            .add(
+                outputUtils
+                    .getAst()
+                    .newSimpleType(outputUtils.getAst().newSimpleName(inter.getName())));
+      }
+
       cu.types().add(td);
 
       for (NestedLines nested : srcFile.getNestedLines()) {
