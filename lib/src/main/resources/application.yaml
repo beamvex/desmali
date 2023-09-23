@@ -4,13 +4,7 @@ srcFolder:
   - C:\\Users\\rober\\eclipse-workspace\\cathack\\smali_classes3
 destFolder: output
 filter:
-  - s.h.e.l.l.
-  - rx.
-  - com.
-  - io.
-  - jp.
-  - org.
-  - net.
+  - s.h.e.l.l.S
 logging:
   file:
     path: .

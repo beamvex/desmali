@@ -3,6 +3,7 @@ package com.beamvex.desmali.model;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class Named {
+
   private String name;
   private String FQName;
   private boolean javaLang;
