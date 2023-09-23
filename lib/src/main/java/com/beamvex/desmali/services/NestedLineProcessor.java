@@ -15,7 +15,7 @@ import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.Tokeniser;
 
-@Service(value = "Nest Line Source Processor")
+@Service(value = "Nested Line Source Processor")
 @Order(value = 750)
 public class NestedLineProcessor implements SourceFileProcessor {
 

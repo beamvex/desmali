@@ -3,6 +3,7 @@ package com.beamvex.desmali.services.output;
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
+import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import org.apache.commons.io.FileUtils;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
+import com.beamvex.desmali.model.Field;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.model.NestedLines;
@@ -37,6 +39,8 @@ public class PostSourceProcessor implements SourceFileProcessor {
   @Autowired OutputUtils outputUtils;
 
   @Autowired MethodOutputProcessor methodOutputProcessor;
+
+  @Autowired FieldOutputProcessor fieldOutputProcessor;
 
   @Override
   public boolean processFile(SourceFile srcFile) {
@@ -85,6 +89,24 @@ public class PostSourceProcessor implements SourceFileProcessor {
                     .newSimpleType(outputUtils.getAst().newSimpleName(inter.getName())));
       }
 
+      switch (srcFile.getAccessModifier()) {
+        case PRIVATE:
+          td.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PRIVATE));
+          break;
+        case PROTECTED:
+          td.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PROTECTED));
+          break;
+        case PUBLIC:
+          td.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PUBLIC));
+          break;
+      }
+
+      if (srcFile.isFinalModifier()) {
+
+        td.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.FINAL));
+        LOG.trace(" adding modifier {}", td.modifiers());
+      }
+
       cu.types().add(td);
 
       for (NestedLines nested : srcFile.getNestedLines()) {
@@ -92,6 +114,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
         if (nested instanceof Method) {
           Method method = (Method) nested;
           methodOutputProcessor.processMethod(method, td, srcFile);
+        } else if (nested instanceof Field) {
+          Field field = (Field) nested;
+          fieldOutputProcessor.processField(field, td, srcFile);
         }
       }
 

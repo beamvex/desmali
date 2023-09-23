@@ -25,7 +25,7 @@ public class TypeProcessor {
         if (access != null) {
           type.setAccessModifier(access);
         } else if (token.equals("final")) {
-          type.setFinalModifier(false);
+          type.setFinalModifier(true);
         }
       }
     }
