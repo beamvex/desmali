@@ -1,8 +1,10 @@
 package com.beamvex.desmali.model;
 
+import java.util.HashMap;
+import java.util.Map;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public class Named {
+public class Named extends HashMap<String, Object> {
 
   private String name;
   private String FQName;
@@ -67,6 +69,17 @@ public class Named {
         .append("javaLang", javaLang)
         .append("object", object)
         .append("array", array)
+        .append("attrs", mapToString())
         .toString();
+  }
+
+  private String mapToString() {
+    ToStringBuilder mapStrBldr = new ToStringBuilder(this);
+
+    for (Map.Entry<String, Object> entry : entrySet()) {
+      mapStrBldr.append(entry.getKey(), entry.getValue());
+    }
+
+    return mapStrBldr.toString();
   }
 }
