@@ -34,7 +34,7 @@ public class FieldProcessor implements NestedLinesProcessor {
         boolean first = true;
         boolean fieldName = true;
         boolean type = false;
-        LOG.info("Field tokens {}", field.getTokenisedLines().get(0));
+        LOG.debug("Field tokens {}", field.getTokenisedLines().get(0));
         for (String token : field.getTokenisedLines().get(0)) {
           if (first) {
             first = false;
@@ -50,16 +50,16 @@ public class FieldProcessor implements NestedLinesProcessor {
             } else if (":".equals(token)) {
               type = true;
             } else if (type) {
-              LOG.info("procesing field type {}", token);
+              LOG.debug("procesing field type {}", token);
               field.setType(namedProcessor.parseName(token, srcFile));
             }
           }
         }
 
-        LOG.info("procesed field {} {} {}", srcFile.getFQName(), field.getName(), field.getType());
+        LOG.debug("procesed field {} {} {}", srcFile.getFQName(), field.getName(), field.getType());
 
       } catch (Throwable t) {
-        LOG.error("import class failed: {} {}", field, srcFile);
+        LOG.error("field failed: {} {}", field, srcFile);
         exceptionSoftner.soften(t);
       }
     }
