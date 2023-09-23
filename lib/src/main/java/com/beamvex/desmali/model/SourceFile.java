@@ -13,6 +13,8 @@ public class SourceFile extends NestedLines {
   private String packageName;
 
   private final List<Named> imports = new ArrayList<Named>();
+  private Named extendClass;
+  private final List<Named> implementsClazz = new ArrayList<Named>();
 
   public List<Named> getImports() {
     return imports;
@@ -48,5 +50,17 @@ public class SourceFile extends NestedLines {
 
   public void setPackageName(String packageName) {
     this.packageName = packageName;
+  }
+
+  public Named getExtendClass() {
+    return extendClass;
+  }
+
+  public void setExtendClass(Named extendClass) {
+    this.extendClass = extendClass;
+  }
+
+  public List<Named> getImplementsClazz() {
+    return implementsClazz;
   }
 }

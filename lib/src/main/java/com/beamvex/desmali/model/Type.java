@@ -4,6 +4,7 @@ public class Type extends Named {
   private AccessModifier accessModifier = AccessModifier.PACKAGE;
   private boolean staticModifier;
   private boolean nativeModifier;
+  private boolean finalModifier;
   private boolean constructor;
   private boolean initailizer;
 
@@ -45,5 +46,13 @@ public class Type extends Named {
 
   public void setInitailizer(boolean initailizer) {
     this.initailizer = initailizer;
+  }
+
+  public boolean isFinalModifier() {
+    return finalModifier;
+  }
+
+  public void setFinalModifier(boolean finalModifier) {
+    this.finalModifier = finalModifier;
   }
 }
