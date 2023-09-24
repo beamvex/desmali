@@ -28,6 +28,8 @@ public class MethodOutputProcessor {
 
   @Autowired OutputUtils outputUtils;
 
+  @Autowired MethodBodyOutputProcessor methodBodyOutputProcessor;
+
   public boolean processMethod(Method method, TypeDeclaration td, SourceFile srcFile) {
 
     try {
@@ -42,6 +44,9 @@ public class MethodOutputProcessor {
         }
 
         Block block = outputUtils.getAst().newBlock();
+
+        methodBodyOutputProcessor.processMethod(method, block, srcFile);
+
         md.setBody(block);
       } else {
         MethodDeclaration md = outputUtils.getAst().newMethodDeclaration();
@@ -106,6 +111,7 @@ public class MethodOutputProcessor {
         if (method.isHasBody()) {
 
           Block block = outputUtils.getAst().newBlock();
+          methodBodyOutputProcessor.processMethod(method, block, srcFile);
           md.setBody(block);
         }
         td.bodyDeclarations().add(md);

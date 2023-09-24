@@ -11,6 +11,11 @@ public class Utils {
   private static Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   public void print(List<String> line) {
+    StringBuilder sb = lineOfTokens(line);
+    LOG.info(sb.toString());
+  }
+
+  public StringBuilder lineOfTokens(List<String> line) {
     StringBuilder sb = new StringBuilder();
     for (String part : line) {
       if (sb.length() > 0) {
@@ -18,6 +23,6 @@ public class Utils {
       }
       sb.append(part);
     }
-    LOG.info(sb.toString());
+    return sb;
   }
 }
