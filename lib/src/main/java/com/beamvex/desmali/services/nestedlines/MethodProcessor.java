@@ -13,6 +13,7 @@ import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.method.ParameterProcessor;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.NamedProcessor;
+import com.beamvex.desmali.services.utils.Utils;
 
 @Service
 @Order(value = 1000)
@@ -24,6 +25,8 @@ public class MethodProcessor implements NestedLinesProcessor {
 
   @Autowired private ParameterProcessor parameterProcessor;
   @Autowired private NamedProcessor namedProcessor;
+  @Autowired private MethodBodyProcessor methodBodyProcessor;
+  @Autowired Utils utils;
 
   @Override
   public boolean processNestedLines(SourceFile srcFile, NestedLines nestedLines) {
@@ -76,6 +79,9 @@ public class MethodProcessor implements NestedLinesProcessor {
             }
           }
         }
+
+        methodBodyProcessor.processBody(srcFile, method);
+
       } catch (Throwable t) {
         LOG.error("import class failed: {} {}", method, srcFile);
         exceptionSoftner.soften(t);
