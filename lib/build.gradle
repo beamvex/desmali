@@ -21,11 +21,10 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	// https://mvnrepository.com/artifact/commons-io/commons-io
 	implementation group: 'commons-io', name: 'commons-io', version: '2.13.0'
-	// https://mvnrepository.com/artifact/org.eclipse.jdt/org.eclipse.jdt.core
-	implementation group: 'org.eclipse.jdt', name: 'org.eclipse.jdt.core', version: '3.35.0'
 	// https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
 	implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.13.0'
-		
+	// https://mvnrepository.com/artifact/com.helger/jcodemodel
+	implementation group: 'com.helger', name: 'jcodemodel', version: '3.4.1'	
 }
 
 tasks.named('test') {

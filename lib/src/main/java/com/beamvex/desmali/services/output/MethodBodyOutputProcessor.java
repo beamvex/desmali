@@ -1,13 +1,10 @@
 package com.beamvex.desmali.services.output;
 
 import java.lang.invoke.MethodHandles;
-import java.util.List;
-import org.eclipse.jdt.core.dom.Block;
-import org.eclipse.jdt.core.dom.EmptyStatement;
-import org.eclipse.jdt.core.dom.LineComment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cglib.core.Block;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.SourceFile;
@@ -28,23 +25,29 @@ public class MethodBodyOutputProcessor {
   public boolean processMethod(Method method, Block block, SourceFile srcFile) {
 
     try {
+      /*
+            boolean first = true;
+            for (List<String> line : method.getTokenisedLines()) {
+              if (first) {
+                first = false;
+              } else {
 
-      boolean first = true;
-      for (List<String> line : method.getTokenisedLines()) {
-        if (first) {
-          first = false;
-        } else {
+                String comment = utils.lineOfTokens(line).toString();
 
-          String comment = utils.lineOfTokens(line).toString();
+                LineComment lineCom = outputUtils.getAst().newLineComment();
 
-          LineComment lineCom = outputUtils.getAst().newLineComment();
+                EmptyState~
+                ~
 
-          EmptyStatement stmt = outputUtils.getAst().newEmptyStatement();
 
-          block.statements().add(stmt);
-        }
-      }
 
+                qAment stmt = outputUtils.getAst().newEmptyStatement();
+
+
+                block.statements().add(stmt);
+              }
+            }
+      */
     } catch (IllegalArgumentException iae) {
       LOG.error("method body failed: {} {}", method, srcFile);
       exceptionSoftner.soften(iae);

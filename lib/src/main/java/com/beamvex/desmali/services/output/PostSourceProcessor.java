@@ -3,28 +3,20 @@ package com.beamvex.desmali.services.output;
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import java.lang.reflect.Modifier;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.FileSystems;
-import org.apache.commons.io.FileUtils;
-import org.eclipse.jdt.core.dom.CompilationUnit;
-import org.eclipse.jdt.core.dom.ImportDeclaration;
-import org.eclipse.jdt.core.dom.Name;
-import org.eclipse.jdt.core.dom.PackageDeclaration;
-import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
-import com.beamvex.desmali.model.Field;
-import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
-import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.SourceFileProcessor;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
+import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.JCodeModelException;
+import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.JPackage;
 
 @Service(value = "Post Source Processor")
 @Order(value = 5000)
@@ -45,50 +37,47 @@ public class PostSourceProcessor implements SourceFileProcessor {
   @Override
   public boolean processFile(SourceFile srcFile) {
     try {
-      String clazz = srcFile.getName();
-      String pkg = srcFile.getPackageName();
 
-      Name pkgname = outputUtils.getAst().newName(pkg);
+      JCodeModel codeModel = new JCodeModel();
+
+      String clazzName = srcFile.getName();
+      String pkgName = srcFile.getPackageName();
+
+      JPackage pkg = codeModel._package(pkgName);
+      JDefinedClass clazz = pkg._class(clazzName);
 
       LOG.debug("processing class {} {}", clazz, pkg);
 
-      CompilationUnit cu = outputUtils.getAst().newCompilationUnit();
+      /*
+            for (Named importClazz : srcFile.getImports()) {
 
-      PackageDeclaration p1 = outputUtils.getAst().newPackageDeclaration();
-      p1.setName(pkgname);
-      cu.setPackage(p1);
-
-      for (Named importClazz : srcFile.getImports()) {
-
-        ImportDeclaration id = outputUtils.getAst().newImportDeclaration();
-        try {
-          id.setName(outputUtils.getAst().newName(importClazz.getFQName()));
-        } catch (IllegalArgumentException iae) {
-          LOG.error("import class failed: {} {}", importClazz, srcFile);
-          exceptionSoftner.soften(iae);
-        }
-        cu.imports().add(id);
-      }
-
-      TypeDeclaration td = outputUtils.getAst().newTypeDeclaration();
-      td.setName(outputUtils.getAst().newSimpleName(clazz));
+              ImportDeclaration id = outputUtils.getAst().newImportDeclaration();
+              try {
+                id.setName(outputUtils.getAst().newName(importClazz.getFQName()));
+              } catch (IllegalArgumentException iae) {
+                LOG.error("import class failed: {} {}", importClazz, srcFile);
+                exceptionSoftner.soften(iae);
+              }
+              cu.imports().add(id);
+            }
+      */
 
       if (srcFile.getExtendClass() != null) {
-        td.setSuperclassType(
-            outputUtils
-                .getAst()
-                .newSimpleType(
-                    outputUtils.getAst().newSimpleName(srcFile.getExtendClass().getName())));
+
+        Named superClazzName = srcFile.getExtendClass();
+
+        JDefinedClass superClazz = codeModel._class(superClazzName.getFQName());
+
+        clazz._extends(superClazz);
       }
 
       for (Named inter : srcFile.getImplementsClazz()) {
-        td.superInterfaceTypes()
-            .add(
-                outputUtils
-                    .getAst()
-                    .newSimpleType(outputUtils.getAst().newSimpleName(inter.getName())));
+        JDefinedClass impls = codeModel._class(inter.getFQName());
+
+        clazz._extends(impls);
       }
 
+      /*
       switch (srcFile.getAccessModifier()) {
         case PRIVATE:
           td.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PRIVATE));
@@ -119,6 +108,7 @@ public class PostSourceProcessor implements SourceFileProcessor {
           fieldOutputProcessor.processField(field, td, srcFile);
         }
       }
+      */
 
       /*
           MethodDeclaration md = outputUtils.getAst().newMethodDeclaration();
@@ -134,18 +124,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
           block.statements().add(e);
       */
 
-      LOG.debug("{}", cu);
-
       File outDir = new File(config.getDestFolder());
 
-      File destDir =
-          new File(outDir, pkg.replace('.', FileSystems.getDefault().getSeparator().charAt(0)));
-
-      destDir.mkdirs();
-
-      File outFile = new File(destDir, clazz + ".java");
-
-      FileUtils.write(outFile, cu.toString(), StandardCharsets.UTF_8);
+      codeModel.build(outDir);
 
       return true;
     } catch (IllegalArgumentException iae) {
@@ -154,6 +135,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
     } catch (IOException e) {
       LOG.error("class failed: {}", srcFile);
       exceptionSoftner.soften(e);
+    } catch (JCodeModelException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
     }
     return false;
   }

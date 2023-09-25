@@ -1,21 +1,11 @@
 package com.beamvex.desmali.services.output;
 
 import java.lang.invoke.MethodHandles;
-import java.lang.reflect.Modifier;
-import org.eclipse.jdt.core.dom.Block;
-import org.eclipse.jdt.core.dom.Initializer;
-import org.eclipse.jdt.core.dom.MethodDeclaration;
-import org.eclipse.jdt.core.dom.SingleVariableDeclaration;
-import org.eclipse.jdt.core.dom.Type;
-import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 import com.beamvex.desmali.model.Method;
-import com.beamvex.desmali.model.Named;
-import com.beamvex.desmali.model.Param;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 
@@ -30,9 +20,10 @@ public class MethodOutputProcessor {
 
   @Autowired MethodBodyOutputProcessor methodBodyOutputProcessor;
 
-  public boolean processMethod(Method method, TypeDeclaration td, SourceFile srcFile) {
+  public boolean processMethod(Method method, Object td, SourceFile srcFile) {
 
     try {
+      /*
       if (method.isInitailizer()) {
         Initializer md = outputUtils.getAst().newInitializer();
         td.bodyDeclarations().add(md);
@@ -115,7 +106,9 @@ public class MethodOutputProcessor {
           md.setBody(block);
         }
         td.bodyDeclarations().add(md);
+
       }
+      */
     } catch (IllegalArgumentException iae) {
       LOG.error("method failed: {} {}", method, srcFile);
       exceptionSoftner.soften(iae);
