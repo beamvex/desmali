@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
+import com.beamvex.desmali.model.Param;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.helger.jcodemodel.AbstractJType;
@@ -86,33 +87,16 @@ public class MethodOutputProcessor {
           jcmethod = clazz.method(mods, returnType, method.getName());
         }
 
-        /*
-
-
-        if (StringUtils.isEmpty()) {
-
-        } else {
-          md.setName(outputUtils.getAst().newSimpleName(method.getName()));
+        if (method.isHasBody()) {
+          body = jcmethod.body();
         }
 
         for (Param param : method.getParameters()) {
 
-          SingleVariableDeclaration paramVar = outputUtils.getAst().newSingleVariableDeclaration();
+          AbstractJType pType = outputUtils.typeOf(param.getType());
 
-          paramVar.setType(outputUtils.typeOf(param.getType()));
-          paramVar.setName(outputUtils.getAst().newSimpleName(param.getName()));
-
-          md.parameters().add(paramVar);
+          jcmethod.param(pType, param.getName());
         }
-
-        if (method.isHasBody()) {
-
-          Block block = outputUtils.getAst().newBlock();
-          methodBodyOutputProcessor.processMethod(method, block, srcFile);
-          md.setBody(block);
-        }
-        td.bodyDeclarations().add(md);
-        */
       }
 
       methodBodyOutputProcessor.processMethod(method, body, srcFile);
