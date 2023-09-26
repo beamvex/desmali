@@ -8,7 +8,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
+import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
+import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JCodeModel;
 import com.helger.jcodemodel.writer.JCMWriter;
 
@@ -42,22 +44,24 @@ public class OutputUtils {
     return true;
   }
 
-  /*
-  public Type typeOf(Named returnNamed) {
-    Type returnType;
-    String typeName = returnNamed.getName();
-    if (returnNamed.isObject()) {
-      returnType = ast.newSimpleType(ast.newName(typeName));
-    } else {
-      returnType = ast.newPrimitiveType(PrimitiveType.toCode(typeName));
-    }
+  public AbstractJType typeOf(Named returnNamed) {
+    AbstractJType returnType;
+    String typeName = returnNamed.getFQName();
+
     if (returnNamed.isArray()) {
-      returnType = ast.newArrayType(returnType);
+      typeName += "[]";
     }
     if (returnNamed.isArrayOfArrays()) {
-      returnType = ast.newArrayType(returnType);
+      typeName += "[]";
     }
+
+    if (returnNamed.isObject()) {
+      returnType = codeModel.parseType(typeName);
+      ;
+    } else {
+      returnType = codeModel.parseType(typeName);
+    }
+
     return returnType;
   }
-  */
 }

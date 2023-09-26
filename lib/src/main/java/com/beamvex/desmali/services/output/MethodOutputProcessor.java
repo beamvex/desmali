@@ -6,8 +6,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.Method;
+import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
+import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JBlock;
 import com.helger.jcodemodel.JDefinedClass;
 import com.helger.jcodemodel.JMethod;
@@ -60,38 +62,37 @@ public class MethodOutputProcessor {
             break;
         }
 
-        if (method.isConstructor()) {
-          jcmethod = clazz.constructor(mods);
-        } else {
-          jcmethod = clazz.method(mods, outputUtils.getCodeModel().VOID, method.getName());
-        }
-
-        /*
         if (method.isStaticModifier()) {
-
-          md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.STATIC));
-          LOG.trace(" adding modifier {}", md.modifiers());
+          mods |= JMod.STATIC;
         }
 
         if (method.isNativeModifier()) {
 
-          md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.NATIVE));
-          LOG.trace(" adding modifier {}", md.modifiers());
+          mods |= JMod.NATIVE;
         }
 
-        if (StringUtils.isEmpty()) {
-
-        } else {
-          md.setName(outputUtils.getAst().newSimpleName(method.getName()));
-        }
+        AbstractJType returnType = outputUtils.getCodeModel().VOID;
 
         if (!method.isReturnVoid() && !method.isConstructor()) {
           LOG.debug("return type of {} {}", method.getName(), method.getReturnType());
           Named returnNamed = method.getReturnType();
 
-          Type returnType = outputUtils.typeOf(returnNamed);
+          returnType = outputUtils.typeOf(returnNamed);
+        }
 
-          md.setReturnType2(returnType);
+        if (method.isConstructor()) {
+          jcmethod = clazz.constructor(mods);
+        } else {
+          jcmethod = clazz.method(mods, returnType, method.getName());
+        }
+
+        /*
+
+
+        if (StringUtils.isEmpty()) {
+
+        } else {
+          md.setName(outputUtils.getAst().newSimpleName(method.getName()));
         }
 
         for (Param param : method.getParameters()) {
