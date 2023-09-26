@@ -4,12 +4,12 @@ import java.lang.invoke.MethodHandles;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Block;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.Utils;
+import com.helger.jcodemodel.JBlock;
 
 @Service
 public class MethodBodyOutputProcessor {
@@ -22,7 +22,7 @@ public class MethodBodyOutputProcessor {
 
   @Autowired Utils utils;
 
-  public boolean processMethod(Method method, Block block, SourceFile srcFile) {
+  public boolean processMethod(Method method, JBlock body, SourceFile srcFile) {
 
     try {
       /*

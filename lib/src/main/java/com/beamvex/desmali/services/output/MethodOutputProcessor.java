@@ -8,6 +8,10 @@ import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
+import com.helger.jcodemodel.JBlock;
+import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.JMethod;
+import com.helger.jcodemodel.JMod;
 
 @Service
 public class MethodOutputProcessor {
@@ -20,48 +24,49 @@ public class MethodOutputProcessor {
 
   @Autowired MethodBodyOutputProcessor methodBodyOutputProcessor;
 
-  public boolean processMethod(Method method, Object td, SourceFile srcFile) {
+  public boolean processMethod(Method method, JDefinedClass clazz, SourceFile srcFile) {
 
     try {
-      /*
+
+      JBlock body = null;
+
       if (method.isInitailizer()) {
-        Initializer md = outputUtils.getAst().newInitializer();
-        td.bodyDeclarations().add(md);
 
         if (method.isStaticModifier()) {
 
-          md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.STATIC));
-          LOG.trace(" adding modifier {}", md.modifiers());
+          body = clazz.init();
+        } else {
+          body = clazz.instanceInit();
         }
 
-        Block block = outputUtils.getAst().newBlock();
-
-        methodBodyOutputProcessor.processMethod(method, block, srcFile);
-
-        md.setBody(block);
       } else {
-        MethodDeclaration md = outputUtils.getAst().newMethodDeclaration();
 
-        if (method.isConstructor()) {
-          md.setConstructor(true);
-        }
+        JMethod jcmethod = null;
 
         if (method.getAccessModifier() == null) {
           LOG.error("broke {} {}", srcFile.getFQName(), method.getName());
         }
 
+        int mods = 0;
         switch (method.getAccessModifier()) {
           case PRIVATE:
-            md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PRIVATE));
+            mods |= JMod.PRIVATE;
             break;
           case PROTECTED:
-            md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PROTECTED));
+            mods |= JMod.PROTECTED;
             break;
           case PUBLIC:
-            md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.PUBLIC));
+            mods |= JMod.PUBLIC;
             break;
         }
 
+        if (method.isConstructor()) {
+          jcmethod = clazz.constructor(mods);
+        } else {
+          jcmethod = clazz.method(mods, outputUtils.getCodeModel().VOID, method.getName());
+        }
+
+        /*
         if (method.isStaticModifier()) {
 
           md.modifiers().addAll(outputUtils.getAst().newModifiers(Modifier.STATIC));
@@ -74,7 +79,7 @@ public class MethodOutputProcessor {
           LOG.trace(" adding modifier {}", md.modifiers());
         }
 
-        if (StringUtils.isEmpty(method.getName())) {
+        if (StringUtils.isEmpty()) {
 
         } else {
           md.setName(outputUtils.getAst().newSimpleName(method.getName()));
@@ -106,9 +111,11 @@ public class MethodOutputProcessor {
           md.setBody(block);
         }
         td.bodyDeclarations().add(md);
-
+        */
       }
-      */
+
+      methodBodyOutputProcessor.processMethod(method, body, srcFile);
+
     } catch (IllegalArgumentException iae) {
       LOG.error("method failed: {} {}", method, srcFile);
       exceptionSoftner.soften(iae);
