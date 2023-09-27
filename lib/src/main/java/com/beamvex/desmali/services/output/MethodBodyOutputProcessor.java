@@ -1,6 +1,7 @@
 package com.beamvex.desmali.services.output;
 
 import java.lang.invoke.MethodHandles;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,29 +26,19 @@ public class MethodBodyOutputProcessor {
   public boolean processMethod(Method method, JBlock body, SourceFile srcFile) {
 
     try {
-      /*
-            boolean first = true;
-            for (List<String> line : method.getTokenisedLines()) {
-              if (first) {
-                first = false;
-              } else {
 
-                String comment = utils.lineOfTokens(line).toString();
+      boolean first = true;
+      for (List<String> line : method.getTokenisedLines()) {
+        if (first) {
+          first = false;
+        } else {
 
-                LineComment lineCom = outputUtils.getAst().newLineComment();
+          String comment = utils.lineOfTokens(line).toString();
 
-                EmptyState~
-                ~
+          body.addSingleLineComment(comment);
+        }
+      }
 
-
-
-                qAment stmt = outputUtils.getAst().newEmptyStatement();
-
-
-                block.statements().add(stmt);
-              }
-            }
-      */
     } catch (IllegalArgumentException iae) {
       LOG.error("method body failed: {} {}", method, srcFile);
       exceptionSoftner.soften(iae);

@@ -99,8 +99,9 @@ public class MethodOutputProcessor {
         }
       }
 
-      methodBodyOutputProcessor.processMethod(method, body, srcFile);
-
+      if (body != null) {
+        methodBodyOutputProcessor.processMethod(method, body, srcFile);
+      }
     } catch (IllegalArgumentException iae) {
       LOG.error("method failed: {} {}", method, srcFile);
       exceptionSoftner.soften(iae);

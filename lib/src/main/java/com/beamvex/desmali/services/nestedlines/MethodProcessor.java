@@ -33,7 +33,7 @@ public class MethodProcessor implements NestedLinesProcessor {
     if (nestedLines instanceof Method) {
 
       Method method = (Method) nestedLines;
-      LOG.debug("{}", method.getTokenisedLines().get(0));
+      LOG.info("{}", utils.lineOfTokens(method.getTokenisedLines().get(0)));
 
       try {
         boolean first = true;

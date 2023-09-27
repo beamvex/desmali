@@ -12,7 +12,7 @@ public class Utils {
 
   public void print(List<String> line) {
     StringBuilder sb = lineOfTokens(line);
-    LOG.info(sb.toString());
+    LOG.debug(sb.toString());
   }
 
   public StringBuilder lineOfTokens(List<String> line) {
