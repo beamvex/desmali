@@ -8,8 +8,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.model.AccessModifier;
 import com.beamvex.desmali.model.Field;
-import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
+import com.beamvex.desmali.model.TokenisedLines;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.NamedProcessor;
 
@@ -24,7 +24,7 @@ public class FieldProcessor implements NestedLinesProcessor {
   @Autowired private NamedProcessor namedProcessor;
 
   @Override
-  public boolean processNestedLines(SourceFile srcFile, NestedLines nestedLines) {
+  public boolean processNestedLines(SourceFile srcFile, TokenisedLines nestedLines) {
     if (nestedLines instanceof Field) {
 
       Field field = (Field) nestedLines;

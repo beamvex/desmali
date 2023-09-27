@@ -1,3 +1,3 @@
 package com.beamvex.desmali.model;
 
-public class Annotation extends NestedLines {}
+public class Annotation extends TokenisedLines {}

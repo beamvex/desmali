@@ -7,10 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
-import com.beamvex.desmali.model.Field;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
-import com.beamvex.desmali.model.NestedLines;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.SourceFileProcessor;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
@@ -98,15 +96,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
         clazz.mods().setFinal(true);
       }
 
-      for (NestedLines nested : srcFile.getNestedLines()) {
+      for (Method method : srcFile.getMethods()) {
 
-        if (nested instanceof Method) {
-          Method method = (Method) nested;
-          methodOutputProcessor.processMethod(method, clazz, srcFile);
-        } else if (nested instanceof Field) {
-          Field field = (Field) nested;
-          fieldOutputProcessor.processField(field, clazz, srcFile);
-        }
+        methodOutputProcessor.processMethod(method, clazz, srcFile);
       }
 
       /*

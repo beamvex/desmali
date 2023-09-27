@@ -4,7 +4,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SourceFile extends NestedLines {
+public class SourceFile extends TokenisedLines {
 
   private File baseDir;
   private File sourceFile;
@@ -15,6 +15,17 @@ public class SourceFile extends NestedLines {
   private final List<Named> imports = new ArrayList<Named>();
   private Named extendClass;
   private final List<Named> implementsClazz = new ArrayList<Named>();
+
+  private final List<Field> fields = new ArrayList<>();
+  private final List<Method> methods = new ArrayList<>();
+
+  public List<Field> getFields() {
+    return fields;
+  }
+
+  public List<Method> getMethods() {
+    return methods;
+  }
 
   public List<Named> getImports() {
     return imports;

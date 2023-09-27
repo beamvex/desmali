@@ -1,6 +1,6 @@
 package com.beamvex.desmali.model;
 
-public class Field extends NestedLines {
+public class Field extends TokenisedLines {
 
   private Named type;
 

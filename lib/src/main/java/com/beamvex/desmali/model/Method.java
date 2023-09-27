@@ -3,7 +3,7 @@ package com.beamvex.desmali.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Method extends NestedLines {
+public class Method extends TokenisedLines {
 
   private Named returnType;
   private final List<Param> parameters = new ArrayList<>();
