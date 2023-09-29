@@ -12,6 +12,7 @@ import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.model.TokenisedLines;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.NamedProcessor;
+import com.beamvex.desmali.services.utils.Utils;
 
 @Service
 @Order(value = 900)
@@ -22,6 +23,8 @@ public class FieldProcessor implements NestedLinesProcessor {
   @Autowired ExceptionSoftner exceptionSoftner;
 
   @Autowired private NamedProcessor namedProcessor;
+
+  @Autowired private Utils utils;
 
   @Override
   public boolean processNestedLines(SourceFile srcFile, TokenisedLines nestedLines) {
@@ -34,6 +37,7 @@ public class FieldProcessor implements NestedLinesProcessor {
         boolean first = true;
         boolean fieldName = true;
         boolean type = false;
+        boolean value = false;
         LOG.debug("Field tokens {}", field.getTokenisedLines().get(0));
         for (String token : field.getTokenisedLines().get(0)) {
           if (first) {
@@ -52,6 +56,12 @@ public class FieldProcessor implements NestedLinesProcessor {
             } else if (type) {
               LOG.debug("procesing field type {}", token);
               field.setType(namedProcessor.parseName(token, srcFile));
+              type = false;
+            } else if ("=".equals(token)) {
+              value = true;
+
+            } else if (value) {
+              field.setValue(token);
             }
           }
         }
@@ -59,6 +69,7 @@ public class FieldProcessor implements NestedLinesProcessor {
         LOG.debug("procesed field {} {} {}", srcFile.getFQName(), field.getName(), field.getType());
 
       } catch (Throwable t) {
+        LOG.error("Field failed: {}", utils.lineOfTokens(field.getTokenisedLines().get(0)));
         LOG.error("field failed: {} {}", field, srcFile);
         exceptionSoftner.soften(t);
       }

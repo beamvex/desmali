@@ -8,6 +8,7 @@ public class Named extends HashMap<String, Object> {
 
   private String name;
   private String FQName;
+  private String value;
   private boolean javaLang;
   private boolean object;
   private boolean array;
@@ -70,6 +71,7 @@ public class Named extends HashMap<String, Object> {
         .append("object", object)
         .append("array", array)
         .append("attrs", mapToString())
+        .append("value", value)
         .toString();
   }
 
@@ -81,5 +83,13 @@ public class Named extends HashMap<String, Object> {
     }
 
     return mapStrBldr.toString();
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public void setValue(String value) {
+    this.value = value;
   }
 }
