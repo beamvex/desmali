@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import com.beamvex.desmali.config.DesmaliConfig;
+import com.beamvex.desmali.model.Field;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.model.SourceFile;
@@ -62,13 +63,13 @@ public class PostSourceProcessor implements SourceFileProcessor {
 
         Named superClazzName = srcFile.getExtendClass();
 
-        JDefinedClass superClazz = outputUtils.getCodeModel()._class(superClazzName.getFQName());
+        JDefinedClass superClazz = outputUtils.getOrCreateClazz(superClazzName.getFQName());
 
         clazz._extends(superClazz);
       }
 
       for (Named inter : srcFile.getImplementsClazz()) {
-        JDefinedClass impls = outputUtils.getCodeModel()._class(inter.getFQName());
+        JDefinedClass impls = outputUtils.getOrCreateClazz(inter.getFQName());
 
         clazz._extends(impls);
       }
@@ -94,6 +95,11 @@ public class PostSourceProcessor implements SourceFileProcessor {
       if (srcFile.isFinalModifier()) {
 
         clazz.mods().setFinal(true);
+      }
+
+      for (Field field : srcFile.getFields()) {
+
+        fieldOutputProcessor.processField(field, clazz, srcFile);
       }
 
       for (Method method : srcFile.getMethods()) {

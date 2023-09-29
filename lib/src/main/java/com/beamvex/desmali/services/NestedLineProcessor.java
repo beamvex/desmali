@@ -44,6 +44,18 @@ public class NestedLineProcessor implements SourceFileProcessor {
         srcFile.getMethods().add(currentMethod);
       }
 
+      if (firstToken.equals(".end")) {
+        String secondToken = tokenLine.get(1);
+        if (secondToken.equals("field")) {
+          currentField = null;
+        }
+
+        if (secondToken.equals("method")) {
+          currentField = null;
+          currentMethod = null;
+        }
+      }
+
       if (currentField != null) {
         currentField.getTokenisedLines().add(tokenLine);
       } else if (currentMethod != null) {

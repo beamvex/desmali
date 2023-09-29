@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
+import com.beamvex.desmali.model.Field;
 import com.beamvex.desmali.model.Method;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.nestedlines.NestedLinesProcessor;
@@ -25,6 +26,15 @@ public class SmaliSourceProcessor implements SourceFileProcessor {
   @Override
   public boolean processFile(SourceFile srcFile) {
     LOG.debug("processing file {}", srcFile.getRelativePath());
+
+    for (Field nested : srcFile.getFields()) {
+
+      for (NestedLinesProcessor processor : processors) {
+        if (!processor.processNestedLines(srcFile, nested)) {
+          return false;
+        }
+      }
+    }
 
     for (Method nested : srcFile.getMethods()) {
 

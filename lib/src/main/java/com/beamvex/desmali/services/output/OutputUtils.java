@@ -3,6 +3,8 @@ package com.beamvex.desmali.services.output;
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
+import java.util.HashMap;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,8 @@ import com.beamvex.desmali.model.Named;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.helger.jcodemodel.AbstractJType;
 import com.helger.jcodemodel.JCodeModel;
+import com.helger.jcodemodel.JCodeModelException;
+import com.helger.jcodemodel.JDefinedClass;
 import com.helger.jcodemodel.writer.JCMWriter;
 
 @Service
@@ -24,6 +28,8 @@ public class OutputUtils {
   @Autowired DesmaliConfig config;
 
   private final JCodeModel codeModel = new JCodeModel();
+
+  private final Map<String, JDefinedClass> clazzes = new HashMap<String, JDefinedClass>();
 
   public JCodeModel getCodeModel() {
     return codeModel;
@@ -63,5 +69,15 @@ public class OutputUtils {
     }
 
     return returnType;
+  }
+
+  public JDefinedClass getOrCreateClazz(String fqName) throws JCodeModelException {
+    if (clazzes.containsKey(fqName)) {
+      return clazzes.get(fqName);
+    }
+    // TODO Auto-generated method stub
+    JDefinedClass result = getCodeModel()._class(fqName);
+    clazzes.put(fqName, result);
+    return result;
   }
 }
