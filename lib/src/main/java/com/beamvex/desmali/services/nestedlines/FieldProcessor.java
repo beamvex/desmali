@@ -48,6 +48,8 @@ public class FieldProcessor implements NestedLinesProcessor {
               field.setAccessModifier(access);
             } else if ("static".equals(token)) {
               field.setStaticModifier(true);
+            } else if ("final".equals(token)) {
+              field.setFinalModifier(true);
             } else if (fieldName) {
               field.setName(token);
               fieldName = false;
