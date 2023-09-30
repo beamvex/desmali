@@ -10,6 +10,7 @@ import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.Utils;
 import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.JMod;
 
 @Service
 public class FieldOutputProcessor {
@@ -25,7 +26,39 @@ public class FieldOutputProcessor {
 
     try {
 
-      clazz.field(0, outputUtils.typeOf(field.getType()), field.getName());
+      int mods = 0;
+      switch (field.getAccessModifier()) {
+        case PRIVATE:
+          mods |= JMod.PRIVATE;
+          break;
+        case PROTECTED:
+          mods |= JMod.PROTECTED;
+          break;
+        case PUBLIC:
+          mods |= JMod.PUBLIC;
+          break;
+      }
+
+      if (field.isStaticModifier()) {
+        mods |= JMod.STATIC;
+      }
+
+      if (field.isNativeModifier()) {
+
+        mods |= JMod.NATIVE;
+      }
+
+      if (field.isVolatileModifier()) {
+
+        mods |= JMod.VOLATILE;
+      }
+
+      if (field.isTransientModifier()) {
+
+        mods |= JMod.TRANSIENT;
+      }
+
+      clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName());
 
     } catch (IllegalArgumentException iae) {
       LOG.error("field failed {}", utils.lineOfTokens(field.getTokenisedLines().get(0)));
