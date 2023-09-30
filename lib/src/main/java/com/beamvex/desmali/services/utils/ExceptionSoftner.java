@@ -6,6 +6,9 @@ import org.springframework.stereotype.Service;
 public class ExceptionSoftner {
 
   public void soften(Throwable t) {
+    if (t instanceof RuntimeException) {
+      throw (RuntimeException) t;
+    }
     throw new RuntimeException(t);
   }
 }

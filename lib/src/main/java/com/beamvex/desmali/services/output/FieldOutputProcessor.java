@@ -10,6 +10,8 @@ import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.Utils;
 import com.helger.jcodemodel.JDefinedClass;
+import com.helger.jcodemodel.JExpr;
+import com.helger.jcodemodel.JFieldVar;
 import com.helger.jcodemodel.JMod;
 
 @Service
@@ -58,9 +60,21 @@ public class FieldOutputProcessor {
         mods |= JMod.TRANSIENT;
       }
 
-      clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName());
+      if (field.getValue() != null) {
+        LOG.info("assigning {}", field.getValue());
 
-    } catch (IllegalArgumentException iae) {
+        JFieldVar jfield =
+            clazz.field(
+                mods,
+                outputUtils.typeOf(field.getType()),
+                field.getName(),
+                JExpr.lit(field.getValue()));
+
+      } else {
+        JFieldVar jfield = clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName());
+      }
+
+    } catch (IllegalArgumentException | NullPointerException iae) {
       LOG.error("field failed {}", utils.lineOfTokens(field.getTokenisedLines().get(0)));
       LOG.error("field failed: {} {}", field, srcFile.getFQName());
       exceptionSoftner.soften(iae);
