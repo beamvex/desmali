@@ -5,6 +5,9 @@ public class Type extends Named {
   private boolean staticModifier;
   private boolean nativeModifier;
   private boolean finalModifier;
+  private boolean enumModifier;
+  private boolean syntheticModifier;
+  private boolean volatileModifier;
   private boolean constructor;
   private boolean initailizer;
 
@@ -54,5 +57,29 @@ public class Type extends Named {
 
   public void setFinalModifier(boolean finalModifier) {
     this.finalModifier = finalModifier;
+  }
+
+  public boolean isEnumModifier() {
+    return enumModifier;
+  }
+
+  public void setEnumModifier(boolean enumModifier) {
+    this.enumModifier = enumModifier;
+  }
+
+  public boolean isSyntheticModifier() {
+    return syntheticModifier;
+  }
+
+  public void setSyntheticModifier(boolean syntheticModifier) {
+    this.syntheticModifier = syntheticModifier;
+  }
+
+  public boolean isVolatileModifier() {
+    return volatileModifier;
+  }
+
+  public void setVolatileModifier(boolean volatileModifier) {
+    this.volatileModifier = volatileModifier;
   }
 }

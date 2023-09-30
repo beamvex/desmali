@@ -15,7 +15,6 @@ import com.beamvex.desmali.services.SourceFileProcessor;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.helger.jcodemodel.JCodeModelException;
 import com.helger.jcodemodel.JDefinedClass;
-import com.helger.jcodemodel.JPackage;
 
 @Service(value = "Post Source Processor")
 @Order(value = 5000)
@@ -37,13 +36,9 @@ public class PostSourceProcessor implements SourceFileProcessor {
   public boolean processFile(SourceFile srcFile) {
     try {
 
-      String clazzName = srcFile.getName();
-      String pkgName = srcFile.getPackageName();
+      JDefinedClass clazz = outputUtils.getOrCreateClazz(srcFile.getFQName());
 
-      JPackage pkg = outputUtils.getCodeModel()._package(pkgName);
-      JDefinedClass clazz = pkg._class(clazzName);
-
-      LOG.debug("processing class {} {}", clazz, pkg);
+      LOG.debug("processing class {} {}", clazz, clazz.getPackage());
 
       /*
             for (Named importClazz : srcFile.getImports()) {
