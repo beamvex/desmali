@@ -56,6 +56,8 @@ public class FieldProcessor implements NestedLinesProcessor {
               field.setSyntheticModifier(true);
             } else if ("volatile".equals(token)) {
               field.setVolatileModifier(true);
+            } else if ("transient".equals(token)) {
+              field.setTransientModifier(true);
             } else if (fieldName) {
               field.setName(token);
               fieldName = false;

@@ -15,5 +15,5 @@ logging:
     com.beamvex.desmali.services.NestedLineProcessor: INFO
     com.beamvex.desmali.services.FilterSourceProcessor: INFO
     com.beamvex.desmali.services.nestedlines.MethodProcessor: INFO
-    com.beamvex.desmali.services.nestedlines.Fieldrocessor: DEBUG
+    com.beamvex.desmali.services.nestedlines.Fieldrocessor: INFO
     com.beamvex.desmali.services.method.ParameterProcessor: INFO

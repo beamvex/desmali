@@ -8,6 +8,7 @@ public class Type extends Named {
   private boolean enumModifier;
   private boolean syntheticModifier;
   private boolean volatileModifier;
+  private boolean transientModifier;
   private boolean constructor;
   private boolean initailizer;
 
@@ -81,5 +82,13 @@ public class Type extends Named {
 
   public void setVolatileModifier(boolean volatileModifier) {
     this.volatileModifier = volatileModifier;
+  }
+
+  public boolean isTransientModifier() {
+    return transientModifier;
+  }
+
+  public void setTransientModifier(boolean transientModifier) {
+    this.transientModifier = transientModifier;
   }
 }
