@@ -23,11 +23,11 @@ public class Tokeniser {
     String stringValue = "";
     String lineToTokenise = line;
 
-    int firstDoubleQuote = line.indexOf('"');
+    int firstDoubleQuote = lineToTokenise.indexOf('"');
     if (firstDoubleQuote > -1) {
-      int lastDoubleQuote = line.lastIndexOf('"');
+      int lastDoubleQuote = lineToTokenise.lastIndexOf('"');
 
-      stringValue = line.substring(firstDoubleQuote, lastDoubleQuote + 1);
+      stringValue = lineToTokenise.substring(firstDoubleQuote, lastDoubleQuote + 1);
 
       lineToTokenise =
           line.substring(0, firstDoubleQuote - 1)
@@ -35,7 +35,22 @@ public class Tokeniser {
               + line.substring(lastDoubleQuote + 1);
 
       LOG.debug("String token: {}", stringValue);
-      LOG.debug("Line {}", line);
+      LOG.debug("Line {}", lineToTokenise);
+    }
+
+    int firstSingleQuote = lineToTokenise.indexOf('\'');
+    if (firstSingleQuote > -1) {
+      int lastSingleQuote = lineToTokenise.lastIndexOf('\'');
+
+      stringValue = lineToTokenise.substring(firstSingleQuote, lastSingleQuote + 1);
+
+      lineToTokenise =
+          lineToTokenise.substring(0, firstSingleQuote - 1)
+              + ___$$$STRINGTOKEN$$$___
+              + lineToTokenise.substring(lastSingleQuote + 1);
+
+      LOG.debug("String token: {}", stringValue);
+      LOG.debug("Line {}", lineToTokenise);
     }
 
     List<String> tokens = Arrays.asList(split(trim(singliseSpaces(fixup(lineToTokenise)))));

@@ -74,7 +74,9 @@ public class FieldOutputProcessor {
 
           switch (field.getType().getCompilerType()) {
             case S:
-              lit = JExpr.lit(utils.removeQuotes(value));
+              value = value.substring(0, value.length() - 1);
+              lit = JExpr.lit(Short.decode(value));
+              break;
             case I:
               lit = JExpr.lit(Integer.decode(value));
               break;
