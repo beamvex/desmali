@@ -13,6 +13,15 @@ public class Named extends HashMap<String, Object> {
   private boolean object;
   private boolean array;
   private boolean arrayOfArrays;
+  private CompilerTypes compilerType;
+
+  public CompilerTypes getCompilerType() {
+    return compilerType;
+  }
+
+  public void setCompilerType(CompilerTypes compilerType) {
+    this.compilerType = compilerType;
+  }
 
   public boolean isArrayOfArrays() {
     return arrayOfArrays;

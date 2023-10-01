@@ -2,6 +2,7 @@ package com.beamvex.desmali.model;
 
 public class Type extends Named {
   private AccessModifier accessModifier = AccessModifier.PACKAGE;
+
   private boolean staticModifier;
   private boolean nativeModifier;
   private boolean finalModifier;

@@ -35,6 +35,7 @@ public class NamedProcessor {
       CompilerTypes compilerType = CompilerTypes.valueOf(tmpTypeString);
       if (compilerType != null) {
         result.setFQName(compilerType.getName());
+        result.setCompilerType(compilerType);
       } else {
         LOG.error("not found {}", tmpTypeString);
       }

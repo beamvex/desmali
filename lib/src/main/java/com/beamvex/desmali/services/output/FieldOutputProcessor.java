@@ -9,6 +9,7 @@ import com.beamvex.desmali.model.Field;
 import com.beamvex.desmali.model.SourceFile;
 import com.beamvex.desmali.services.utils.ExceptionSoftner;
 import com.beamvex.desmali.services.utils.Utils;
+import com.helger.jcodemodel.IJExpression;
 import com.helger.jcodemodel.JDefinedClass;
 import com.helger.jcodemodel.JExpr;
 import com.helger.jcodemodel.JFieldVar;
@@ -61,20 +62,28 @@ public class FieldOutputProcessor {
       }
 
       if (field.getValue() != null) {
-        LOG.info("assigning {}", field.getValue());
+        LOG.debug("assigning {}", field.getValue());
+
+        IJExpression lit = JExpr.lit(field.getValue());
+
+        if (!field.getType().isObject()) {
+
+          switch (field.getCompilerType()) {
+            case C:
+              throw new RuntimeException();
+
+            default:
+          }
+        }
 
         JFieldVar jfield =
-            clazz.field(
-                mods,
-                outputUtils.typeOf(field.getType()),
-                field.getName(),
-                JExpr.lit(field.getValue()));
+            clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName(), lit);
 
       } else {
         JFieldVar jfield = clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName());
       }
 
-    } catch (IllegalArgumentException | NullPointerException iae) {
+    } catch (RuntimeException iae) {
       LOG.error("field failed {}", utils.lineOfTokens(field.getTokenisedLines().get(0)));
       LOG.error("field failed: {} {}", field, srcFile.getFQName());
       exceptionSoftner.soften(iae);
