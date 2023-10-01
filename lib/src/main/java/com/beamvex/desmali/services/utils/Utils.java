@@ -25,4 +25,9 @@ public class Utils {
     }
     return sb;
   }
+
+  public String removeQuotes(String value) {
+
+    return value.substring(1, value.length() - 1);
+  }
 }

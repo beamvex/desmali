@@ -1,6 +1,7 @@
 package com.beamvex.desmali.services.output;
 
 import java.lang.invoke.MethodHandles;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,21 +62,51 @@ public class FieldOutputProcessor {
         mods |= JMod.TRANSIENT;
       }
 
-      if (field.getValue() != null) {
-        LOG.debug("assigning {}", field.getValue());
+      IJExpression lit = null;
 
-        IJExpression lit = JExpr.lit(field.getValue());
+      if (field.getValue() != null) {
+
+        String value = field.getValue();
+
+        LOG.debug("assigning {}", value);
 
         if (!field.getType().isObject()) {
 
-          switch (field.getCompilerType()) {
+          switch (field.getType().getCompilerType()) {
+            case S:
+              lit = JExpr.lit(utils.removeQuotes(value));
+            case I:
+              lit = JExpr.lit(Integer.decode(value));
+              break;
+            case J:
+              value = value.substring(0, value.length() - 1);
+              lit = JExpr.lit(Long.decode(value));
+              break;
+            case F:
+              lit = JExpr.lit(Float.valueOf(value));
+              break;
+            case D:
+              lit = JExpr.lit(Double.valueOf(value));
+              break;
+            case Z:
+              lit = JExpr.lit(Boolean.valueOf(value));
+              break;
+            case B:
+              value = value.substring(0, value.length() - 1);
+              lit = JExpr.lit(Byte.decode(value));
             case C:
-              throw new RuntimeException();
+              LOG.info("char: {}", value);
+              char charc = StringEscapeUtils.unescapeJava(utils.removeQuotes(value)).charAt(0);
+              lit = JExpr.lit(charc);
+              break;
 
             default:
+              throw new RuntimeException(field.getType().getCompilerType().name());
           }
         }
+      }
 
+      if (lit != null) {
         JFieldVar jfield =
             clazz.field(mods, outputUtils.typeOf(field.getType()), field.getName(), lit);
 
